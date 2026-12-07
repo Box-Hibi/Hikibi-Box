@@ -1,0 +1,2889 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\ANTHONY\\Documents\\GitHub\\ZyroBox\\desktop\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--reporter=list,json"
+    ],
+    "configFile": "C:\\Users\\ANTHONY\\Documents\\GitHub\\ZyroBox\\desktop\\playwright.config.ts",
+    "rootDir": "C:/Users/ANTHONY/Documents/GitHub/ZyroBox/desktop/tests/browser",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/ANTHONY/Documents/GitHub/ZyroBox/desktop/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Users/ANTHONY/Documents/GitHub/ZyroBox/desktop/tests/browser",
+        "testIgnore": [],
+        "testMatch": [
+          "auth.spec.ts",
+          "stabilization.spec.ts",
+          "social.spec.ts",
+          "studio.spec.ts",
+          "upgrade.spec.ts",
+          "navigation-downloads.spec.ts",
+          "native-extras.spec.ts",
+          "desktop-small.spec.ts",
+          "radio.spec.ts",
+          "collections.spec.ts",
+          "player.spec.ts",
+          "catalog.spec.ts",
+          "profile.spec.ts",
+          "themes.spec.ts",
+          "polish.spec.ts",
+          "sessions.spec.ts"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\ANTHONY\\Documents\\GitHub\\ZyroBox\\desktop\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "C:\\Users\\ANTHONY\\Documents\\GitHub\\ZyroBox\\desktop\\tests\\browser",
+        "snapshotDir": "C:\\Users\\ANTHONY\\Documents\\GitHub\\ZyroBox\\desktop\\tests\\browser",
+        "testIgnore": [],
+        "testMatch": [
+          "auth.spec.ts",
+          "stabilization.spec.ts",
+          "social.spec.ts",
+          "studio.spec.ts",
+          "upgrade.spec.ts",
+          "navigation-downloads.spec.ts",
+          "native-extras.spec.ts",
+          "desktop-small.spec.ts",
+          "radio.spec.ts",
+          "collections.spec.ts",
+          "player.spec.ts",
+          "catalog.spec.ts",
+          "profile.spec.ts",
+          "themes.spec.ts",
+          "polish.spec.ts",
+          "sessions.spec.ts"
+        ],
+        "timeout": 30000,
+        "use": {
+          "channel": "msedge",
+          "headless": true,
+          "baseURL": "http://127.0.0.1:1421",
+          "viewport": {
+            "width": 1280,
+            "height": 960
+          },
+          "screenshot": "only-on-failure"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npm run dev -- --port 1421",
+      "url": "http://127.0.0.1:1421",
+      "reuseExistingServer": false
+    }
+  },
+  "suites": [
+    {
+      "title": "auth.spec.ts",
+      "file": "auth.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "unconfigured web preview preserves local audio and never pretends an authenticated session",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6549,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:22:09.212Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d748ac400d08b85935ef-09e095a23c0f62a1e690",
+          "file": "auth.spec.ts",
+          "line": 4,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "catalog.spec.ts",
+      "file": "catalog.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "top search accepts titles and links and uses backend resolver",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3893,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:22:16.262Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "30aa42b97d8966d0c2dc-65387d336b71455a78a8",
+          "file": "catalog.spec.ts",
+          "line": 4,
+          "column": 1
+        },
+        {
+          "title": "unavailable audio displays error and leaves search usable",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3815,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:22:20.167Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "30aa42b97d8966d0c2dc-fd4ea1abbb4c852f6d94",
+          "file": "catalog.spec.ts",
+          "line": 11,
+          "column": 1
+        },
+        {
+          "title": "expired audio is resolved once more without an infinite retry loop",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4029,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:22:23.993Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "30aa42b97d8966d0c2dc-013887f62d709efebde6",
+          "file": "catalog.spec.ts",
+          "line": 17,
+          "column": 1
+        },
+        {
+          "title": "lyrics not found, plain lyrics and provider errors are distinct",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11144,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:22:28.039Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "30aa42b97d8966d0c2dc-913f94df90f5d391c27d",
+          "file": "catalog.spec.ts",
+          "line": 25,
+          "column": 1
+        },
+        {
+          "title": "settings keep typography, theme and profile options",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7138,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:22:39.200Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "30aa42b97d8966d0c2dc-78dec2bc76a5d918c1a8",
+          "file": "catalog.spec.ts",
+          "line": 38,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "collections.spec.ts",
+      "file": "collections.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "stable desktop columns, personalized mixes and glass dialogs",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4559,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:22:46.374Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "484e6cbb83c9c429bc58-dd8baee47b409b646e65",
+          "file": "collections.spec.ts",
+          "line": 3,
+          "column": 1
+        },
+        {
+          "title": "playlist metadata editing persists and song actions are consolidated",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7201,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:22:50.943Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "484e6cbb83c9c429bc58-e8c8c485efaa9016dbb2",
+          "file": "collections.spec.ts",
+          "line": 4,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "desktop-small.spec.ts",
+      "file": "desktop-small.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "resize and restore layout across social and music screens (studio=false)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7655,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:22:58.168Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "aff44bbf91c1df318e59-ff96d1bc861f7a0ce852",
+          "file": "desktop-small.spec.ts",
+          "line": 2,
+          "column": 34
+        },
+        {
+          "title": "resize and restore layout across social and music screens (studio=true)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7527,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:23:05.832Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "aff44bbf91c1df318e59-70cbbe02a9f287fdc346",
+          "file": "desktop-small.spec.ts",
+          "line": 2,
+          "column": 34
+        },
+        {
+          "title": "minimum PC window keeps player fixed and dialogs readable in light mode",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4079,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:23:13.368Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "aff44bbf91c1df318e59-c5e4e35620f8ebdaa21b",
+          "file": "desktop-small.spec.ts",
+          "line": 35,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "native-extras.spec.ts",
+      "file": "native-extras.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "visualizer draws a real permitted signal and clears on pause",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4438,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:23:17.470Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "59a5ac65553e55ec2ab7-24ef99e2f6a1eaf4d559",
+          "file": "native-extras.spec.ts",
+          "line": 2,
+          "column": 1
+        },
+        {
+          "title": "Discord community card never opens an arbitrary browser URL outside Tauri",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4034,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:23:21.918Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "59a5ac65553e55ec2ab7-593bcca6838238bd930f",
+          "file": "native-extras.spec.ts",
+          "line": 3,
+          "column": 1
+        },
+        {
+          "title": "genre filters respect saved classifications and keep funk separate from phonk",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3787,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:23:25.963Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "59a5ac65553e55ec2ab7-835e45c21025be61241b",
+          "file": "native-extras.spec.ts",
+          "line": 4,
+          "column": 1
+        },
+        {
+          "title": "visualizer cannot mute or stop playback when capture is unavailable",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4403,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:23:29.760Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "59a5ac65553e55ec2ab7-5ac6a9d59b569a7850fa",
+          "file": "native-extras.spec.ts",
+          "line": 5,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "navigation-downloads.spec.ts",
+      "file": "navigation-downloads.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "discovery home, separate library categories and immediate recent history",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4103,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:23:34.200Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "97998e7fa77909b149ba-86de3e0b06e806438a18",
+          "file": "navigation-downloads.spec.ts",
+          "line": 3,
+          "column": 1
+        },
+        {
+          "title": "expanded lyrics toggle centers player and shares actions and dialogs",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4788,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:23:38.315Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "97998e7fa77909b149ba-e2255e80ffb9f5a9fcff",
+          "file": "navigation-downloads.spec.ts",
+          "line": 12,
+          "column": 1
+        },
+        {
+          "title": "playlist downloads are serial, persistent and partially playable offline",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7625,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:23:43.117Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "97998e7fa77909b149ba-a3d65d40bd7d039c3932",
+          "file": "navigation-downloads.spec.ts",
+          "line": 21,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "player.spec.ts",
+      "file": "player.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "current track and active controls follow the saved accent; queue separates current and next",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8123,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:23:50.784Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f0d17164d8f62ffcd92a-6bf6d193cbf590d4f39d",
+          "file": "player.spec.ts",
+          "line": 5,
+          "column": 1
+        },
+        {
+          "title": "navigation removes import and direct-link menus; profile belongs to settings",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3759,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:23:58.924Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f0d17164d8f62ffcd92a-9495f740922e91b98f0d",
+          "file": "player.spec.ts",
+          "line": 27,
+          "column": 1
+        },
+        {
+          "title": "own audio element plays, pauses, repeats and toggles favorites",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7468,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:24:02.694Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f0d17164d8f62ffcd92a-5375c49d387fcf7bcef9",
+          "file": "player.spec.ts",
+          "line": 36,
+          "column": 1
+        },
+        {
+          "title": "cover hover exposes expand, automatic lyrics seek and exit remains usable",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4429,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:24:10.171Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f0d17164d8f62ffcd92a-1f6a461da4fd1ab3f5bf",
+          "file": "player.spec.ts",
+          "line": 52,
+          "column": 1
+        },
+        {
+          "title": "playlist creation, membership, rename and deletion survive reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8347,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:24:14.611Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f0d17164d8f62ffcd92a-7b23eb99505733104e66",
+          "file": "player.spec.ts",
+          "line": 66,
+          "column": 1
+        },
+        {
+          "title": "desktop layout scrolls without visible bars",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4091,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:24:22.969Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f0d17164d8f62ffcd92a-6d2e4fbbf5ce8364405a",
+          "file": "player.spec.ts",
+          "line": 92,
+          "column": 1
+        },
+        {
+          "title": "mobile-style collection filters, search and grid remain in desktop shell",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4498,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:24:27.071Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f0d17164d8f62ffcd92a-932d2a717c23f88d2202",
+          "file": "player.spec.ts",
+          "line": 100,
+          "column": 1
+        },
+        {
+          "title": "own LRC offset, real word highlighting and translation use the same playback clock",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8129,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:24:31.582Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f0d17164d8f62ffcd92a-dc7cabc2c930209692e5",
+          "file": "player.spec.ts",
+          "line": 111,
+          "column": 1
+        },
+        {
+          "title": "buffering brand sits inside the play button, never on the cover",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3864,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:24:39.722Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f0d17164d8f62ffcd92a-042913a451cde8ad4a86",
+          "file": "player.spec.ts",
+          "line": 129,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "polish.spec.ts",
+      "file": "polish.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "glass settings expose readable sizes and source preferences",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7661,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:24:43.610Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "12948a1c8bc2a97af126-d4dc5bdf75ebbe6fd8c4",
+          "file": "polish.spec.ts",
+          "line": 4,
+          "column": 1
+        },
+        {
+          "title": "visible add playlist and cover editing persist locally",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7460,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:24:51.299Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "12948a1c8bc2a97af126-fdb5fb89659e353ee0bb",
+          "file": "polish.spec.ts",
+          "line": 5,
+          "column": 1
+        },
+        {
+          "title": "crossfade overlaps two decks then pause stops both",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4522,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:24:58.769Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "12948a1c8bc2a97af126-6cb089a4c11d63eaf99a",
+          "file": "polish.spec.ts",
+          "line": 6,
+          "column": 1
+        },
+        {
+          "title": "cached searches and audio resolutions do not repeat requests",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4157,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:25:03.301Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "12948a1c8bc2a97af126-636d85704464eaa0fcc5",
+          "file": "polish.spec.ts",
+          "line": 7,
+          "column": 1
+        },
+        {
+          "title": "optional iTunes art fills the square cover without an overlaid credit",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 9015,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('.now-playing>.artwork-credit')\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" locator('.now-playing>.artwork-credit') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.now-playing>.artwork-credit')\u001b[22m\n\u001b[2m    14 × locator resolved to 1 element\u001b[22m\n\u001b[2m       - unexpected value \"1\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('.now-playing>.artwork-credit')\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" locator('.now-playing>.artwork-credit') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.now-playing>.artwork-credit')\u001b[22m\n\u001b[2m    14 × locator resolved to 1 element\u001b[22m\n\u001b[2m       - unexpected value \"1\"\u001b[22m\n\n    at C:\\Users\\ANTHONY\\Documents\\GitHub\\ZyroBox\\desktop\\tests\\browser\\polish.spec.ts:8:964",
+                    "location": {
+                      "file": "C:\\Users\\ANTHONY\\Documents\\GitHub\\ZyroBox\\desktop\\tests\\browser\\polish.spec.ts",
+                      "column": 964,
+                      "line": 8
+                    },
+                    "snippet": " \u001b[90m  6 |\u001b[39m test(\u001b[32m'crossfade overlaps two decks then pause stops both'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mroute(\u001b[32m'**/api/music/resolve?*'\u001b[39m\u001b[33m,\u001b[39mroute\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m id\u001b[33m=\u001b[39m\u001b[36mnew\u001b[39m \u001b[33mURL\u001b[39m(route\u001b[33m.\u001b[39mrequest()\u001b[33m.\u001b[39murl())\u001b[33m.\u001b[39msearchParams\u001b[33m.\u001b[39mget(\u001b[32m'id'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mreturn\u001b[39m route\u001b[33m.\u001b[39mfulfill({json\u001b[33m:\u001b[39m{\u001b[33m...\u001b[39msong\u001b[33m,\u001b[39mtitle\u001b[33m:\u001b[39mid\u001b[33m===\u001b[39msong\u001b[33m.\u001b[39mid\u001b[33m.\u001b[39mslice(\u001b[35m3\u001b[39m)\u001b[33m?\u001b[39m\u001b[32m'Get Lucky'\u001b[39m\u001b[33m:\u001b[39m\u001b[32m'Otra canción'\u001b[39m\u001b[33m,\u001b[39murl\u001b[33m:\u001b[39m\u001b[32m'https://audio.example.com/'\u001b[39m\u001b[33m+\u001b[39mid\u001b[33m+\u001b[39m\u001b[32m'.m4a'\u001b[39m}})\u001b[33m;\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m playSong(page)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Pausar'\u001b[39m\u001b[33m,\u001b[39mexact\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m}))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Reproducir Otra canción de Daft Punk'\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(()\u001b[33m=>\u001b[39mpage\u001b[33m.\u001b[39mlocator(\u001b[32m'audio'\u001b[39m)\u001b[33m.\u001b[39mevaluateAll(nodes\u001b[33m=>\u001b[39mnodes\u001b[33m.\u001b[39mfilter(node\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m a\u001b[33m=\u001b[39mnode \u001b[36mas\u001b[39m \u001b[33mHTMLAudioElement\u001b[39m\u001b[33m;\u001b[39m\u001b[36mreturn\u001b[39m \u001b[33m!\u001b[39ma\u001b[33m.\u001b[39mpaused\u001b[33m&&\u001b[39ma\u001b[33m.\u001b[39mvolume\u001b[33m>\u001b[39m\u001b[35m0\u001b[39m\u001b[33m&&\u001b[39ma\u001b[33m.\u001b[39mvolume\u001b[33m<\u001b[39m\u001b[35m.8\u001b[39m\u001b[33m;\u001b[39m})\u001b[33m.\u001b[39mlength))\u001b[33m.\u001b[39mtoBe(\u001b[35m2\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Pausar'\u001b[39m\u001b[33m,\u001b[39mexact\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(()\u001b[33m=>\u001b[39mpage\u001b[33m.\u001b[39mlocator(\u001b[32m'audio'\u001b[39m)\u001b[33m.\u001b[39mevaluateAll(nodes\u001b[33m=>\u001b[39mnodes\u001b[33m.\u001b[39mevery(node\u001b[33m=>\u001b[39m(node \u001b[36mas\u001b[39m \u001b[33mHTMLAudioElement\u001b[39m)\u001b[33m.\u001b[39mpaused)))\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Reproducir'\u001b[39m\u001b[33m,\u001b[39mexact\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(()\u001b[33m=>\u001b[39mpage\u001b[33m.\u001b[39mlocator(\u001b[32m'audio'\u001b[39m)\u001b[33m.\u001b[39mevaluateAll(nodes\u001b[33m=>\u001b[39mnodes\u001b[33m.\u001b[39mfilter(node\u001b[33m=>\u001b[39m\u001b[33m!\u001b[39m(node \u001b[36mas\u001b[39m \u001b[33mHTMLAudioElement\u001b[39m)\u001b[33m.\u001b[39mpaused)\u001b[33m.\u001b[39mlength))\u001b[33m.\u001b[39mtoBe(\u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m})\u001b[33m;\u001b[39m\n \u001b[90m  7 |\u001b[39m test(\u001b[32m'cached searches and audio resolutions do not repeat requests'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{\u001b[36mlet\u001b[39m searches\u001b[33m=\u001b[39m\u001b[35m0\u001b[39m\u001b[33m,\u001b[39mresolves\u001b[33m=\u001b[39m\u001b[35m0\u001b[39m\u001b[33m;\u001b[39mpage\u001b[33m.\u001b[39mon(\u001b[32m'request'\u001b[39m\u001b[33m,\u001b[39mrequest\u001b[33m=>\u001b[39m{\u001b[36mif\u001b[39m(request\u001b[33m.\u001b[39murl()\u001b[33m.\u001b[39mincludes(\u001b[32m'/api/music/search?'\u001b[39m))searches\u001b[33m++\u001b[39m\u001b[33m;\u001b[39m\u001b[36mif\u001b[39m(request\u001b[33m.\u001b[39murl()\u001b[33m.\u001b[39mincludes(\u001b[32m'/api/music/resolve?'\u001b[39m))resolves\u001b[33m++\u001b[39m\u001b[33m;\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m playSong(page)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Pausar'\u001b[39m\u001b[33m,\u001b[39mexact\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m}))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m playSong(page)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Pausar'\u001b[39m\u001b[33m,\u001b[39mexact\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m}))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39mexpect(searches)\u001b[33m.\u001b[39mtoBe(\u001b[35m1\u001b[39m)\u001b[33m;\u001b[39mexpect(resolves)\u001b[33m.\u001b[39mtoBe(\u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m})\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m  8 |\u001b[39m test(\u001b[32m'optional iTunes art fills the square cover without an overlaid credit'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Ajustes'\u001b[39m\u001b[33m,\u001b[39mexact\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Carátulas de iTunes'\u001b[39m\u001b[33m,\u001b[39m{exact\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m.\u001b[39mcheck()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Volver a la música'\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mroute(\u001b[32m'https://itunes.apple.com/**'\u001b[39m\u001b[33m,\u001b[39mr\u001b[33m=>\u001b[39mr\u001b[33m.\u001b[39mfulfill({json\u001b[33m:\u001b[39m{results\u001b[33m:\u001b[39m[{kind\u001b[33m:\u001b[39m\u001b[32m'song'\u001b[39m\u001b[33m,\u001b[39mtrackName\u001b[33m:\u001b[39m\u001b[32m'Get Lucky'\u001b[39m\u001b[33m,\u001b[39martistName\u001b[33m:\u001b[39m\u001b[32m'Daft Punk'\u001b[39m\u001b[33m,\u001b[39mtrackTimeMillis\u001b[33m:\u001b[39m\u001b[35m20000\u001b[39m\u001b[33m,\u001b[39mcollectionName\u001b[33m:\u001b[39m\u001b[32m'Album'\u001b[39m\u001b[33m,\u001b[39martworkUrl100\u001b[33m:\u001b[39m\u001b[32m'https://is1-ssl.mzstatic.com/image/thumb/test/100x100bb.jpg'\u001b[39m\u001b[33m,\u001b[39mtrackViewUrl\u001b[33m:\u001b[39m\u001b[32m'https://music.apple.com/us/album/test/123'\u001b[39m}]}}))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mroute(\u001b[32m'https://*.mzstatic.com/**'\u001b[39m\u001b[33m,\u001b[39mr\u001b[33m=>\u001b[39mr\u001b[33m.\u001b[39mfulfill({body\u001b[33m:\u001b[39mpixel\u001b[33m,\u001b[39mcontentType\u001b[33m:\u001b[39m\u001b[32m'image/png'\u001b[39m}))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m playSong(page)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'.now-playing .cover>img'\u001b[39m))\u001b[33m.\u001b[39mtoHaveAttribute(\u001b[32m'src'\u001b[39m\u001b[33m,\u001b[39m\u001b[35m/600x600bb/\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'.now-playing .cover>img'\u001b[39m))\u001b[33m.\u001b[39mtoHaveCSS(\u001b[32m'object-fit'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'cover'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'.now-playing>.artwork-credit'\u001b[39m))\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m})\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m  9 |\u001b[39m\n \u001b[90m 10 |\u001b[39m test(\u001b[32m'prepared next track crossfades automatically and finishes with one active deck'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{test\u001b[33m.\u001b[39msetTimeout(\u001b[35m45000\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mroute(\u001b[32m'**/api/music/resolve?*'\u001b[39m\u001b[33m,\u001b[39mroute\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m id\u001b[33m=\u001b[39m\u001b[36mnew\u001b[39m \u001b[33mURL\u001b[39m(route\u001b[33m.\u001b[39mrequest()\u001b[33m.\u001b[39murl())\u001b[33m.\u001b[39msearchParams\u001b[33m.\u001b[39mget(\u001b[32m'id'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mreturn\u001b[39m route\u001b[33m.\u001b[39mfulfill({json\u001b[33m:\u001b[39m{\u001b[33m...\u001b[39msong\u001b[33m,\u001b[39mtitle\u001b[33m:\u001b[39mid\u001b[33m===\u001b[39msong\u001b[33m.\u001b[39mid\u001b[33m.\u001b[39mslice(\u001b[35m3\u001b[39m)\u001b[33m?\u001b[39m\u001b[32m'Get Lucky'\u001b[39m\u001b[33m:\u001b[39m\u001b[32m'Otra canción'\u001b[39m\u001b[33m,\u001b[39murl\u001b[33m:\u001b[39m\u001b[32m'https://audio.example.com/'\u001b[39m\u001b[33m+\u001b[39mid\u001b[33m+\u001b[39m\u001b[32m'.m4a'\u001b[39m}})\u001b[33m;\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m playSong(page)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Reproducir Otra canción de Daft Punk'\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'.now-playing .track-title h2'\u001b[39m))\u001b[33m.\u001b[39mtoHaveText(\u001b[32m'Otra canción'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Reproducir Get Lucky de Daft Punk'\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'.now-playing .track-title h2'\u001b[39m))\u001b[33m.\u001b[39mtoHaveText(\u001b[32m'Get Lucky'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Opciones de Otra canción'\u001b[39m\u001b[33m,\u001b[39mexact\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'menuitem'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Añadir a continuación'\u001b[39m\u001b[33m,\u001b[39mexact\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(()\u001b[33m=>\u001b[39mpage\u001b[33m.\u001b[39mlocator(\u001b[32m'audio[data-active=\"true\"]'\u001b[39m)\u001b[33m.\u001b[39mevaluate((a\u001b[33m:\u001b[39m\u001b[33mHTMLAudioElement\u001b[39m)\u001b[33m=>\u001b[39ma\u001b[33m.\u001b[39mvolume))\u001b[33m.\u001b[39mtoBe(\u001b[35m.8\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'audio[data-active=\"false\"]'\u001b[39m))\u001b[33m.\u001b[39mtoHaveAttribute(\u001b[32m'src'\u001b[39m\u001b[33m,\u001b[39m\u001b[35m/CCHdMIEGaaM/\u001b[39m\u001b[33m,\u001b[39m{timeout\u001b[33m:\u001b[39m\u001b[35m14000\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(()\u001b[33m=>\u001b[39mpage\u001b[33m.\u001b[39mlocator(\u001b[32m'audio[data-active=\"false\"]'\u001b[39m)\u001b[33m.\u001b[39mevaluate((a\u001b[33m:\u001b[39m\u001b[33mHTMLAudioElement\u001b[39m)\u001b[33m=>\u001b[39ma\u001b[33m.\u001b[39mreadyState))\u001b[33m.\u001b[39mtoBeGreaterThanOrEqual(\u001b[35m3\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Progreso de reproducción'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'18'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'.now-playing .track-title h2'\u001b[39m))\u001b[33m.\u001b[39mtoHaveText(\u001b[32m'Otra canción'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(()\u001b[33m=>\u001b[39mpage\u001b[33m.\u001b[39mlocator(\u001b[32m'audio[data-active=\"true\"]'\u001b[39m)\u001b[33m.\u001b[39mevaluate((a\u001b[33m:\u001b[39m\u001b[33mHTMLAudioElement\u001b[39m)\u001b[33m=>\u001b[39ma\u001b[33m.\u001b[39mvolume)\u001b[33m,\u001b[39m{timeout\u001b[33m:\u001b[39m\u001b[35m7000\u001b[39m})\u001b[33m.\u001b[39mtoBe(\u001b[35m.8\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(()\u001b[33m=>\u001b[39mpage\u001b[33m.\u001b[39mlocator(\u001b[32m'audio'\u001b[39m)\u001b[33m.\u001b[39mevaluateAll(nodes\u001b[33m=>\u001b[39mnodes\u001b[33m.\u001b[39mfilter(node\u001b[33m=>\u001b[39m\u001b[33m!\u001b[39m(node \u001b[36mas\u001b[39m \u001b[33mHTMLAudioElement\u001b[39m)\u001b[33m.\u001b[39mpaused)\u001b[33m.\u001b[39mlength))\u001b[33m.\u001b[39mtoBe(\u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m})\u001b[33m;\u001b[39m\n \u001b[90m 11 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\ANTHONY\\Documents\\GitHub\\ZyroBox\\desktop\\tests\\browser\\polish.spec.ts",
+                        "column": 964,
+                        "line": 8
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('.now-playing>.artwork-credit')\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" locator('.now-playing>.artwork-credit') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.now-playing>.artwork-credit')\u001b[22m\n\u001b[2m    14 × locator resolved to 1 element\u001b[22m\n\u001b[2m       - unexpected value \"1\"\u001b[22m\n\n\n   6 | test('crossfade overlaps two decks then pause stops both',async({page})=>{await page.route('**/api/music/resolve?*',route=>{const id=new URL(route.request().url()).searchParams.get('id');return route.fulfill({json:{...song,title:id===song.id.slice(3)?'Get Lucky':'Otra canción',url:'https://audio.example.com/'+id+'.m4a'}});});await playSong(page);await expect(page.getByRole('button',{name:'Pausar',exact:true})).toBeVisible();await page.getByRole('button',{name:'Reproducir Otra canción de Daft Punk'}).click();await expect.poll(()=>page.locator('audio').evaluateAll(nodes=>nodes.filter(node=>{const a=node as HTMLAudioElement;return !a.paused&&a.volume>0&&a.volume<.8;}).length)).toBe(2);await page.getByRole('button',{name:'Pausar',exact:true}).click();await expect.poll(()=>page.locator('audio').evaluateAll(nodes=>nodes.every(node=>(node as HTMLAudioElement).paused))).toBe(true);await page.getByRole('button',{name:'Reproducir',exact:true}).click();await expect.poll(()=>page.locator('audio').evaluateAll(nodes=>nodes.filter(node=>!(node as HTMLAudioElement).paused).length)).toBe(1);});\n   7 | test('cached searches and audio resolutions do not repeat requests',async({page})=>{let searches=0,resolves=0;page.on('request',request=>{if(request.url().includes('/api/music/search?'))searches++;if(request.url().includes('/api/music/resolve?'))resolves++;});await playSong(page);await expect(page.getByRole('button',{name:'Pausar',exact:true})).toBeVisible();await playSong(page);await expect(page.getByRole('button',{name:'Pausar',exact:true})).toBeVisible();expect(searches).toBe(1);expect(resolves).toBe(1);});\n>  8 | test('optional iTunes art fills the square cover without an overlaid credit',async({page})=>{await page.getByRole('button',{name:'Ajustes',exact:true}).click();await page.getByLabel('Carátulas de iTunes',{exact:true}).check();await page.getByRole('button',{name:'Volver a la música'}).click();await page.route('https://itunes.apple.com/**',r=>r.fulfill({json:{results:[{kind:'song',trackName:'Get Lucky',artistName:'Daft Punk',trackTimeMillis:20000,collectionName:'Album',artworkUrl100:'https://is1-ssl.mzstatic.com/image/thumb/test/100x100bb.jpg',trackViewUrl:'https://music.apple.com/us/album/test/123'}]}}));await page.route('https://*.mzstatic.com/**',r=>r.fulfill({body:pixel,contentType:'image/png'}));await playSong(page);await expect(page.locator('.now-playing .cover>img')).toHaveAttribute('src',/600x600bb/);await expect(page.locator('.now-playing .cover>img')).toHaveCSS('object-fit','cover');await expect(page.locator('.now-playing>.artwork-credit')).toHaveCount(0);});\n     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    ^\n   9 |\n  10 | test('prepared next track crossfades automatically and finishes with one active deck',async({page})=>{test.setTimeout(45000);await page.route('**/api/music/resolve?*',route=>{const id=new URL(route.request().url()).searchParams.get('id');return route.fulfill({json:{...song,title:id===song.id.slice(3)?'Get Lucky':'Otra canción',url:'https://audio.example.com/'+id+'.m4a'}});});await playSong(page);await page.getByRole('button',{name:'Reproducir Otra canción de Daft Punk'}).click();await expect(page.locator('.now-playing .track-title h2')).toHaveText('Otra canción');await page.getByRole('button',{name:'Reproducir Get Lucky de Daft Punk'}).click();await expect(page.locator('.now-playing .track-title h2')).toHaveText('Get Lucky');await page.getByRole('button',{name:'Opciones de Otra canción',exact:true}).click();await page.getByRole('menuitem',{name:'Añadir a continuación',exact:true}).click();await expect.poll(()=>page.locator('audio[data-active=\"true\"]').evaluate((a:HTMLAudioElement)=>a.volume)).toBe(.8);await expect(page.locator('audio[data-active=\"false\"]')).toHaveAttribute('src',/CCHdMIEGaaM/,{timeout:14000});await expect.poll(()=>page.locator('audio[data-active=\"false\"]').evaluate((a:HTMLAudioElement)=>a.readyState)).toBeGreaterThanOrEqual(3);await page.getByLabel('Progreso de reproducción').fill('18');await expect(page.locator('.now-playing .track-title h2')).toHaveText('Otra canción');await expect.poll(()=>page.locator('audio[data-active=\"true\"]').evaluate((a:HTMLAudioElement)=>a.volume),{timeout:7000}).toBe(.8);await expect.poll(()=>page.locator('audio').evaluateAll(nodes=>nodes.filter(node=>!(node as HTMLAudioElement).paused).length)).toBe(1);});\n  11 |\n    at C:\\Users\\ANTHONY\\Documents\\GitHub\\ZyroBox\\desktop\\tests\\browser\\polish.spec.ts:8:964"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:25:07.468Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\ANTHONY\\Documents\\GitHub\\ZyroBox\\desktop\\test-results\\polish-optional-iTunes-art-0d185--without-an-overlaid-credit\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\ANTHONY\\Documents\\GitHub\\ZyroBox\\desktop\\test-results\\polish-optional-iTunes-art-0d185--without-an-overlaid-credit\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\ANTHONY\\Documents\\GitHub\\ZyroBox\\desktop\\tests\\browser\\polish.spec.ts",
+                    "column": 964,
+                    "line": 8
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "12948a1c8bc2a97af126-b5ebba2a400e9139b669",
+          "file": "polish.spec.ts",
+          "line": 8,
+          "column": 1
+        },
+        {
+          "title": "prepared next track crossfades automatically and finishes with one active deck",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 17018,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:25:17.429Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "12948a1c8bc2a97af126-feaf37e5084594a95c04",
+          "file": "polish.spec.ts",
+          "line": 10,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "profile.spec.ts",
+      "file": "profile.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "first start offers Google and optional guest access, remembered across launches",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7600,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:25:34.748Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e8b79b4ee550a37632f1-ae394bdd77218fc9034a",
+          "file": "profile.spec.ts",
+          "line": 12,
+          "column": 1
+        },
+        {
+          "title": "photo and edits persist; reset preserves favorites and photo, then reopens welcome",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 12197,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:25:42.363Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e8b79b4ee550a37632f1-91362424f7a4d2229596",
+          "file": "profile.spec.ts",
+          "line": 20,
+          "column": 1
+        },
+        {
+          "title": "storage failure keeps welcome open and allows retry",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3798,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:25:54.586Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e8b79b4ee550a37632f1-5cf332acf8cc193ea510",
+          "file": "profile.spec.ts",
+          "line": 55,
+          "column": 1
+        },
+        {
+          "title": "invalid profile photo is rejected and guest layout fits a small window",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4087,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:25:58.397Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e8b79b4ee550a37632f1-760f1ca4b2a37d20c359",
+          "file": "profile.spec.ts",
+          "line": 70,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "radio.spec.ts",
+      "file": "radio.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "ending a playlist discovers new music unless repeat is enabled",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4406,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:26:02.539Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "20f9d731624ed6980e44-0329952bcaf782feb28e",
+          "file": "radio.spec.ts",
+          "line": 3,
+          "column": 1
+        },
+        {
+          "title": "search radio excludes saved and heard songs, includes genre discovery",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4231,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:26:06.982Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "20f9d731624ed6980e44-8bfb2b7c66357f294680",
+          "file": "radio.spec.ts",
+          "line": 4,
+          "column": 1
+        },
+        {
+          "title": "playlist plays in order, shuffle changes queue and manual move determines next",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5033,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:26:11.224Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "20f9d731624ed6980e44-7bc967478759e982c165",
+          "file": "radio.spec.ts",
+          "line": 5,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "sessions.spec.ts",
+      "file": "sessions.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "save from search without playback, queue reorder and taste exclusion",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8495,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:26:16.281Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "316fd374235e8aec2ba4-c6f1fbdd1b1295abd811",
+          "file": "sessions.spec.ts",
+          "line": 3,
+          "column": 1
+        },
+        {
+          "title": "metadata importer reviews matches and persists playlist",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3923,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:26:24.795Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "316fd374235e8aec2ba4-28ad0b460896b8e95cf6",
+          "file": "sessions.spec.ts",
+          "line": 4,
+          "column": 1
+        },
+        {
+          "title": "player stays in viewport, lyrics remain sharp, shortcuts and timer work",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4431,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:26:28.733Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "316fd374235e8aec2ba4-556525ff71e11b958746",
+          "file": "sessions.spec.ts",
+          "line": 5,
+          "column": 1
+        },
+        {
+          "title": "favorite artists start a session without a recommendation server",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7202,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:26:33.186Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "316fd374235e8aec2ba4-76236a81276f4f96de37",
+          "file": "sessions.spec.ts",
+          "line": 7,
+          "column": 1
+        },
+        {
+          "title": "import selection and background job survive navigation and cancellation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5056,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:26:40.397Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "316fd374235e8aec2ba4-01cbfda2361eb6392a85",
+          "file": "sessions.spec.ts",
+          "line": 8,
+          "column": 1
+        },
+        {
+          "title": "background import saves only selected matches and preserves playlists created meanwhile",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7537,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:26:45.465Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "316fd374235e8aec2ba4-bce35f391a5f22691960",
+          "file": "sessions.spec.ts",
+          "line": 39,
+          "column": 1
+        },
+        {
+          "title": "failed searches finish with an honest summary and no empty playlist",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3883,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:26:53.012Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "316fd374235e8aec2ba4-934633c480c8dc048d1d",
+          "file": "sessions.spec.ts",
+          "line": 64,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "social.spec.ts",
+      "file": "social.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "shared avatars stay square and profile highlights follow the selected accent",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6960,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:26:56.921Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3bd26b923e159664f17e-b0a51a16764a1c9a2a41",
+          "file": "social.spec.ts",
+          "line": 4,
+          "column": 1
+        },
+        {
+          "title": "existing demo badges and frames render; notice categories keep distinct local icons",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 4157,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m20\u001b[39m\nReceived: \u001b[31m19.41021728515625\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m20\u001b[39m\nReceived: \u001b[31m19.41021728515625\u001b[39m\n    at C:\\Users\\ANTHONY\\Documents\\GitHub\\ZyroBox\\desktop\\tests\\browser\\social.spec.ts:41:64",
+                    "location": {
+                      "file": "C:\\Users\\ANTHONY\\Documents\\GitHub\\ZyroBox\\desktop\\tests\\browser\\social.spec.ts",
+                      "column": 64,
+                      "line": 41
+                    },
+                    "snippet": " \u001b[90m 39 |\u001b[39m   \u001b[36mconst\u001b[39m glyph\u001b[33m=\u001b[39mpanel\u001b[33m.\u001b[39mlocator(\u001b[32m'.notice-card'\u001b[39m)\u001b[33m.\u001b[39mfilter({hasText\u001b[33m:\u001b[39mname})\u001b[33m.\u001b[39mlocator(\u001b[32m'.notice-icon svg'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 40 |\u001b[39m   \u001b[36mawait\u001b[39m expect(glyph)\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 41 |\u001b[39m   \u001b[36mconst\u001b[39m bounds\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m glyph\u001b[33m.\u001b[39mboundingBox()\u001b[33m;\u001b[39mexpect(bounds\u001b[33m!\u001b[39m\u001b[33m.\u001b[39mwidth)\u001b[33m.\u001b[39mtoBe(\u001b[35m20\u001b[39m)\u001b[33m;\u001b[39mexpect(bounds\u001b[33m!\u001b[39m\u001b[33m.\u001b[39mheight)\u001b[33m.\u001b[39mtoBe(\u001b[35m20\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 42 |\u001b[39m   markup\u001b[33m.\u001b[39mpush(\u001b[36mawait\u001b[39m glyph\u001b[33m.\u001b[39minnerHTML())\u001b[33m;\u001b[39m\n \u001b[90m 43 |\u001b[39m  }\n \u001b[90m 44 |\u001b[39m  expect(\u001b[36mnew\u001b[39m \u001b[33mSet\u001b[39m(markup)\u001b[33m.\u001b[39msize)\u001b[33m.\u001b[39mtoBe(\u001b[35m4\u001b[39m)\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\ANTHONY\\Documents\\GitHub\\ZyroBox\\desktop\\tests\\browser\\social.spec.ts",
+                        "column": 64,
+                        "line": 41
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m20\u001b[39m\nReceived: \u001b[31m19.41021728515625\u001b[39m\n\n  39 |   const glyph=panel.locator('.notice-card').filter({hasText:name}).locator('.notice-icon svg');\n  40 |   await expect(glyph).toBeVisible();\n> 41 |   const bounds=await glyph.boundingBox();expect(bounds!.width).toBe(20);expect(bounds!.height).toBe(20);\n     |                                                                ^\n  42 |   markup.push(await glyph.innerHTML());\n  43 |  }\n  44 |  expect(new Set(markup).size).toBe(4);\n    at C:\\Users\\ANTHONY\\Documents\\GitHub\\ZyroBox\\desktop\\tests\\browser\\social.spec.ts:41:64"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:27:03.894Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\ANTHONY\\Documents\\GitHub\\ZyroBox\\desktop\\test-results\\social-existing-demo-badge-86760-s-keep-distinct-local-icons\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\ANTHONY\\Documents\\GitHub\\ZyroBox\\desktop\\test-results\\social-existing-demo-badge-86760-s-keep-distinct-local-icons\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\ANTHONY\\Documents\\GitHub\\ZyroBox\\desktop\\tests\\browser\\social.spec.ts",
+                    "column": 64,
+                    "line": 41
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "3bd26b923e159664f17e-688313e35071cdc4ce6f",
+          "file": "social.spec.ts",
+          "line": 28,
+          "column": 1
+        },
+        {
+          "title": "legacy local profile, truthful account screen and editor persist without authentication",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7912,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:27:08.908Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3bd26b923e159664f17e-f33162a423fd6ae88eef",
+          "file": "social.spec.ts",
+          "line": 49,
+          "column": 1
+        },
+        {
+          "title": "explicit demo friends, messages, blocking and notifications preserve audio",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6837,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:27:17.142Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3bd26b923e159664f17e-848cf395dacde846eeda",
+          "file": "social.spec.ts",
+          "line": 57,
+          "column": 1
+        },
+        {
+          "title": "music presence is opt-in and hidden in all non-online states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4900,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:27:23.991Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3bd26b923e159664f17e-8030b03886b8a92981bc",
+          "file": "social.spec.ts",
+          "line": 68,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "stabilization.spec.ts",
+      "file": "stabilization.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "an expired demo profile never falls back to the local identity",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3956,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:27:28.920Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a2318d7f8ee162e34ba8-1b9aa25273be0abd7ad4",
+          "file": "stabilization.spec.ts",
+          "line": 10,
+          "column": 1
+        },
+        {
+          "title": "saved large banners and existing preferences survive editing through Settings",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 14495,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:27:32.885Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a2318d7f8ee162e34ba8-59464bd2f0dcca0182e1",
+          "file": "stabilization.spec.ts",
+          "line": 22,
+          "column": 1
+        },
+        {
+          "title": "failed profile writes keep the saved identity and unrelated preferences intact",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3909,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:27:47.394Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a2318d7f8ee162e34ba8-ba60de52bbb734d7a20c",
+          "file": "stabilization.spec.ts",
+          "line": 60,
+          "column": 1
+        },
+        {
+          "title": "demo notice read, undo, deletion and reset do not persist into normal notifications",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8082,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:27:51.320Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a2318d7f8ee162e34ba8-32faf181afa009085ed8",
+          "file": "stabilization.spec.ts",
+          "line": 73,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "studio.spec.ts",
+      "file": "studio.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "sidebar exits settings and iTunes artwork stays opt-in and persistent",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 15618,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:27:59.435Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "64bdea7002f9c9cea9f4-af780a2bd49f54a27762",
+          "file": "studio.spec.ts",
+          "line": 3,
+          "column": 1
+        },
+        {
+          "title": "studio navigation, playlist, playback and lyrics remain usable",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5050,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:28:15.065Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "64bdea7002f9c9cea9f4-ed31568a1c2ec73cbc70",
+          "file": "studio.spec.ts",
+          "line": 29,
+          "column": 1
+        },
+        {
+          "title": "clicking artwork opens a centered player when lyrics are missing",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4358,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:28:20.129Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "64bdea7002f9c9cea9f4-6d8405cbbd1b59c56e5d",
+          "file": "studio.spec.ts",
+          "line": 71,
+          "column": 1
+        },
+        {
+          "title": "studio appearance and layout choice persist",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10413,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:28:24.507Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "64bdea7002f9c9cea9f4-aff836ee9c8af32db964",
+          "file": "studio.spec.ts",
+          "line": 86,
+          "column": 1
+        },
+        {
+          "title": "studio scrolls home, long playlists, artists and settings with the player fixed below",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4746,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:28:34.929Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "64bdea7002f9c9cea9f4-4e94ebdc12f8d1979b8a",
+          "file": "studio.spec.ts",
+          "line": 102,
+          "column": 1
+        },
+        {
+          "title": "notification mockup filters, swipes, undoes and persists real notices",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7988,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:28:39.691Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "64bdea7002f9c9cea9f4-5af69c18b75c2c3e1ff7",
+          "file": "studio.spec.ts",
+          "line": 126,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "themes.spec.ts",
+      "file": "themes.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "presets apply and persist; previews cancel and original theme restores",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7681,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:28:47.716Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d9a1a05a5866edb60a2f-30afe69c09107c85ba1e",
+          "file": "themes.spec.ts",
+          "line": 4,
+          "column": 1
+        },
+        {
+          "title": "create, export and reimport one portable theme file",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4673,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:28:55.409Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d9a1a05a5866edb60a2f-f71b68815ffb482fa38c",
+          "file": "themes.spec.ts",
+          "line": 5,
+          "column": 1
+        },
+        {
+          "title": "direct links apply instantly; invalid documents leave the previous theme intact",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4282,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:29:00.093Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d9a1a05a5866edb60a2f-6171486c0e4f13c31b06",
+          "file": "themes.spec.ts",
+          "line": 6,
+          "column": 1
+        },
+        {
+          "title": "theme storage failure is visible and does not overwrite active theme",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3952,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:29:04.394Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d9a1a05a5866edb60a2f-e7d46aa84a98b06ebbd1",
+          "file": "themes.spec.ts",
+          "line": 7,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "upgrade.spec.ts",
+      "file": "upgrade.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "track changes clear old timed lyrics while a delayed new source loads",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6013,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:29:08.387Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "805e295c1c0e8153e8c8-ee64923fdd72c9323404",
+          "file": "upgrade.spec.ts",
+          "line": 5,
+          "column": 1
+        },
+        {
+          "title": "hiding during a crossfade releases the outgoing decoder and background transitions use one deck",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4350,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:29:14.412Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "805e295c1c0e8153e8c8-bd81af24de5cd6a60400",
+          "file": "upgrade.spec.ts",
+          "line": 23,
+          "column": 1
+        },
+        {
+          "title": "background playback does not launch next-track extraction",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 13449,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:29:18.776Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "805e295c1c0e8153e8c8-faa20fe9a3f98a755b4e",
+          "file": "upgrade.spec.ts",
+          "line": 36,
+          "column": 1
+        },
+        {
+          "title": "karaoke progressively lights words, resets on line change and persists its toggle",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10577,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:29:32.235Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "805e295c1c0e8153e8c8-b402a36cc0805d8ce240",
+          "file": "upgrade.spec.ts",
+          "line": 47,
+          "column": 1
+        },
+        {
+          "title": "startup follows saved dark and light appearance before showing the player",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4230,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:29:42.822Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "805e295c1c0e8153e8c8-0a4cd37eb005bada7266",
+          "file": "upgrade.spec.ts",
+          "line": 76,
+          "column": 1
+        },
+        {
+          "title": "accent changes controls immediately, survives reload and no DOM tooltip remains",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7170,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:29:47.062Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "805e295c1c0e8153e8c8-32ed5ae80cab2d92e4d9",
+          "file": "upgrade.spec.ts",
+          "line": 85,
+          "column": 1
+        },
+        {
+          "title": "notification menu is anchored, counts fixed notices and persists read and dismissed state",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7941,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:29:54.243Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "805e295c1c0e8153e8c8-a420de4f40c25d4799d0",
+          "file": "upgrade.spec.ts",
+          "line": 97,
+          "column": 1
+        },
+        {
+          "title": "latest playback selection wins while first resolution is blocked",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4007,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:30:02.206Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "805e295c1c0e8153e8c8-37dfec0485073f5cf7e3",
+          "file": "upgrade.spec.ts",
+          "line": 110,
+          "column": 1
+        },
+        {
+          "title": "import keeps player usable and saves only the chosen songs",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4919,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:30:06.223Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "805e295c1c0e8153e8c8-664d241c4565fdf19682",
+          "file": "upgrade.spec.ts",
+          "line": 120,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-06T02:22:06.346Z",
+    "duration": 485484.33900000004,
+    "expected": 73,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

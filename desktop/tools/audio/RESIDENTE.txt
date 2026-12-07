@@ -1,0 +1,42 @@
+EXTRACTOR RESIDENTE DE HIKIBI BOX
+
+El servicio Rust extractor_service mantiene un proceso Python portable y carga
+yt-dlp una sola vez. La UI conserva los comandos Tauri search_music y
+resolve_music. Las llamadas se ejecutan en spawn_blocking y se comunican por
+stdin/stdout JSON, sin servidor HTTP ni puerto abierto.
+
+Una extracción a la vez, sin trabajo periódico mientras está inactivo.
+Se conservan los objetos YoutubeDL para búsquedas, YouTube y SoundCloud.
+Un cambio de canción normal reutiliza el proceso. Cancelar una extracción
+activa, interrumpir una tarea de fondo para reproducir, un fallo o superar
+45 segundos termina el proceso; la próxima solicitud lo vuelve a crear.
+La cola pendiente respeta las cancelaciones existentes. No se agrega un
+reintento infinito ni un retorno silencioso al ejecutable anterior.
+
+Windows Job Objects mantienen los límites de CPU existentes: 5% para tareas
+de reproducción y 2% para segundo plano, incluyendo runtimes hijos.
+Al cerrar la app se cierra el Job y termina el árbol de procesos, también
+ante la salida inesperada del proceso principal. El audio/WebView no está
+dentro de ese Job. Los límites no son una promesa del consumo total de la app.
+
+yt-dlp todavía puede iniciar Node para resolver desafíos JavaScript. La
+persistencia elimina el arranque de yt-dlp por pista; no elimina toda CPU
+de extracción, red, decodificación o interfaz. El proceso residente conserva
+memoria mientras la app está abierta; medir la RAM total antes de afirmar
+que se cumple un límite de 300 MB. No se instala un servicio de Windows.
+
+Preparación reproducible: scripts/prepare-extractor.ps1. Instala solo dentro
+de tools/audio/python, comprueba SHA-256 y la firma del ejecutable Python.
+La compilación requiere incluir toda tools/audio. No basta copiar solo el exe.
+
+Python 3.14.10, Python Software Foundation:
+https://www.python.org/ftp/python/3.14.10/
+Licencia incluida en python/LICENSE.txt.
+yt-dlp 2026.11.23: https://github.com/yt-dlp/yt-dlp
+yt-dlp-ejs 0.8.0: https://github.com/yt-dlp/ejs
+Las licencias de los paquetes se conservan en sus carpetas dist-info.
+Node.js mantiene la versión y los créditos de NOTICE.md.
+
+Pruebas: cargo test --lib; node scripts/test-resident-extractor.mjs.
+Comparativa CPU: benchmarks/extractors/measure-resident.ps1; mide el árbol
+completo de procesos, sin los límites de producción, y exige audio válido.

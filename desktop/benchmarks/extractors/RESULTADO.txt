@@ -1,0 +1,30 @@
+RESULTADO DEL PILOTO LOCAL - 3 DE DICIEMBRE DE 2026
+
+Datos: results/20261203-182046/results.json y summary.json.
+Tres canciones, dos repeticiones por ruta; procesos nuevos, orden alternado.
+
+yt-dlp: seis intentos exitosos. Picos por intento: 7,72 a 11,73% de CPU
+normalizada por procesadores lógicos. Trabajo total: 2,89 a 3,09 segundos
+de CPU. Primeros bytes: 10,24 a 12,11 segundos desde el inicio del worker.
+El tiempo hasta los primeros bytes incluye la red; no es tiempo hasta oír audio.
+
+YouTube.js 18.3.0: cero de seis intentos entregaron audio. Todos fallaron
+durante la resolución (decipher_failed). No hay pares válidos comparables,
+por lo que el resumen deja las medianas comparativas en null.
+Sus consumos al fallar NO sirven para afirmar que es más rápido o ligero.
+El adaptador usa el intérprete requerido por la documentación de YouTube.js:
+https://ytjs.dev/guide/getting-started#providing-a-custom-javascript-interpreter
+
+Conclusión: este piloto no permite elegir un sustituto del extractor. Tampoco
+prueba que yt-dlp sea la causa exclusiva del 41% de CPU observado en HiKibi Box.
+Mide extracción y primeros bytes, sin decodificación, WebView, letras, portadas
+ni otros trabajos de la app, y ambos procesos tienen prioridad inferior a normal.
+No se sustituyó el motor de la aplicación basándose en esta prueba fallida.
+
+El directorio 20261203-181854 corresponde a una ejecución preliminar del
+adaptador antes de corregir su envoltorio de evaluación; no debe usarse para
+comparaciones. El resumen del piloto tampoco promete mejoras en videojuegos.
+
+Antes de decidir una migración falta conseguir audio válido con la alternativa
+directa, repetir pares del mismo formato y contrastar con una traza del cambio
+de pista dentro de la app. El script queda preparado para repetir ese análisis.

@@ -1,0 +1,10 @@
+﻿const {chromium}=require('playwright');
+(async()=>{const browser=await chromium.connectOverCDP('http://127.0.0.1:9335');try{const page=browser.contexts()[0].pages()[0];
+await page.evaluate(()=>{localStorage.setItem('hb-language','es');localStorage.setItem('hb-profile-v1',JSON.stringify({name:'CPU test',photo:''}));});await page.reload();await page.locator('.startup').waitFor({state:'hidden'});
+await page.getByRole('textbox',{name:'Buscar canciones o artistas'}).fill('Daft Punk');await page.getByRole('button',{name:'Buscar',exact:true}).click();await page.waitForSelector('.catalog-card',{timeout:60000});
+const buttons=page.locator('.catalog-card button[aria-label^="Reproducir "]');await buttons.first().click();await page.waitForFunction(()=>[...document.querySelectorAll('audio')].some(a=>!a.paused&&a.currentTime>2),{},{timeout:60000});console.log('PLAYING',new Date().toISOString());
+const firstSource=await page.locator('audio[data-active=true]').evaluate(a=>a.src);
+await buttons.nth(1).click();await page.waitForFunction(old=>{const a=document.querySelector('audio[data-active=true]');return a&&a.src!==old&&!a.paused&&a.currentTime>1;},firstSource,{timeout:60000});console.log('MANUAL CHANGE',new Date().toISOString());
+const secondSource=await page.locator('audio[data-active=true]').evaluate(a=>a.src);
+await page.locator('audio[data-active=true]').evaluate(a=>{if(Number.isFinite(a.duration))a.currentTime=a.duration-.5;});await page.waitForFunction(old=>{const a=document.querySelector('audio[data-active=true]');return a&&a.src!==old&&!a.paused&&a.currentTime>1;},secondSource,{timeout:60000});console.log('AUTO CHANGE',new Date().toISOString(),await page.locator('audio[data-active=true]').evaluate(a=>({time:a.currentTime,paused:a.paused,error:a.error?.code}))); 
+}finally{await browser.close();}})().catch(e=>{console.error(e.message);process.exitCode=1;});

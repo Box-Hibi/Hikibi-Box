@@ -1,0 +1,3 @@
+import {t} from './i18n';
+import {useEffect,useRef} from 'react';import type {ReactNode} from 'react';import Icon from './Icon';
+export default function SessionDialog({title,onClose,children}:{title:string;onClose:()=>void;children:ReactNode}){const ref=useRef<HTMLDialogElement>(null);useEffect(()=>{const node=ref.current!;node.showModal();return()=>node.close();},[]);return <dialog ref={ref} aria-label={title} className="session-dialog" onCancel={e=>{e.preventDefault();onClose();}}><header><h2>{title}</h2><button aria-label={t("Cerrar ")+title} onClick={onClose}><Icon name="close"/></button></header>{children}</dialog>;}

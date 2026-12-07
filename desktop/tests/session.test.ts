@@ -1,0 +1,5 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {recordListen,recommendations,moveItem,contrastText,emptyTaste} from '../src/Modules/UI/musicTaste.ts';
+test('skips short plays and excludes taste without deleting library',()=>{assert.equal(recordListen(emptyTaste,'a',19),emptyTaste);const t=recordListen(emptyTaste,'a',30,100);assert.equal(t.history.length,1);assert.deepEqual(recommendations([{id:'a',artist:'A'},{id:'b',artist:'B'}],{...t,excluded:['a']}).today.map(s=>s.id),['b']);});
+test('daily mixes are deterministic and disjoint',()=>{const songs=Array.from({length:20},(_,i)=>({id:String(i),artist:'Artist'}));const a=recommendations(songs,emptyTaste,'2026-11-29'),b=recommendations(songs,emptyTaste,'2026-11-29');assert.deepEqual(a,b);assert.equal(new Set(a.mixes.flat().map(s=>s.id)).size,20);});
+test('queue drag preserves every entry and permits duplicates',()=>{assert.deepEqual(moveItem(['a','b','a'],0,2),['b','a','a']);assert.deepEqual(moveItem(['a'],5,0),['a']);});
+test('contrasting labels for both luminance extremes',()=>{assert.equal(contrastText('#ffffff'),'#111111');assert.equal(contrastText('#000000'),'#ffffff');});

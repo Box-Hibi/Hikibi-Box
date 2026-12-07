@@ -1,0 +1,16 @@
+import {usePageVisible} from './usePageVisible';
+import {t} from './i18n';
+import {useEffect,useRef,useState} from 'react';
+type CapturableAudio=HTMLAudioElement&{captureStream?:()=>MediaStream};
+/** Tap a captured copy; never reroute the audible media element through Web Audio. */
+export default function AudioVisualizer({audio,playing,enabled,trackId}:{audio:HTMLAudioElement|null;playing:boolean;enabled:boolean;trackId:string}){
+ const pageVisible=usePageVisible();
+ const canvas=useRef<HTMLCanvasElement>(null);const [available,setAvailable]=useState(true);
+ useEffect(()=>{if(!pageVisible||!enabled||!audio||!playing||!canvas.current)return;const element=audio as CapturableAudio;const target=canvas.current;let frame=0,context:AudioContext|undefined,stream:MediaStream|undefined,disposed=false,last=0,visible=true;
+ const clear=()=>{target.getContext('2d')?.clearRect(0,0,target.width,target.height);};
+ const stop=()=>{cancelAnimationFrame(frame);frame=0;stream?.getTracks().forEach(t=>t.stop());stream=undefined;const previous=context;context=undefined;void previous?.close();clear();};
+ const start=async()=>{if(disposed||document.hidden||!visible||context)return;try{if(!element.captureStream)throw Error('Capture unavailable');stream=element.captureStream();if(!stream.getAudioTracks().length)throw Error('No capture track');const ctx=new AudioContext();context=ctx;const source=ctx.createMediaStreamSource(stream);const analyser=ctx.createAnalyser();analyser.fftSize=512;analyser.smoothingTimeConstant=.8;source.connect(analyser);await ctx.resume();if(disposed||context!==ctx)return;setAvailable(true);const bins=new Uint8Array(analyser.frequencyBinCount);const color=getComputedStyle(target).color;const draw=(now:number)=>{if(disposed||context!==ctx)return;frame=requestAnimationFrame(draw);if(now-last<1000/24)return;last=now;analyser.getByteFrequencyData(bins);const paint=target.getContext('2d');if(!paint)return;paint.clearRect(0,0,target.width,target.height);paint.fillStyle=color;const count=24,gap=3,width=(target.width-gap*(count-1))/count;for(let i=0;i<count;i++){const from=Math.floor(Math.pow(i/count,1.7)*bins.length),to=Math.max(from+1,Math.floor(Math.pow((i+1)/count,1.7)*bins.length));let peak=0;for(let j=from;j<to;j++)peak=Math.max(peak,bins[j]||0);const height=peak/255*target.height;paint.fillRect(i*(width+gap),target.height-height,width,height);}};frame=requestAnimationFrame(draw);}catch{stop();if(!disposed)setAvailable(false);}};
+ const update=()=>{if(document.hidden||!visible)stop();else void start();};const observer=new IntersectionObserver(entries=>{visible=entries[0]?.isIntersecting??false;update();});observer.observe(target);document.addEventListener('visibilitychange',update);const ready=()=>void start();audio.addEventListener('playing',ready);void start();return()=>{disposed=true;observer.disconnect();document.removeEventListener('visibilitychange',update);audio.removeEventListener('playing',ready);stop();};
+ },[audio,playing,enabled,trackId,pageVisible]);
+ return enabled?<canvas ref={canvas} width={260} height={38} className="audio-visualizer" aria-label={available?t("Espectro de audio"):t("Esta fuente no permite visualizar el audio")} title={available?t("Audio en tiempo real"):t("La fuente no permite capturar audio; la reproducción continúa")}/>:null;
+}

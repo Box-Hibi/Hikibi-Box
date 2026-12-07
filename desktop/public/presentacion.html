@@ -1,0 +1,943 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fffaf6">
+<meta name="description" content="HIKIBIBOX: descubre, escucha y organiza tu música desde tu escritorio.">
+<title>HIKIBIBOX — Tu música, tu espacio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  color-scheme: light;
+  --bg:#fffaf6;
+  --surface:#ffffff;
+  --surface2:#fff0e5;
+  --text:#171717;
+  --muted:#77716d;
+  --orange:#f47719;
+  --orange2:#ff963e;
+  --border:rgba(30,20,10,.09);
+  --header:rgba(255,250,246,.88);
+  --shadow:0 25px 70px rgba(120,65,20,.13);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg:#111113;
+  --surface:#1b1b1f;
+  --surface2:#252327;
+  --text:#f7f4f1;
+  --muted:#aaa3a0;
+  --orange:#ff8128;
+  --orange2:#ffa052;
+  --border:rgba(255,255,255,.09);
+  --header:rgba(17,17,19,.88);
+  --shadow:0 25px 70px rgba(0,0,0,.4);
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:100px;
+}
+
+body {
+  font-family:'DM Sans',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+  transition:background .35s,color .35s;
+}
+
+a { color:inherit;text-decoration:none; }
+button { font:inherit; }
+.container { width:min(1160px,calc(100% - 48px));margin:auto; }
+
+/* NAVEGACIÓN */
+
+header {
+  height:82px;
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:var(--header);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+}
+
+.navbar {
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  font-family:'Outfit',sans-serif;
+  font-size:25px;
+  font-weight:800;
+  letter-spacing:-1.2px;
+}
+
+.brand-name span { color:var(--orange); }
+
+.brand-icon {
+  width:43px;
+  height:43px;
+  border-radius:13px;
+  background:linear-gradient(145deg,#ff963e,#ed6500);
+  display:grid;
+  place-items:center;
+  box-shadow:0 7px 18px rgba(244,119,25,.23);
+}
+
+.brand-icon svg { width:29px;height:29px; }
+
+.nav-links {
+  display:flex;
+  align-items:center;
+  gap:35px;
+}
+
+.nav-links a {
+  color:var(--muted);
+  font-size:14px;
+  font-weight:600;
+  transition:color .2s;
+}
+
+.nav-links a:hover { color:var(--orange); }
+
+.nav-actions { display:flex;align-items:center;gap:14px; }
+
+/* INTERRUPTOR SOL / LUNA */
+
+.theme-toggle {
+  width:76px;
+  height:39px;
+  padding:4px;
+  border:1px solid var(--border);
+  border-radius:30px;
+  background:var(--surface2);
+  cursor:pointer;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.toggle-circle {
+  position:absolute;
+  width:31px;
+  height:31px;
+  left:4px;
+  top:3px;
+  border-radius:50%;
+  background:white;
+  box-shadow:0 2px 8px rgba(0,0,0,.13);
+  display:grid;
+  place-items:center;
+  transition:transform .38s cubic-bezier(.2,.8,.2,1),background .3s;
+  z-index:2;
+}
+
+[data-theme="dark"] .toggle-circle {
+  transform:translateX(36px);
+  background:#38343f;
+}
+
+.toggle-circle svg { width:18px;height:18px; }
+.sun { color:#f39a19; }
+.moon { color:#c7a6ff; }
+
+.toggle-icon {
+  width:29px;
+  display:grid;
+  place-items:center;
+  z-index:1;
+}
+
+.toggle-icon svg { width:17px;height:17px; }
+
+.menu-button {
+  display:none;
+  background:none;
+  color:var(--text);
+  border:0;
+  font-size:25px;
+  cursor:pointer;
+}
+
+/* HERO */
+
+.hero {
+  position:relative;
+  padding:90px 0 85px;
+  overflow:hidden;
+}
+
+.hero::before {
+  content:"";
+  position:absolute;
+  width:580px;
+  height:580px;
+  right:-170px;
+  top:-260px;
+  border:35px solid rgba(244,119,25,.10);
+  border-radius:50%;
+  box-shadow:0 0 0 45px rgba(244,119,25,.045),0 0 0 100px rgba(244,119,25,.025);
+  pointer-events:none;
+}
+
+.hero-grid {
+  display:grid;
+  grid-template-columns:.92fr 1.08fr;
+  align-items:center;
+  gap:45px;
+  position:relative;
+  z-index:1;
+}
+
+.eyebrow {
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 16px;
+  border:1px solid var(--border);
+  background:var(--surface);
+  border-radius:40px;
+  color:var(--muted);
+  font-size:13px;
+  font-weight:600;
+  margin-bottom:25px;
+}
+
+.eyebrow-dot {
+  width:9px;
+  height:9px;
+  background:var(--orange);
+  border-radius:50%;
+  box-shadow:0 0 0 5px rgba(244,119,25,.12);
+}
+
+h1 {
+  font-family:'Outfit',sans-serif;
+  font-size:clamp(48px,5.4vw,76px);
+  line-height:.99;
+  letter-spacing:-4px;
+  font-weight:800;
+  margin-bottom:24px;
+}
+
+.highlight { color:var(--orange); }
+
+.hero-description {
+  max-width:470px;
+  font-size:18px;
+  line-height:1.7;
+  color:var(--muted);
+  margin-bottom:32px;
+}
+
+.hero-buttons {
+  display:flex;
+  align-items:center;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+.button-primary {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  padding:17px 24px;
+  border-radius:15px;
+  background:linear-gradient(110deg,#ff963e,#ed6500);
+  color:white;
+  font-weight:700;
+  font-size:15px;
+  box-shadow:0 12px 28px rgba(244,119,25,.25);
+  transition:transform .25s,box-shadow .25s;
+}
+
+.button-primary:hover {
+  transform:translateY(-3px);
+  box-shadow:0 17px 32px rgba(244,119,25,.32);
+}
+
+.button-primary svg { width:19px;height:19px; }
+
+.button-secondary {
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  font-weight:700;
+  font-size:14px;
+  transition:color .2s;
+}
+
+.button-secondary:hover { color:var(--orange); }
+
+.play-circle {
+  width:43px;
+  height:43px;
+  display:grid;
+  place-items:center;
+  border:1px solid var(--border);
+  background:var(--surface);
+  border-radius:50%;
+}
+
+/* CAPTURA REAL DE TU APLICACIÓN */
+
+.app-preview { position:relative;min-width:0; }
+
+.preview-glow {
+  position:absolute;
+  inset:12% 4%;
+  background:var(--orange);
+  opacity:.18;
+  filter:blur(65px);
+  border-radius:50%;
+}
+
+.preview-frame {
+  position:relative;
+  padding:7px;
+  border-radius:20px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  box-shadow:var(--shadow);
+  transform:perspective(1200px) rotateY(-4deg) rotateX(2deg);
+  transition:transform .5s ease;
+}
+
+.preview-frame:hover {
+  transform:perspective(1200px) rotateY(0) rotateX(0) translateY(-5px);
+}
+
+.preview-frame img {
+  display:block;
+  width:100%;
+  height:auto;
+  border-radius:13px;
+}
+
+.preview-caption {
+  position:absolute;
+  right:18px;
+  bottom:-17px;
+  background:var(--surface);
+  color:var(--muted);
+  border:1px solid var(--border);
+  border-radius:30px;
+  padding:9px 15px;
+  font-size:11px;
+  font-weight:700;
+  box-shadow:0 8px 20px rgba(0,0,0,.08);
+}
+
+/* CARACTERÍSTICAS */
+
+.features { padding:30px 0 100px; }
+
+.section-heading {
+  text-align:center;
+  max-width:650px;
+  margin:0 auto 45px;
+}
+
+.section-heading h2 {
+  font-family:'Outfit',sans-serif;
+  font-size:clamp(32px,4vw,45px);
+  letter-spacing:-1.5px;
+  margin-bottom:13px;
+}
+
+.section-heading p {
+  color:var(--muted);
+  line-height:1.7;
+}
+
+.feature-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:17px;
+}
+
+.feature-card {
+  padding:26px 22px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:20px;
+  transition:transform .25s,border .25s,box-shadow .25s;
+}
+
+.feature-card:hover {
+  transform:translateY(-6px);
+  border-color:rgba(244,119,25,.4);
+  box-shadow:var(--shadow);
+}
+
+.feature-icon {
+  width:48px;
+  height:48px;
+  border-radius:14px;
+  display:grid;
+  place-items:center;
+  background:var(--surface2);
+  color:var(--orange);
+  margin-bottom:19px;
+}
+
+.feature-icon svg { width:24px;height:24px; }
+
+.feature-card h3 {
+  font-family:'Outfit',sans-serif;
+  font-size:17px;
+  margin-bottom:9px;
+}
+
+.feature-card p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.7;
+}
+
+/* DESCARGA */
+
+.download-section { padding:25px 0 100px; }
+
+.download-box {
+  position:relative;
+  overflow:hidden;
+  border-radius:28px;
+  padding:65px 55px;
+  background:linear-gradient(115deg,#f47719,#f05d0b);
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:30px;
+}
+
+.download-box::after {
+  content:"";
+  position:absolute;
+  width:350px;
+  height:350px;
+  right:5%;
+  top:-210px;
+  border:35px solid rgba(255,255,255,.13);
+  border-radius:50%;
+  box-shadow:0 0 0 40px rgba(255,255,255,.07);
+}
+
+.download-content { position:relative;z-index:1; }
+
+.download-box h2 {
+  font-family:'Outfit',sans-serif;
+  font-size:clamp(30px,4vw,43px);
+  letter-spacing:-1.5px;
+  margin-bottom:12px;
+}
+
+.download-box p {
+  color:rgba(255,255,255,.85);
+  line-height:1.7;
+  max-width:510px;
+  margin-bottom:25px;
+}
+
+.download-box .button-primary {
+  background:#171717;
+  box-shadow:none;
+}
+
+.download-box .button-primary:hover { background:#303030; }
+
+.download-decoration {
+  position:relative;
+  z-index:1;
+  font-size:100px;
+  opacity:.85;
+  font-weight:800;
+  font-family:'Outfit',sans-serif;
+}
+
+/* ACERCA DE */
+
+.about {
+  padding:20px 0 100px;
+}
+
+.about-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  gap:60px;
+}
+
+.about h2 {
+  font-family:'Outfit',sans-serif;
+  font-size:38px;
+  letter-spacing:-1.5px;
+  margin-bottom:18px;
+}
+
+.about p {
+  color:var(--muted);
+  line-height:1.8;
+  margin-bottom:16px;
+}
+
+.about-visual {
+  min-height:260px;
+  display:grid;
+  place-items:center;
+  border-radius:25px;
+  background:var(--surface2);
+  border:1px solid var(--border);
+  position:relative;
+  overflow:hidden;
+}
+
+.about-logo {
+  width:115px;
+  height:115px;
+  border-radius:32px;
+  background:linear-gradient(145deg,#ff963e,#ed6500);
+  display:grid;
+  place-items:center;
+  box-shadow:0 20px 55px rgba(244,119,25,.25);
+}
+
+.about-logo svg { width:75px;height:75px; }
+
+/* FOOTER */
+
+footer {
+  border-top:1px solid var(--border);
+  padding:30px 0;
+}
+
+.footer-content {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+.footer-copy {
+  color:var(--muted);
+  font-size:13px;
+}
+
+.footer-links {
+  display:flex;
+  gap:23px;
+  color:var(--muted);
+  font-size:13px;
+}
+
+.footer-links a:hover { color:var(--orange); }
+
+.fade-in {
+  opacity:0;
+  transform:translateY(22px);
+  transition:opacity .7s ease,transform .7s ease;
+}
+
+.fade-in.visible {
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px) {
+  .hero-grid { grid-template-columns:1fr;gap:55px; }
+  .hero-text { max-width:650px; }
+  .app-preview { max-width:750px;margin:auto;width:100%; }
+  .feature-grid { grid-template-columns:repeat(2,1fr); }
+  .download-decoration { font-size:75px; }
+}
+
+@media(max-width:650px) {
+  header { height:72px; }
+  .container { width:min(100% - 34px,1160px); }
+  .brand { font-size:21px; }
+  .brand-icon { width:39px;height:39px; }
+  .menu-button { display:block; }
+  .nav-links {
+    display:none;
+    position:absolute;
+    top:72px;
+    left:0;
+    width:100%;
+    padding:22px;
+    background:var(--surface);
+    border-bottom:1px solid var(--border);
+    flex-direction:column;
+    align-items:flex-start;
+    gap:23px;
+  }
+  .nav-links.open { display:flex; }
+  .hero { padding:65px 0 65px; }
+  h1 { letter-spacing:-2.5px; }
+  .hero-description { font-size:16px; }
+  .preview-frame { transform:none; }
+  .feature-grid { grid-template-columns:1fr 1fr;gap:11px; }
+  .feature-card { padding:20px 15px; }
+  .download-box {
+    padding:40px 27px;
+    flex-direction:column;
+    align-items:flex-start;
+  }
+  .download-decoration { display:none; }
+  .about-grid { grid-template-columns:1fr;gap:30px; }
+  .about h2 { font-size:32px; }
+  .footer-content { flex-direction:column;align-items:flex-start; }
+  .footer-links { flex-wrap:wrap; }
+}
+
+@media(max-width:390px) {
+  .feature-grid { grid-template-columns:1fr; }
+  .hero-buttons { align-items:flex-start;flex-direction:column; }
+}
+
+/* ACCESIBILIDAD */
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    scroll-behavior:auto!important;
+    animation-duration:.01ms!important;
+    transition-duration:.01ms!important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container navbar">
+
+    <a href="#inicio" class="brand" aria-label="HIKIBIBOX Inicio">
+      <div class="brand-icon">
+        <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <circle cx="20" cy="20" r="15" stroke="white" stroke-width="2.8"/>
+          <circle cx="20" cy="20" r="9" stroke="white" stroke-width="2.8"/>
+          <path d="M20 20c0-4 6-4 6 0s-3 7-7 7c-6 0-10-5-10-11" stroke="white" stroke-width="2.8" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="brand-name">HIKIBI<span>BOX</span></div>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#inicio">Inicio</a>
+      <a href="#caracteristicas">Características</a>
+      <a href="#descargar">Descargar</a>
+      <a href="#acerca">Acerca de</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema" title="Cambiar modo claro u oscuro">
+        <span class="toggle-icon">
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>
+          </svg>
+        </span>
+
+        <span class="toggle-circle" id="toggleCircle">
+          <svg class="sun" id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>
+          </svg>
+        </span>
+
+        <span class="toggle-icon">
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/>
+          </svg>
+        </span>
+      </button>
+
+      <button class="menu-button" id="menuButton" aria-label="Abrir menú">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" id="inicio">
+  <div class="container hero-grid">
+
+    <div class="hero-text fade-in">
+      <div class="eyebrow">
+        <span class="eyebrow-dot"></span>
+        Tu reproductor musical de escritorio
+      </div>
+
+      <h1>Descubre y disfruta <span class="highlight">la música.</span></h1>
+
+      <p class="hero-description">
+        HIKIBIBOX, tu espacio musical sin límites.
+        Escucha, explora y vive la música como nunca antes.
+      </p>
+
+      <div class="hero-buttons">
+        <a class="button-primary" href="#descargar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/>
+          </svg>
+          Descargar HIKIBIBOX
+          <span>→</span>
+        </a>
+
+        <a class="button-secondary" href="#caracteristicas">
+          <span class="play-circle">▶</span>
+          Ver características
+        </a>
+      </div>
+    </div>
+
+    <div class="app-preview fade-in">
+      <div class="preview-glow"></div>
+      <div class="preview-frame">
+        <!-- Sube tu captura real al repositorio con este nombre -->
+        <img
+          src="captura-hikibibox.webp"
+          alt="Captura real de HIKIBIBOX mostrando el reproductor musical"
+          onerror="this.onerror=null;this.src='https://placehold.co/1000x600/202020/ffffff?text=Sube+captura-hikibibox.webp+a+tu+repositorio';"
+        >
+      </div>
+      <div class="preview-caption">HIKIBIBOX · Aplicación de escritorio</div>
+    </div>
+
+  </div>
+</section>
+
+<section class="features" id="caracteristicas">
+  <div class="container">
+
+    <div class="section-heading fade-in">
+      <div class="eyebrow"><span class="eyebrow-dot"></span> Una nueva experiencia musical</div>
+      <h2>Todo lo que necesitas para disfrutar la música</h2>
+      <p>Una experiencia pensada para que descubras, organices y disfrutes tus canciones desde tu escritorio.</p>
+    </div>
+
+    <div class="feature-grid">
+
+      <article class="feature-card fade-in">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="m13 2-3 8h7l-6 12 1-9H5l8-11Z"/>
+          </svg>
+        </div>
+        <h3>Rendimiento ligero</h3>
+        <p>Una aplicación de escritorio diseñada para ofrecer una experiencia fluida y eficiente.</p>
+      </article>
+
+      <article class="feature-card fade-in">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 18V5l12-2v13"/>
+            <circle cx="6" cy="18" r="3"/>
+            <circle cx="18" cy="16" r="3"/>
+          </svg>
+        </div>
+        <h3>Tu música favorita</h3>
+        <p>Explora canciones, artistas y géneros para encontrar música que te guste.</p>
+      </article>
+
+      <article class="feature-card fade-in">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <path d="m7 10 5 5 5-5M12 15V3"/>
+          </svg>
+        </div>
+        <h3>Descargas</h3>
+        <p>Organiza tu música y accede a las descargas disponibles desde tu biblioteca.</p>
+      </article>
+
+      <article class="feature-card fade-in">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/>
+          </svg>
+        </div>
+        <h3>Experiencia personal</h3>
+        <p>Una biblioteca musical que puedes organizar y adaptar a tus gustos.</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="download-section" id="descargar">
+  <div class="container">
+    <div class="download-box fade-in">
+      <div class="download-content">
+        <h2>Tu música te está esperando.</h2>
+        <p>Descubre HIKIBIBOX y lleva tu experiencia musical a otro nivel. Descarga la aplicación para tu escritorio.</p>
+        <!-- IMPORTANTE: reemplaza el enlace por el de tus GitHub Releases -->
+        <a class="button-primary" href="https://github.com/TU-USUARIO/TU-REPOSITORIO/releases/latest" target="_blank" rel="noopener noreferrer">
+          Descargar para Windows →
+        </a>
+      </div>
+      <div class="download-decoration">♫</div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="acerca">
+  <div class="container about-grid">
+
+    <div class="fade-in">
+      <div class="eyebrow"><span class="eyebrow-dot"></span> Conoce HIKIBIBOX</div>
+      <h2>La música, a tu manera.</h2>
+      <p>
+        HIKIBIBOX es un reproductor musical de escritorio creado para reunir
+        tu música en un solo lugar, con una interfaz moderna y una experiencia
+        pensada para disfrutar cada canción.
+      </p>
+      <p>
+        Estamos trabajando para seguir mejorando la aplicación y ofrecer
+        nuevas funciones y experiencias.
+      </p>
+    </div>
+
+    <div class="about-visual fade-in">
+      <div class="about-logo">
+        <svg viewBox="0 0 40 40" fill="none">
+          <circle cx="20" cy="20" r="15" stroke="white" stroke-width="2.8"/>
+          <circle cx="20" cy="20" r="9" stroke="white" stroke-width="2.8"/>
+          <path d="M20 20c0-4 6-4 6 0s-3 7-7 7c-6 0-10-5-10-11" stroke="white" stroke-width="2.8" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container footer-content">
+    <a href="#inicio" class="brand">
+      <div class="brand-icon">
+        <svg viewBox="0 0 40 40" fill="none">
+          <circle cx="20" cy="20" r="15" stroke="white" stroke-width="2.8"/>
+          <circle cx="20" cy="20" r="9" stroke="white" stroke-width="2.8"/>
+          <path d="M20 20c0-4 6-4 6 0s-3 7-7 7c-6 0-10-5-10-11" stroke="white" stroke-width="2.8" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="brand-name">HIKIBI<span>BOX</span></div>
+    </a>
+
+    <p class="footer-copy">© <span id="year"></span> HIKIBIBOX. Todos los derechos reservados.</p>
+
+    <div class="footer-links">
+      <!-- Cambia estos enlaces por los tuyos -->
+      <a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="#descargar">Descargar</a>
+      <a href="#acerca">Acerca de</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// TEMA CLARO / OSCURO
+const themeToggle = document.getElementById('themeToggle');
+const themeIcon = document.getElementById('themeIcon');
+const root = document.documentElement;
+
+const sunIcon = `
+<circle cx="12" cy="12" r="4"/>
+<path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>
+`;
+
+const moonIcon = `
+<path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/>
+`;
+
+function setTheme(theme) {
+  root.setAttribute('data-theme', theme);
+  localStorage.setItem('hikibibox-theme', theme);
+
+  themeIcon.innerHTML = theme === 'dark' ? moonIcon : sunIcon;
+  themeIcon.setAttribute('class', theme === 'dark' ? 'moon' : 'sun');
+
+  document.querySelector('meta[name="theme-color"]')
+    .setAttribute('content', theme === 'dark' ? '#111113' : '#fffaf6');
+
+  themeToggle.setAttribute(
+    'aria-label',
+    theme === 'dark' ? 'Activar modo claro' : 'Activar modo oscuro'
+  );
+}
+
+// El modo claro es el predeterminado.
+const savedTheme = localStorage.getItem('hikibibox-theme');
+setTheme(savedTheme === 'dark' ? 'dark' : 'light');
+
+themeToggle.addEventListener('click', () => {
+  const current = root.getAttribute('data-theme');
+  setTheme(current === 'dark' ? 'light' : 'dark');
+});
+
+// MENÚ PARA MÓVILES
+const menuButton = document.getElementById('menuButton');
+const navLinks = document.getElementById('navLinks');
+
+menuButton.addEventListener('click', () => {
+  navLinks.classList.toggle('open');
+  menuButton.textContent = navLinks.classList.contains('open') ? '✕' : '☰';
+});
+
+navLinks.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    menuButton.textContent = '☰';
+  });
+});
+
+// ANIMACIONES AL DESPLAZARSE
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.fade-in').forEach(element => {
+  observer.observe(element);
+});
+
+// AÑO AUTOMÁTICO
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>

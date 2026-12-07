@@ -1,0 +1,207 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\ANTHONY\\Documents\\GitHub\\ZyroBox\\desktop\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config=playwright.stability.config.ts",
+      "--grep",
+      "notice categories|optional iTunes art"
+    ],
+    "configFile": "C:\\Users\\ANTHONY\\Documents\\GitHub\\ZyroBox\\desktop\\playwright.stability.config.ts",
+    "rootDir": "C:/Users/ANTHONY/Documents/GitHub/ZyroBox/desktop/tests/browser",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/ANTHONY/Documents/GitHub/ZyroBox/desktop/stability-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Users/ANTHONY/Documents/GitHub/ZyroBox/desktop/tests/browser",
+        "testIgnore": [],
+        "testMatch": [
+          "desktop-small.spec.ts",
+          "upgrade.spec.ts",
+          "social.spec.ts",
+          "polish.spec.ts"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\ANTHONY\\Documents\\GitHub\\ZyroBox\\desktop\\stability-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "C:\\Users\\ANTHONY\\Documents\\GitHub\\ZyroBox\\desktop\\tests\\browser",
+        "snapshotDir": "C:\\Users\\ANTHONY\\Documents\\GitHub\\ZyroBox\\desktop\\tests\\browser",
+        "testIgnore": [],
+        "testMatch": [
+          "desktop-small.spec.ts",
+          "upgrade.spec.ts",
+          "social.spec.ts",
+          "polish.spec.ts"
+        ],
+        "timeout": 30000,
+        "use": {
+          "channel": "msedge",
+          "headless": true,
+          "baseURL": "http://127.0.0.1:1423",
+          "viewport": {
+            "width": 1280,
+            "height": 960
+          },
+          "screenshot": "only-on-failure"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "stability-results/report.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npm run dev -- --port 1423",
+      "url": "http://127.0.0.1:1423",
+      "reuseExistingServer": false
+    }
+  },
+  "suites": [
+    {
+      "title": "polish.spec.ts",
+      "file": "polish.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "optional iTunes art fills the square cover without an overlaid credit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5855,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:28:04.023Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "12948a1c8bc2a97af126-b5ebba2a400e9139b669",
+          "file": "polish.spec.ts",
+          "line": 8,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "social.spec.ts",
+      "file": "social.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "existing demo badges and frames render; notice categories keep distinct local icons",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4729,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T02:28:10.469Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3bd26b923e159664f17e-688313e35071cdc4ce6f",
+          "file": "social.spec.ts",
+          "line": 28,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-06T02:28:01.376Z",
+    "duration": 14806.038,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

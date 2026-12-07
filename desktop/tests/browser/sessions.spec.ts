@@ -1,0 +1,74 @@
+import {test,expect} from '@playwright/test';import {mockMusic,enter,search,playSong} from './fixtures';
+test.beforeEach(async({page})=>{await mockMusic(page);await enter(page);});
+test('save from search without playback, queue reorder and taste exclusion',async({page})=>{await search(page);await page.getByRole('button',{name:'Opciones de Get Lucky',exact:true}).click();await page.getByRole('menuitem',{name:'Agregar a playlist',exact:true}).click();await page.getByRole('menuitem',{name:'Crear nueva playlist',exact:true}).click();await page.getByRole('button',{name:'Opciones de Get Lucky',exact:true}).click();await page.getByRole('menuitem',{name:'Añadir a continuación',exact:true}).click();await page.getByRole('button',{name:'Opciones de Otra canción',exact:true}).click();await page.getByRole('menuitem',{name:'Añadir a continuación',exact:true}).click();await page.getByRole('button',{name:'Más opciones',exact:true}).click();await page.getByRole('button',{name:'A continuación',exact:true}).click();await expect(page.locator('.queue-list li')).toHaveCount(2);await page.getByRole('button',{name:'Subir Otra canción'}).click();await expect(page.locator('.queue-list li').first()).toContainText('Otra canción');await page.keyboard.press('Escape');await page.getByRole('button',{name:'Tu biblioteca',exact:true}).click();await page.getByRole('button',{name:/Mi playlist 1/}).click();await page.getByRole('button',{name:'Opciones de Get Lucky',exact:true}).click();await page.getByRole('menuitem',{name:'Excluir de mis gustos musicales',exact:true}).click();expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('hb-taste-v1')!).excluded)).toContain('yt:5NV6Rdv1a3I');await page.reload();await page.locator('.startup').waitFor({state:'hidden'});await expect(page.locator('.discovery-home')).not.toContainText('Get Lucky');});
+test('metadata importer reviews matches and persists playlist',async({page})=>{await page.getByRole('button',{name:'Tu biblioteca',exact:true}).click();await page.getByRole('button',{name:'Importar playlist pública'}).click();await page.getByText('Importar nombres de canciones',{exact:true}).click();await page.getByRole('textbox',{name:'Artista — Canción, una por línea'}).fill('Daft Punk — Get Lucky');await page.getByRole('button',{name:'Usar metadatos'}).click();await expect(page.getByRole('switch')).toBeChecked();await page.getByRole('button',{name:'Importar seleccionadas (1)',exact:true}).click();await expect(page.getByRole('button',{name:/Mi playlist importada/})).toBeVisible();});
+test('player stays in viewport, lyrics remain sharp, shortcuts and timer work',async({page})=>{await playSong(page);await page.setViewportSize({width:1024,height:640});await expect(page.getByRole('button',{name:'Pausar',exact:true})).toBeInViewport();await expect(page.locator('.lyric-line').first()).toHaveCSS('filter','none');await page.locator('.content>.library').evaluate(e=>e.scrollTop=10000);await expect(page.getByRole('button',{name:'Pausar',exact:true})).toBeInViewport();await page.getByRole('button',{name:'Más opciones',exact:true}).click();await page.getByRole('button',{name:'Atajos de teclado',exact:true}).click();await expect(page.getByRole('dialog',{name:'Atajos de teclado'})).toBeVisible();await page.keyboard.press('Escape');await page.getByRole('button',{name:'Más opciones',exact:true}).click();await page.getByRole('button',{name:'Temporizador',exact:true}).click();await page.clock.install();await page.getByRole('button',{name:'Dentro de 15 minutos'}).click();await page.clock.fastForward(15*60*1000+1000);await expect(page.getByText('Temporizador terminado. Reproducción detenida.')).toBeVisible();await expect.poll(()=>page.locator('audio').evaluateAll(a=>a.every(n=>(n as HTMLAudioElement).paused))).toBe(true);await page.screenshot({path:'test-results/pc-session-layout.png'});});
+
+test('favorite artists start a session without a recommendation server',async({page})=>{await page.evaluate(()=>localStorage.setItem('hb-taste-v1',JSON.stringify({artists:['Daft Punk'],excluded:[],history:[]})));await enter(page);await page.getByRole('button',{name:'Mi sesión',exact:true}).click();await expect(page.getByRole('button',{name:'Pausar',exact:true})).toBeVisible();await page.getByRole('button',{name:'Más opciones',exact:true}).click();await page.getByRole('button',{name:'A continuación',exact:true}).click();await expect(page.locator('.queue-now')).toContainText('Get Lucky');await expect.poll(()=>page.locator('audio[data-active=true]').evaluate((a:HTMLAudioElement)=>!a.paused)).toBe(true);});
+test('import selection and background job survive navigation and cancellation',async({page})=>{
+ await playSong(page);
+ let release!:()=>void;const blocked=new Promise<void>(resolve=>{release=resolve;});
+ await page.route('**/api/music/search?*',async route=>{await blocked;await route.fulfill({json:[{id:'yt:abcdefghijk',title:'Selected song',artist:'Test Artist',duration:90,genre:'YouTube'}]}).catch(()=>{});});
+ await page.getByRole('button',{name:'Tu biblioteca',exact:true}).click();
+ await page.getByRole('button',{name:'Importar playlist pública'}).click();
+ await page.getByText('Importar nombres de canciones',{exact:true}).click();
+ await page.getByRole('textbox',{name:'Artista — Canción, una por línea'}).fill('Test Artist — Selected song\nTest Artist — Excluded song');
+ await page.getByRole('button',{name:'Usar metadatos'}).click();
+ await page.getByRole('button',{name:'Deseleccionar todo',exact:true}).click();
+ await expect(page.getByRole('button',{name:'Importar seleccionadas (0)'})).toBeDisabled();
+ await page.getByRole('button',{name:'Seleccionar todo',exact:true}).click();
+ await page.getByRole('switch',{name:'Importar Excluded song de Test Artist'}).click();
+ await page.screenshot({path:'test-results/import-review.png'});
+ await page.getByRole('button',{name:'Importar seleccionadas (1)'}).click();
+ await expect(page.getByRole('dialog')).toHaveCount(0);
+ await expect(page.locator('[data-notice-id=playlist-import]')).toContainText('0/1 procesadas');
+ await page.getByRole('button',{name:'Pausar',exact:true}).click();
+ await expect(page.getByRole('button',{name:'Reproducir',exact:true})).toBeVisible();
+ await page.getByRole('button',{name:'Minimizar progreso'}).click();
+ await page.getByRole('button',{name:'Ver detalles',exact:true}).click();
+ await expect(page.getByRole('switch',{name:'Importar Excluded song de Test Artist'})).not.toBeChecked();
+ await page.getByRole('button',{name:'Continuar en segundo plano'}).click();
+ await page.getByRole('button',{name:'Expandir progreso'}).click();
+ await page.screenshot({path:'test-results/import-background.png'});
+ await page.getByRole('button',{name:'Cancelar',exact:true}).click();
+ release();
+ await expect(page.locator('[data-notice-id=playlist-import]')).toContainText('Importación cancelada');
+ await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('hb-playlists-v1')||'[]').length)).toBe(0);
+});
+
+test('background import saves only selected matches and preserves playlists created meanwhile',async({page})=>{
+ let release!:()=>void;const blocked=new Promise<void>(resolve=>{release=resolve;});
+ await page.route('**/api/music/search?*',async route=>{await blocked;await route.fulfill({json:[{id:'yt:abcdefghijk',title:'Selected song',artist:'Test Artist',duration:90,genre:'YouTube'}]});});
+ await page.getByRole('button',{name:'Tu biblioteca',exact:true}).click();
+ await page.getByRole('button',{name:'Importar playlist pública'}).click();
+ await page.getByText('Importar nombres de canciones',{exact:true}).click();
+ await page.getByRole('textbox',{name:'Artista — Canción, una por línea'}).fill('Test Artist — Selected song\nTest Artist — Excluded song\nOther — Missing');
+ await page.getByRole('button',{name:'Usar metadatos'}).click();
+ await page.getByRole('switch',{name:'Importar Excluded song de Test Artist'}).click();
+ await page.getByRole('button',{name:'Importar seleccionadas (2)'}).click();
+ await expect(page.locator('[data-notice-id=playlist-import]')).toContainText('0/2 procesadas');
+ await page.getByRole('button',{name:'Añadir playlist',exact:true}).click();
+ await page.getByRole('textbox',{name:'Nombre de nueva playlist'}).fill('Creada mientras importa');
+ await page.getByRole('button',{name:'Crear playlist',exact:true}).click();
+ release();
+ await expect(page.locator('[data-notice-id=playlist-import]')).toContainText('1 canciones importadas · 1 sin coincidencia');
+ expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('hb-playlists-v1')!).find((p:{name:string})=>p.name==='Mi playlist importada').trackIds)).toEqual(['yt:abcdefghijk']);
+ expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('hb-playlists-v1')!).map((p:{name:string})=>p.name))).toContain('Creada mientras importa');
+ await page.getByRole('button',{name:'Ver detalles',exact:true}).click();
+ await expect(page.getByRole('switch',{name:'Importar Missing de Other'})).toBeDisabled();
+ await page.getByRole('button',{name:'Cerrar',exact:true}).click();
+ await page.reload();await page.locator('.startup').waitFor({state:'hidden'});
+ expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('hb-playlists-v1')!).find((p:{name:string})=>p.name==='Mi playlist importada').trackIds)).toEqual(['yt:abcdefghijk']);
+});
+
+test('failed searches finish with an honest summary and no empty playlist',async({page})=>{
+ await page.route('**/api/music/search?*',r=>r.fulfill({status:503,json:{error:'Sin conexión'}}));
+ await page.getByRole('button',{name:'Tu biblioteca',exact:true}).click();
+ await page.getByRole('button',{name:'Importar playlist pública'}).click();
+ await page.getByText('Importar nombres de canciones',{exact:true}).click();
+ await page.getByRole('textbox',{name:'Artista — Canción, una por línea'}).fill('Test Artist — Selected song');
+ await page.getByRole('button',{name:'Usar metadatos'}).click();
+ await page.getByRole('button',{name:'Importar seleccionadas (1)'}).click();
+ await expect(page.locator('[data-notice-id=playlist-import]')).toContainText('0 canciones importadas · 1 con error de búsqueda');
+ expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('hb-playlists-v1')||'[]'))).toEqual([]);
+});

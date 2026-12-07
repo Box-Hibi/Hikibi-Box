@@ -1,0 +1,37 @@
+PILOTO DEL EXTRACTOR RESIDENTE - 3 DE DICIEMBRE DE 2026
+
+Fuente: results/resident-20261203-231255/measurements.json.
+Comando: powershell -File benchmarks/extractors/measure-resident.ps1.
+Dos secuencias por modo, tres canciones por secuencia, orden CLI/residente y
+residente/CLI. Las doce resoluciones entregaron audio válido del formato 140.
+La medición Windows Job incluye todos los procesos descendientes.
+
+Modo anterior, ejecutable nuevo por canción:
+  CPU total por secuencia: 9,875 s y 9,250 s. Media: 9,5625 s.
+  Pico de CPU: 12,43% y 12,29%.
+  Duración de la secuencia: 34,26 s y 33,26 s.
+
+Proceso residente reutilizado dentro de cada secuencia:
+  CPU total por secuencia: 5,78125 s y 5,921875 s. Media: 5,8515625 s.
+  Pico de CPU: 13,85% y 14,32%.
+  Duración de la secuencia: 28,13 s y 27,90 s.
+  Cada secuencia mantuvo el mismo PID para sus tres canciones.
+
+Resultado: 38,8% menos trabajo total de CPU en este piloto. El pico máximo
+SIN limitador no mejoró; fue superior. No es correcto afirmar que esta
+modificación por sí sola eliminó los picos ni que reduce el consumo de toda
+la app en un 38,8%. El arranque inicial, los desafíos de JavaScript y la
+decodificación siguen teniendo coste. Se necesitan mediciones de la app
+completa durante el juego para valorar la mejora perceptible.
+
+El piloto usa prioridad inferior a normal, muestras de 250 ms y no aplica
+el límite de CPU de producción. En la app, el supervisor Rust conserva el
+límite existente del 5% para reproducción y 2% para trabajo de fondo en el
+árbol del extractor, separado del audio/WebView. Cachés de OS/red no se
+limpiaron. La red afecta las duraciones. La muestra es pequeña.
+
+Pruebas adicionales: dos canciones reales con el mismo PID y primeros bytes
+válidos; prueba Rust de reutilización, cierre y reinicio; compilación nativa.
+La biblioteca yt-dlp es de Python: el servicio/supervisor está en Rust y
+gestiona un runtime Python portable, sin instalación global ni servicio del
+sistema. Node puede seguir apareciendo como hijo para desafíos JavaScript.

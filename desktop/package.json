@@ -1,0 +1,41 @@
+{
+  "name": "hikibibox",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "tauri": "tauri",
+    "test": "node --experimental-strip-types --test tests/playback.test.ts tests/themes.test.ts tests/artwork.test.ts tests/session.test.ts tests/collections.test.ts tests/genres.test.ts tests/social.test.ts tests/auth.test.ts tests/notifications.test.ts tests/profile-link.test.ts tests/profile-adapter.test.ts tests/social-live.test.ts",
+    "test:e2e": "playwright test",
+    "test:streams": "playwright test --config=playwright.streams.config.ts",
+    "test:auth": "node --experimental-strip-types --test tests/auth.test.ts"
+  },
+  "dependencies": {
+    "@fontsource/cormorant-garamond": "^5.3.0",
+    "@fontsource/outfit": "^5.3.0",
+    "@fontsource/space-grotesk": "^5.3.0",
+    "@fontsource/unifrakturcook": "^5.3.0",
+    "@supabase/supabase-js": "^2.120.0",
+    "@tauri-apps/api": "~2.13.0",
+    "@tauri-apps/plugin-deep-link": "^2.6.3",
+    "@tauri-apps/plugin-updater": "^2.14.1",
+    "hls.js": "^1.7.4",
+    "html-to-image": "1.11.13",
+    "lucide-react": "1.86.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@tauri-apps/cli": "^2.0.0",
+    "@types/node": "^24.19.4",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "~5.9.3",
+    "vite": "^6.4.1"
+  }
+}

@@ -1,0 +1,31 @@
+/* Pair foregrounds with their surfaces; preserve artwork and branded dark cards. */
+.vax{--bg:#111216;color-scheme:dark}
+.vax.light{--bg:#e9e9ee;color-scheme:light}
+.vax.light :is(.theme-dialog,.profile-dialog,.social-profile-menu,.settings-popover,.stream-panel){
+  --text:#262731;--muted:#555b65;--panel:#f2f1f7;--line:#22223330;
+  color:var(--text);color-scheme:light;background:var(--panel)!important;
+}
+.vax.light :is(.track-menu,.context-menu,.lyrics-options,.session-dialog){color:var(--text);color-scheme:light}
+.vax.light .track-menu button{color:var(--text)}
+.vax.light .context-menu .destructive{color:#a71935}
+.vax.light .theme-dialog .theme-tabs button[aria-pressed=true],
+.vax.light .library-filters button[aria-pressed=true]{
+  color:var(--text)!important;background:color-mix(in srgb,var(--accent) 16%,var(--panel))!important;
+}
+.vax.light .feature h2{color:var(--text)}
+.vax.light :is(.social-environment strong,.social-heading small,.sidebar nav button.selected,
+ .profile-editor-tabs button[aria-pressed=true],.social-tabs button[aria-pressed=true],.social-chips button[aria-pressed=true]){
+  color:color-mix(in srgb,var(--accent) 45%,#161820)!important;
+}
+/* Identity text can overlap arbitrary uploaded banners in both themes. */
+.social-head .social-who{background:var(--panel);border-radius:10px;padding:8px;}
+.vax.light :is(.profile-field input,.profile-field select,.profile-dialog button,.stream-panel input,.font-select select){
+  color:var(--text);background:var(--panel);border-color:var(--line);
+}
+.vax.light .profile-dialog .profile-file input::file-selector-button{
+  color:var(--text);background:var(--panel);border-color:var(--line);
+}
+.vax.light .profile-dialog :is(.eyebrow,.profile-error){color:#93401b}
+.vax :is(input,textarea)::placeholder{color:var(--muted);opacity:1}
+.vax select option{background:var(--panel);color:var(--text)}
+.vax.light :is(.theme-dialog,.settings-window,.session-dialog,.social-edit-pop) :is(input,textarea,select){color-scheme:light}

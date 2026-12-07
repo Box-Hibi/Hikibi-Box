@@ -1,0 +1,2 @@
+import {languages,t,useLanguage} from './i18n';
+export default function LanguagePicker(){const {choice,setLanguage}=useLanguage();return <label className="profile-field language-picker">{t('Selecciona tu idioma')}<select aria-label={t('Idioma')} value={choice} onChange={e=>setLanguage(e.target.value)}><option value="auto">{t('Detectar automáticamente')}</option>{Object.entries(languages).map(([code,name])=><option key={code} value={code}>{name}</option>)}</select><small>{t('Podrás cambiarlo cuando quieras desde los ajustes.')}</small></label>;}

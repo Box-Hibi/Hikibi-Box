@@ -1,0 +1,15 @@
+.hb-global-notifications{position:fixed;right:20px;top:76px;z-index:100000;width:min(380px,calc(100vw - 40px));max-height:calc(100vh - 180px);overflow:auto;display:flex;flex-direction:column;gap:10px;pointer-events:none;padding:6px;contain:layout style}
+.hb-global-notice{position:relative;display:flex;align-items:center;gap:12px;padding:15px 34px 15px 14px;flex-shrink:0;pointer-events:auto;color:var(--text,#fff);background:var(--panel,#202026);border:1px solid var(--line,#45454a);border-radius:22px;box-shadow:0 8px 24px #0003;animation:hb-notice-expand .55s cubic-bezier(.22,1,.36,1) both;transform-origin:left top}
+.hb-global-notice[data-tone=error]{border-color:#e88564}
+.hb-notice-icon{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:14px;background:var(--accent-soft,#ff9b5020);color:var(--accent,#ff9b50);overflow:hidden}
+.hb-notice-icon>img{width:100%;height:100%;object-fit:cover}.hb-notice-icon>img.service-logo{width:24px;height:24px;object-fit:contain}.hb-notice-icon>svg{width:24px;height:24px;flex:none}
+.hb-notice-copy{min-width:0;flex:1;animation:hb-notice-content .3s .2s both}.hb-notice-copy strong{display:block;font-size:14px;overflow-wrap:anywhere}.hb-notice-copy p{font-size:12px;line-height:1.45;color:var(--muted,#b5b5bd);margin:4px 0;overflow-wrap:anywhere}.hb-notice-copy small{font-size:11px;color:var(--muted,#b5b5bd)}
+.hb-notice-copy progress{display:block;width:100%;height:5px;margin:8px 0;accent-color:var(--accent)}
+.hb-global-notice button{font:inherit;color:inherit;cursor:pointer;border:0;background:transparent}.hb-notice-close{position:absolute;right:8px;top:8px;width:24px;height:24px;display:grid;place-items:center;border-radius:8px}.hb-global-notice button:hover{background:var(--accent-soft)}.hb-global-notice button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.hb-notice-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}.hb-notice-actions button{font-size:12px;padding:5px 8px;border-radius:8px;color:var(--accent)}
+.hb-global-notice.is-leaving{animation:hb-notice-out .25s ease both}
+@keyframes hb-notice-expand{0%{opacity:0;clip-path:inset(0 calc(100% - 70px) calc(100% - 44px) 0 round 24px);transform:translateY(-14px)}30%{opacity:1}100%{opacity:1;clip-path:inset(0 round 22px);transform:none}}
+@keyframes hb-notice-content{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@keyframes hb-notice-out{to{opacity:0;transform:translateY(-8px) scale(.96)}}
+@media(prefers-reduced-motion:reduce){.hb-global-notice,.hb-notice-copy{animation:none!important}}
+html[data-background=true] .hb-global-notice,html[data-background=true] .hb-notice-copy{animation:none}
+.vax.still .hb-global-notice,.vax.still .hb-notice-copy{animation:none}

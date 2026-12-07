@@ -1,0 +1,118 @@
+/* HiKibi desktop layout, independently implemented using the existing player. */
+.mix-art{position:relative;isolation:isolate;background:linear-gradient(145deg,#25252c,#070709)}
+.mix-art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#08080d20,#08080d80 55%,#08080dee);pointer-events:none;z-index:1}
+.mix-art>img:not(.mix-logo){object-fit:cover;object-position:center 32%;filter:brightness(.75);width:100%;height:100%}
+.vax .mix-art>img.mix-logo,.vax.studio .mix-art>img.mix-logo{position:absolute;inset:16px auto auto 16px;width:30px;height:30px;object-fit:contain;z-index:2;filter:none;background:none;opacity:1;transform:none}
+.vax .mix-art .mix-label{position:absolute;left:18px;bottom:14px;z-index:2;color:#fff;font-size:clamp(26px,3.6vw,58px);font-weight:700;letter-spacing:-1px;line-height:1}
+.mix-art .mix-play-overlay{z-index:3}
+.cover[role=button]{cursor:pointer}
+.cover[role=button]:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.direct-download{min-width:32px;min-height:32px;position:relative}
+.direct-download progress{position:absolute;bottom:0;left:0;width:100%;height:3px}
+.vax.studio{--studio-surface:color-mix(in srgb,var(--panel) 38%,#050507);background:#060609!important;user-select:none}
+.vax.studio.light{--studio-surface:#f6f6f8;background:#e8e9ed!important}
+.studio input,.studio textarea{user-select:text}
+.vax.studio .sidebar{width:88px!important;padding:20px 12px!important;background:transparent!important;border:0!important;height:100dvh;gap:12px;overflow-y:auto;scrollbar-width:none}
+.vax.studio .brand{justify-content:center;margin:0 0 12px!important;min-height:42px}
+.vax.studio .brand img{width:42px;height:42px;object-fit:contain;margin:0}
+.vax.studio .brand span,.vax.studio .sidebar>.eyebrow,.vax.studio .sidebar-note,.vax.studio .profile-widget .profile-caption{display:none!important}
+.vax.studio .profile-widget{order:10;margin:auto 0 0!important;padding:8px 0!important;justify-content:center}
+.vax.studio .profile-widget .profile-avatar{width:40px;height:40px;border-radius:14px}
+.vax.studio .sidebar nav{margin:0;gap:8px}
+.vax.studio .sidebar nav button,.vax.studio .settings-link{font-size:0!important;justify-content:center;min-height:46px;padding:12px!important;border-radius:15px!important}
+.vax.studio .sidebar nav button .icon,.vax.studio .settings-link .icon{width:23px;height:23px;flex-shrink:0}
+.vax.studio .sidebar nav button.selected{background:color-mix(in srgb,var(--accent) 18%,transparent)!important;color:var(--accent)!important}
+.vax.studio .workspace{min-width:0;padding:0 18px 134px 0!important;flex:1}
+.vax.studio .topbar{height:70px;padding:10px 12px!important;border:0;position:relative;z-index:40}
+.vax.studio .header-search{max-width:540px;border-radius:15px;background:var(--studio-surface)!important}
+.vax.studio .status-dot{display:none}
+.vax.studio .content,.vax.studio .content.settings-active{display:block!important;padding:0!important}
+.vax.studio .library{background:var(--studio-surface);border:1px solid var(--line);border-radius:24px;padding:30px!important;min-height:calc(100dvh - 210px);overflow:visible}
+.vax.studio .session-hero{min-height:240px;border-radius:18px;padding:36px!important;background:radial-gradient(ellipse at 85% 15%,color-mix(in srgb,var(--accent) 20%,transparent),transparent 66%),var(--studio-surface)!important;border:0;box-shadow:none}
+.vax.studio .session-hero h1{font-size:clamp(32px,4vw,62px)!important;max-width:620px;line-height:1.05;letter-spacing:-2px;font-weight:700}
+.vax.studio .session-hero .companion{max-width:190px;opacity:.9}
+.vax.studio .hero-play{background:var(--accent)!important;color:var(--accent-on)!important;padding:15px 30px!important;border-radius:14px}
+.vax.studio .personal-mix-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.vax.studio .mix-art{aspect-ratio:1;border-radius:18px;overflow:hidden}
+.vax.studio .mix-art img,.vax.studio .discovery-cover img,.vax.studio .playlist-hero-cover img{width:100%;height:100%;object-fit:cover;object-position:center}
+.vax.studio .mix-label{font-size:clamp(24px,3vw,52px);letter-spacing:-1px}
+.vax.studio .discovery-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.vax.studio .playlist-hero{padding:26px!important;min-height:250px;border-radius:18px;background:linear-gradient(140deg,color-mix(in srgb,var(--accent) 26%,var(--panel)),var(--studio-surface));gap:30px}
+.vax.studio .playlist-hero-cover{width:190px;height:190px;aspect-ratio:1;border-radius:16px;overflow:hidden;flex:none}
+.vax.studio .playlist-hero h1{font-size:clamp(34px,4vw,66px);line-height:1.05}
+.vax.studio .playlist-toolbar{padding:22px 0;gap:14px}
+.vax.studio .collection-play{width:62px;height:48px;border-radius:14px}
+.vax.studio .numbered-row{min-height:66px;border-radius:12px;padding:10px 16px!important;border-bottom:1px solid var(--line)}
+.vax.studio .studio-dock{position:fixed!important;left:100px;right:18px;bottom:12px;top:auto!important;width:auto!important;height:106px;max-height:none!important;z-index:45;display:grid!important;grid-template-columns:68px minmax(150px,1fr) minmax(310px,2fr) 42px;gap:16px;align-items:center;padding:16px!important;overflow:visible!important;border:1px solid var(--line);border-radius:22px;background:var(--studio-surface)!important;box-shadow:0 8px 36px #0004}
+.vax.studio .studio-dock>.rail-header,.vax.studio .studio-dock>.gain-status,.vax.studio .studio-dock>.audio-visualizer{display:none}
+.vax.studio .studio-dock>.cover{width:68px;height:68px;aspect-ratio:1;margin:0!important;border-radius:13px}
+.vax.studio .studio-dock>.cover>img{object-fit:cover!important}
+.vax.studio .studio-dock .cover-label,.vax.studio .studio-dock .cover small{display:none}
+.vax.studio .studio-dock .track-title{margin:0!important;min-width:0;gap:8px}
+.vax.studio .studio-dock h2{font-size:16px!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:220px}
+.vax.studio .studio-dock .row-artist{font-size:12px;color:var(--muted)}
+.vax.studio .studio-dock .codec-badge{display:none}
+.vax.studio .studio-dock>.artwork-credit{position:absolute;left:100px;bottom:3px;font-size:10px;margin:0}
+.vax.studio .studio-dock .controls{display:grid;grid-template-columns:minmax(200px,1fr) 120px;gap:0 20px;margin:0!important;align-items:center}
+.vax.studio .studio-dock .transport{grid-column:1;grid-row:1;gap:18px;margin:0!important;justify-content:center}
+.vax.studio .studio-dock .transport .play{width:40px;height:40px}
+.vax.studio .studio-dock .timeline{grid-column:1;grid-row:2;margin:2px 0 0}
+.vax.studio .studio-dock .timeline>div{font-size:9px;margin:0}
+.vax.studio .studio-dock .volume{grid-column:2;grid-row:1/3;margin:0!important;gap:8px}
+.vax.studio .studio-dock .volume input{width:80px}
+.vax.studio .studio-dock .volume>span{display:none}
+.vax.studio .studio-dock .buffering-status{position:absolute;top:-22px;right:20px;font-size:11px}
+.vax.studio .immersive{background:linear-gradient(130deg,color-mix(in srgb,var(--art) 45%,#161619),#151519)!important}
+.vax.studio .immersive .ambient{display:none}
+.vax.studio .immersive-grid{grid-template-columns:minmax(280px,.9fr) minmax(340px,1.3fr)!important;gap:clamp(40px,7vw,130px);max-width:1480px;margin:0 auto;padding:30px 60px!important}
+.vax.studio .immersive .cover-large{aspect-ratio:1;max-width:460px;width:100%;margin:0 auto;border-radius:22px;overflow:hidden;box-shadow:0 20px 60px #0003}
+.vax.studio .immersive .cover-large>img{object-fit:cover!important;object-position:center}
+.vax.studio .immersive .lyric-line{font-size:clamp(26px,3vw,48px)!important;line-height:1.4!important;text-align:left;padding:20px 0!important;letter-spacing:-.6px}
+.vax.studio .immersive .lyric-translation{font-size:.48em;line-height:1.5}
+.vax.studio .immersive footer{opacity:.6}
+.vax.studio .toast,.vax.studio .import-toast{bottom:132px!important}
+@media(max-width:1100px){.vax.studio .studio-dock{grid-template-columns:54px minmax(130px,1fr) minmax(270px,1.6fr) 32px;gap:10px}.vax.studio .studio-dock>.cover{width:54px;height:54px}.vax.studio .studio-dock .controls{grid-template-columns:1fr}.vax.studio .studio-dock .volume{display:none}.vax.studio .library{padding:20px!important}.vax.studio .immersive-grid{padding:25px!important;gap:36px}.vax.studio .playlist-hero-cover{width:150px;height:150px}}
+
+.vax.studio .profile-identity{justify-content:center}
+.vax.studio .topbar{grid-template-columns:minmax(0,1fr) 32px 32px 32px}
+.vax.studio .immersive{z-index:100}
+.vax.studio .immersive-grid{width:100%;box-sizing:border-box}
+.vax.studio .immersive-grid>section:first-child{max-width:460px}
+.vax.studio .studio-dock .controls{width:100%;max-width:none}
+.vax.studio .studio-dock .transport button{flex:none}
+.vax.studio .studio-dock .transport .play{min-width:40px;padding:0!important}
+.vax.studio .sidebar .social-shortcuts{flex-direction:column;align-items:center;gap:8px}
+.vax.studio .hero-play{background:var(--accent)!important;color:var(--accent-contrast)!important}
+.vax.studio .immersive.lyrics-hidden .immersive-grid{grid-template-columns:minmax(280px,560px)!important;justify-content:center}
+@media(max-height:750px){
+ .vax.studio .sidebar{padding:8px 12px!important;gap:5px}
+ .vax.studio .brand{margin-bottom:4px!important}
+ .vax.studio .sidebar nav{gap:3px}
+ .vax.studio .sidebar nav button,.vax.studio .settings-link{min-height:34px;padding:7px!important;margin:0!important}
+ .vax.studio .sidebar .social-shortcuts{flex-direction:row;gap:0;justify-content:center;margin:4px 0}
+ .vax.studio .sidebar .social-shortcuts button{padding:6px!important}
+ .vax.studio .immersive .cover-large{width:min(100%,calc(100dvh - 350px))}
+ .vax.studio .immersive-grid{padding-top:10px!important;padding-bottom:10px!important}
+}
+.vax.studio .workspace{padding-bottom:134px!important}
+.vax.studio .topbar{height:70px;flex:0 0 70px;grid-template-rows:auto;gap:12px 18px;padding:10px 0!important;z-index:90}
+
+.vax.studio .content>.library{height:100%;min-height:0!important;max-height:100%;overflow-y:auto!important;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin}
+.vax.studio .toast,.vax.studio .import-toast{bottom:24px!important}
+.vax .immersive.lyrics-hidden .immersive-grid{grid-template-columns:minmax(280px,560px)!important;justify-content:center}
+.vax .mix-art>.mix-label,.vax.studio .mix-art>.mix-label{background:transparent!important;padding:0!important;inset:auto auto 16px 18px;width:auto;font-size:clamp(32px,4vw,58px);color:#fff;letter-spacing:-1px;line-height:1;border:0}
+.vax .mix-play:disabled{opacity:.75!important}
+.vax .numbered-row .direct-download{width:32px;min-width:32px;padding:6px!important;justify-content:center}
+
+.vax.studio .library::-webkit-scrollbar{display:block;width:6px;height:6px}
+.vax.studio .library::-webkit-scrollbar-thumb{background:var(--line);border-radius:6px}
+.vax .settings-window{grid-template-rows:minmax(0,1fr)!important}
+.vax .settings-window>nav{grid-row:1;grid-column:1}
+.vax .settings-window>.settings-body{grid-row:1;grid-column:2}
+.vax .lyrics-availability{text-align:center;font-size:13px;color:var(--muted);margin:0 24px;flex-shrink:0}
+.vax .settings-window>nav{top:0}
+.vax.studio .content.settings-active>.studio-dock{display:grid!important}
+.vax .social-shortcuts button{display:grid;place-items:center;width:40px;height:40px;padding:8px!important;border-radius:12px;color:var(--muted);transition:color .15s,background .15s,box-shadow .15s}
+.vax .social-shortcuts button:hover,.vax .social-shortcuts button:focus-visible{color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);box-shadow:0 0 16px color-mix(in srgb,var(--accent) 25%,transparent)}
+.vax .social-shortcuts button svg{display:block;margin:auto;flex-shrink:0}
+.vax .notification-menu .notice-icon svg{display:block;flex-shrink:0;color:inherit}

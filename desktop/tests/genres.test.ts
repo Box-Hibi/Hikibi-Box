@@ -1,0 +1,2 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {genreName,matchesGenre} from '../src/Modules/UI/genreModel.ts';
+test('genre normalization recognizes aliases without conflating funk and phonk',()=>{assert.equal(genreName('reggaetón'),'Reguetón');assert.equal(genreName('HIP-HOP'),'Hip hop');assert.equal(matchesGenre('Funk','Phonk'),false);assert.equal(genreName('YouTube'),'');assert.equal(matchesGenre('','unknown'),true);assert.equal(matchesGenre('Latino','Reguetón'),false);});

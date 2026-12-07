@@ -1,0 +1,3 @@
+export type NoticeState={read:string[];dismissed:string[]};
+export function parseNoticeState(raw:string|null):NoticeState{try{const value=JSON.parse(raw||'{}');return {read:Array.isArray(value.read)?value.read.filter((x:unknown)=>typeof x==='string').slice(-1000):[],dismissed:Array.isArray(value.dismissed)?value.dismissed.filter((x:unknown)=>typeof x==='string').slice(-1000):[]};}catch{return {read:[],dismissed:[]};}}
+export function changeNotices(state:NoticeState,ids:string[],action:'read'|'dismissed'):NoticeState{return {...state,[action]:[...new Set([...state[action],...ids])].slice(-1000)};}

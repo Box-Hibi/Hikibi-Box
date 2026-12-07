@@ -1,0 +1,4068 @@
+{
+  "date": "2026-12-05",
+  "scope": {
+    "filesInventoried": 827,
+    "imagesInventoried": 240,
+    "excluded": "Historial .git, dependencias instaladas, target/build/dist/release, caches Gradle/Kotlin, herramientas Python empaquetadas y resultados/perfiles de pruebas. Búsqueda inicial ampliada encontró referencias históricas en caches, no código activo.",
+    "limitations": [
+      "No es prueba de autoría independiente ni dictamen legal.",
+      "No se verificaron consumidores externos de URLs históricas de los PNG.",
+      "No se hizo OCR exhaustivo de todas las imágenes; se inspeccionaron visualmente el logo antiguo y un indicador de Discord.",
+      "Los cambios anteriores del usuario se conservaron."
+    ]
+  },
+  "summary": {
+    "deletedByThisTask": 89,
+    "existingSourceFilesModified": 0,
+    "foldersRenamed": 0,
+    "desktopCodeMatchesBefore": 0,
+    "desktopCodeMatchesAfter": 0,
+    "publicImagesDecoded": {
+      "passed": 11,
+      "failed": 0
+    },
+    "emptyDirectoriesRemoved": [
+      "assets/discord/v1",
+      "scripts/assets/discord/v1"
+    ],
+    "remainingPreexistingTextFiles": 63,
+    "concurrentChanges": [
+      {
+        "path": "assets\\icon.png",
+        "observation": "Presente en inventario inicial y ausente después; no incluido en el comando de borrado. Origen no confirmado; no restaurado."
+      },
+      {
+        "path": "desktop\\public\\branding\\companion.png",
+        "observation": "Present at initial inventory; absent at final comparison. Not included in the cleanup command. Not restored; origin unconfirmed."
+      }
+    ],
+    "finalComparison": {
+      "modifiedExistingFiles": [],
+      "added": [
+        "desktop/docs/legacy-assets-audit.json"
+      ],
+      "plannedDeleted": 89
+    }
+  },
+  "deletions": [
+    {
+      "path": "assets\\discord\\v1\\status_playing_20.png",
+      "sha256": "9868d57feef8d31bd86995c55e720e88aad5a0c6681db5f4a6442c20e385bd3c",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "assets\\discord\\v1\\status_playing_19.png",
+      "sha256": "957423cd4280de88d1034385ebe4603b4da61a2eb0668a851aec23a9928ec792",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "assets\\discord\\v1\\status_playing_18.png",
+      "sha256": "8f54bfe26c857dfcbb639228905a357afc2758e0cd8d01486ad01b399186d832",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "assets\\discord\\v1\\status_playing_17.png",
+      "sha256": "ab0c226b25469fbda50da3e090de37946926cd95b0f60dd9bff8ffa64435b750",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "assets\\discord\\v1\\status_playing_16.png",
+      "sha256": "a524337cc93ff469914b8d9d4fe656cb977e8f33f2f41c4ab1c926f93484f3a0",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "assets\\discord\\v1\\status_playing_15.png",
+      "sha256": "09fa32dbd26c3da74575c610087548fc1b61e9ad5e7b92b6e071f46d8b6f8a12",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "assets\\discord\\v1\\status_playing_14.png",
+      "sha256": "3480736bd61193414f16913ed33faf2e95899766497ef8f3560d4c2cd5ed1e80",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "assets\\discord\\v1\\status_playing_13.png",
+      "sha256": "627e7aadbf12375a50ea530526f982affaa6f1e4f5929a48826ec9ecfa63a385",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "assets\\discord\\v1\\status_playing_12.png",
+      "sha256": "ac0240d41011d20a199567fb9d5f0d62861f8a9d941b1bf58a4a7b9a8a48deb1",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "assets\\discord\\v1\\status_playing_11.png",
+      "sha256": "3974a6df8062707ac0ed96b4db4ccf4d0c9be2ff05282b667d8b0e01e2c8c704",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "assets\\discord\\v1\\status_playing_10.png",
+      "sha256": "454d36fdab211ebba95c8b2e5b5a1f4eed60f1d863e07448a957857263453436",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "assets\\discord\\v1\\status_playing_09.png",
+      "sha256": "4651192993ce9d33811c77cda9e03ff93dc4e78a32ec9049afbc23f71e13e88a",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "assets\\discord\\v1\\status_playing_08.png",
+      "sha256": "769b9e961ce276abec75d75694eb8dcff83b2481f3caaf602434749323e260fb",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "assets\\discord\\v1\\status_playing_07.png",
+      "sha256": "ce900163221c0556d134fcfaf4abdcb7da7adcb977cb214661b7a9458ba617fb",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "assets\\discord\\v1\\status_playing_06.png",
+      "sha256": "64d2be7b949656eb517bb82c32e240c409815c8a9a20fae3c95de750f60adc74",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "assets\\discord\\v1\\status_playing_05.png",
+      "sha256": "de6ff078c4341ebe941d6e06276d0cc4048db8d09cd57500aeec2b179259302b",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "assets\\discord\\v1\\status_playing_04.png",
+      "sha256": "dd41aa8c55c1559925930a7db0a9f87bbbc5002c898e86c1100e44af5d8cfdb8",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "assets\\discord\\v1\\status_playing_03.png",
+      "sha256": "4bf46eaa86836a655161321ed129b69e89025f10f27a7b8e490864370d828cca",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "assets\\discord\\v1\\status_playing_02.png",
+      "sha256": "18fbe92015097fbe4fca8ff1183c4a78fb42d961ac36e5e9092a5b5a6b981270",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "assets\\discord\\v1\\status_playing_01.png",
+      "sha256": "08ee85c21cb54c8650a77b9e3d0083b0c1972a5e4e61ed0ad4661ec1beb8d201",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "assets\\discord\\v1\\status_playing_00.png",
+      "sha256": "a4c0b4fe4fa7755180fd2456d8aba45288b1a45739130de0c1f0e74c65611517",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "assets\\discord\\v1\\status_paused_20.png",
+      "sha256": "ba8c5b9882b759140a20dc4fcd1c307c4fbb9bf6de9ef79d1eaf8956f719d959",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "assets\\discord\\v1\\status_paused_19.png",
+      "sha256": "d1d4ab61df2ed7888426caab720f2d237f9440eed33b5b5c4f178c6b8c62fa3d",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "assets\\discord\\v1\\status_paused_18.png",
+      "sha256": "bfacb4b2ea58e15b86c0f3432f8469fe9a9f9f7b5a6fa2a1df983b16347dd494",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "assets\\discord\\v1\\status_paused_17.png",
+      "sha256": "932cc9e0ce49cf6be5354b05b68261f07a6c694a3034c7e45a622372c1b1103d",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "assets\\discord\\v1\\status_paused_16.png",
+      "sha256": "54d9031d5bdb6df864473bfbea2cb15e95b7046bcd427778569f484a871c9acd",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "assets\\discord\\v1\\status_paused_15.png",
+      "sha256": "b26496514d2d2f3eb295b76c0166bfc28261a241720f8888307ac8d9fa0f51ba",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "assets\\discord\\v1\\status_paused_14.png",
+      "sha256": "ac5cc8feb116cfa6f91247c7cae98b8936b905fccb0cb3e80c57eef0913051b7",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "assets\\discord\\v1\\status_paused_13.png",
+      "sha256": "bfdb3d4ae1ae5d7a23de7709b2d3fc6354d41de6c65580ef10316afd84fad295",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "assets\\discord\\v1\\status_paused_12.png",
+      "sha256": "e0b9546a949a2458fd13a7f9aa685957ef3fb173087d3be0692c0aa2852c33eb",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "assets\\discord\\v1\\status_paused_11.png",
+      "sha256": "759771f7dad86f2c95306e0cc2815c1e754b4d1fa1c28a209e01b076edb26ffb",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "assets\\discord\\v1\\status_paused_10.png",
+      "sha256": "d3676225bc340ed06469ed14d6c011ff9284637ddff543a005fda73ad1b67d3b",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "assets\\discord\\v1\\status_paused_09.png",
+      "sha256": "bcc156121e6548233794e88a1108cce42e9390d5ffa256f0175cf869153fbabf",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "assets\\discord\\v1\\status_paused_08.png",
+      "sha256": "71a9a631ae02f1d50838fb9301114338f413b2463485cdff6a224999d64bc46c",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "assets\\discord\\v1\\status_paused_07.png",
+      "sha256": "3dc9937a8a47a27d2910a627abe506b240b9ec5e221d8178ac66a9105cf17a39",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "assets\\discord\\v1\\status_paused_06.png",
+      "sha256": "a9435f4dbaf5e61e9b7e9aee0ab1d8b26fcfb2db75b18f0337c0738436732132",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "assets\\discord\\v1\\status_paused_05.png",
+      "sha256": "2ddbe4921c0800f3772e4907c946bfc9a00e26095c69b7a8062b4891bd3dfade",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "assets\\discord\\v1\\status_paused_04.png",
+      "sha256": "86b73839d59e077879af171241641e1182aee5b9654b2107506135d209e7e237",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "assets\\discord\\v1\\status_paused_03.png",
+      "sha256": "1eb769b19e5626cb13b0d9bc2da3eae6e8cfaea96437169330269813035a322a",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "assets\\discord\\v1\\status_paused_02.png",
+      "sha256": "2e0b00ba3d3c1f6b5e486940434cb7d5ae3eb0016be529a18e92f0dfc00609f4",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "assets\\discord\\v1\\status_paused_01.png",
+      "sha256": "25148c9c7e2e993c1284be7e11c21fe485c8a2235dbaf110eedf0c34314428a6",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "assets\\discord\\v1\\status_paused_00.png",
+      "sha256": "0ab92c9b3ffcb45c3f25e48dbcae8aca99e09effc13ee4d501f1f443b4bfbc2f",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "assets\\discord\\v1\\mochy.png",
+      "sha256": "0f4ef02d3b1991519ccf25b86b171dc9f7484f6b417af5d6e8b808db2e9a6df5",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_playing_20.png",
+      "sha256": "9868d57feef8d31bd86995c55e720e88aad5a0c6681db5f4a6442c20e385bd3c",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_playing_19.png",
+      "sha256": "957423cd4280de88d1034385ebe4603b4da61a2eb0668a851aec23a9928ec792",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_playing_18.png",
+      "sha256": "8f54bfe26c857dfcbb639228905a357afc2758e0cd8d01486ad01b399186d832",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_playing_17.png",
+      "sha256": "ab0c226b25469fbda50da3e090de37946926cd95b0f60dd9bff8ffa64435b750",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_playing_16.png",
+      "sha256": "a524337cc93ff469914b8d9d4fe656cb977e8f33f2f41c4ab1c926f93484f3a0",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_playing_15.png",
+      "sha256": "09fa32dbd26c3da74575c610087548fc1b61e9ad5e7b92b6e071f46d8b6f8a12",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_playing_14.png",
+      "sha256": "3480736bd61193414f16913ed33faf2e95899766497ef8f3560d4c2cd5ed1e80",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_playing_13.png",
+      "sha256": "627e7aadbf12375a50ea530526f982affaa6f1e4f5929a48826ec9ecfa63a385",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_playing_12.png",
+      "sha256": "ac0240d41011d20a199567fb9d5f0d62861f8a9d941b1bf58a4a7b9a8a48deb1",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_playing_11.png",
+      "sha256": "3974a6df8062707ac0ed96b4db4ccf4d0c9be2ff05282b667d8b0e01e2c8c704",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_playing_10.png",
+      "sha256": "454d36fdab211ebba95c8b2e5b5a1f4eed60f1d863e07448a957857263453436",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_playing_09.png",
+      "sha256": "4651192993ce9d33811c77cda9e03ff93dc4e78a32ec9049afbc23f71e13e88a",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_playing_08.png",
+      "sha256": "769b9e961ce276abec75d75694eb8dcff83b2481f3caaf602434749323e260fb",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_playing_07.png",
+      "sha256": "ce900163221c0556d134fcfaf4abdcb7da7adcb977cb214661b7a9458ba617fb",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_playing_06.png",
+      "sha256": "64d2be7b949656eb517bb82c32e240c409815c8a9a20fae3c95de750f60adc74",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_playing_05.png",
+      "sha256": "de6ff078c4341ebe941d6e06276d0cc4048db8d09cd57500aeec2b179259302b",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_playing_04.png",
+      "sha256": "dd41aa8c55c1559925930a7db0a9f87bbbc5002c898e86c1100e44af5d8cfdb8",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_playing_03.png",
+      "sha256": "4bf46eaa86836a655161321ed129b69e89025f10f27a7b8e490864370d828cca",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_playing_02.png",
+      "sha256": "18fbe92015097fbe4fca8ff1183c4a78fb42d961ac36e5e9092a5b5a6b981270",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_playing_01.png",
+      "sha256": "08ee85c21cb54c8650a77b9e3d0083b0c1972a5e4e61ed0ad4661ec1beb8d201",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_playing_00.png",
+      "sha256": "a4c0b4fe4fa7755180fd2456d8aba45288b1a45739130de0c1f0e74c65611517",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_paused_20.png",
+      "sha256": "ba8c5b9882b759140a20dc4fcd1c307c4fbb9bf6de9ef79d1eaf8956f719d959",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_paused_19.png",
+      "sha256": "d1d4ab61df2ed7888426caab720f2d237f9440eed33b5b5c4f178c6b8c62fa3d",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_paused_18.png",
+      "sha256": "bfacb4b2ea58e15b86c0f3432f8469fe9a9f9f7b5a6fa2a1df983b16347dd494",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_paused_17.png",
+      "sha256": "932cc9e0ce49cf6be5354b05b68261f07a6c694a3034c7e45a622372c1b1103d",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_paused_16.png",
+      "sha256": "54d9031d5bdb6df864473bfbea2cb15e95b7046bcd427778569f484a871c9acd",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_paused_15.png",
+      "sha256": "b26496514d2d2f3eb295b76c0166bfc28261a241720f8888307ac8d9fa0f51ba",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_paused_14.png",
+      "sha256": "ac5cc8feb116cfa6f91247c7cae98b8936b905fccb0cb3e80c57eef0913051b7",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_paused_13.png",
+      "sha256": "bfdb3d4ae1ae5d7a23de7709b2d3fc6354d41de6c65580ef10316afd84fad295",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_paused_12.png",
+      "sha256": "e0b9546a949a2458fd13a7f9aa685957ef3fb173087d3be0692c0aa2852c33eb",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_paused_11.png",
+      "sha256": "759771f7dad86f2c95306e0cc2815c1e754b4d1fa1c28a209e01b076edb26ffb",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_paused_10.png",
+      "sha256": "d3676225bc340ed06469ed14d6c011ff9284637ddff543a005fda73ad1b67d3b",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_paused_09.png",
+      "sha256": "bcc156121e6548233794e88a1108cce42e9390d5ffa256f0175cf869153fbabf",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_paused_08.png",
+      "sha256": "71a9a631ae02f1d50838fb9301114338f413b2463485cdff6a224999d64bc46c",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_paused_07.png",
+      "sha256": "3dc9937a8a47a27d2910a627abe506b240b9ec5e221d8178ac66a9105cf17a39",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_paused_06.png",
+      "sha256": "a9435f4dbaf5e61e9b7e9aee0ab1d8b26fcfb2db75b18f0337c0738436732132",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_paused_05.png",
+      "sha256": "2ddbe4921c0800f3772e4907c946bfc9a00e26095c69b7a8062b4891bd3dfade",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_paused_04.png",
+      "sha256": "86b73839d59e077879af171241641e1182aee5b9654b2107506135d209e7e237",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_paused_03.png",
+      "sha256": "1eb769b19e5626cb13b0d9bc2da3eae6e8cfaea96437169330269813035a322a",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_paused_02.png",
+      "sha256": "2e0b00ba3d3c1f6b5e486940434cb7d5ae3eb0016be529a18e92f0dfc00609f4",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_paused_01.png",
+      "sha256": "25148c9c7e2e993c1284be7e11c21fe485c8a2235dbaf110eedf0c34314428a6",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_paused_00.png",
+      "sha256": "0ab92c9b3ffcb45c3f25e48dbcae8aca99e09effc13ee4d501f1f443b4bfbc2f",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\mochy.png",
+      "sha256": "0f4ef02d3b1991519ccf25b86b171dc9f7484f6b417af5d6e8b808db2e9a6df5",
+      "category": "B",
+      "action": "Eliminado",
+      "reason": "Recurso del generador antiguo de Discord; sin consumidores en el código actual ni coincidencia SHA-256 con imágenes de escritorio."
+    },
+    {
+      "path": ".github\\FUNDING.yml",
+      "sha256": "84f07c34bbb97a190d555a3e57cb83468d6a017eaf38e3077aef11e178f8d25e",
+      "category": "A",
+      "action": "Eliminado",
+      "reason": "Configuración de donaciones dirigida al proyecto anterior, no necesaria para HikibiBox."
+    },
+    {
+      "path": "scripts\\discord_presence_images.py",
+      "sha256": "7fd1f585815a431357bae804cb828fdc56d98f08bd29d88a2376df3ef7418a50",
+      "category": "A",
+      "action": "Eliminado",
+      "reason": "Generador exclusivo de los recursos antiguos de Discord; no invocado por la aplicación ni las tareas revisadas."
+    },
+    {
+      "path": "scripts\\scripts\\discord_presence_images.py",
+      "sha256": "7fd1f585815a431357bae804cb828fdc56d98f08bd29d88a2376df3ef7418a50",
+      "category": "A",
+      "action": "Eliminado",
+      "reason": "Generador exclusivo de los recursos antiguos de Discord; no invocado por la aplicación ni las tareas revisadas."
+    }
+  ],
+  "textFindings": [
+    {
+      "path": ".github\\FUNDING.yml",
+      "lines": [
+        6,
+        15
+      ],
+      "category": "A",
+      "action": "Eliminado",
+      "reason": "Configuración de donaciones dirigida al proyecto anterior, no necesaria para HikibiBox."
+    },
+    {
+      "path": ".github\\copilot-instructions.md",
+      "lines": [
+        1,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12
+      ],
+      "category": "E",
+      "action": "Conservado",
+      "reason": "Reglas y atribuciones heredadas. Algunas copias mantienen una política comercial obsoleta; no se modifican reglas en esta limpieza."
+    },
+    {
+      "path": ".github\\CONTRIBUTING.md",
+      "lines": [
+        1,
+        6,
+        27,
+        47,
+        49,
+        53,
+        59,
+        64,
+        94,
+        97
+      ],
+      "category": "E",
+      "action": "Conservado",
+      "reason": "Documentación, metadatos o herramientas Android heredados; procedencia documentada pero alcance y referencias históricas requieren revisión antes de retirar bloques completos."
+    },
+    {
+      "path": "tools\\perf\\trace.cfg",
+      "lines": [
+        1,
+        16,
+        17
+      ],
+      "category": "E",
+      "action": "Conservado",
+      "reason": "Documentación, metadatos o herramientas Android heredados; procedencia documentada pero alcance y referencias históricas requieren revisión antes de retirar bloques completos."
+    },
+    {
+      "path": "fastlane\\metadata\\android\\en-US\\title.txt",
+      "lines": [
+        1
+      ],
+      "category": "E",
+      "action": "Conservado",
+      "reason": "Documentación, metadatos o herramientas Android heredados; procedencia documentada pero alcance y referencias históricas requieren revisión antes de retirar bloques completos."
+    },
+    {
+      "path": ".codex-rules.md",
+      "lines": [
+        1,
+        3,
+        5,
+        14,
+        16,
+        17,
+        24,
+        28,
+        36,
+        37,
+        38,
+        39,
+        45,
+        46,
+        48,
+        49,
+        55
+      ],
+      "category": "E",
+      "action": "Conservado",
+      "reason": "Reglas y atribuciones heredadas. Algunas copias mantienen una política comercial obsoleta; no se modifican reglas en esta limpieza."
+    },
+    {
+      "path": "tools\\perf\\scen\\mem_session.sh",
+      "lines": [
+        2
+      ],
+      "category": "E",
+      "action": "Conservado",
+      "reason": "Documentación, metadatos o herramientas Android heredados; procedencia documentada pero alcance y referencias históricas requieren revisión antes de retirar bloques completos."
+    },
+    {
+      "path": "tools\\perf\\run.sh",
+      "lines": [
+        4,
+        6,
+        7
+      ],
+      "category": "E",
+      "action": "Conservado",
+      "reason": "Documentación, metadatos o herramientas Android heredados; procedencia documentada pero alcance y referencias históricas requieren revisión antes de retirar bloques completos."
+    },
+    {
+      "path": "tools\\perf\\probe.sh",
+      "lines": [
+        3,
+        4,
+        56,
+        57,
+        58
+      ],
+      "category": "E",
+      "action": "Conservado",
+      "reason": "Documentación, metadatos o herramientas Android heredados; procedencia documentada pero alcance y referencias históricas requieren revisión antes de retirar bloques completos."
+    },
+    {
+      "path": "tools\\perf\\heap.cfg",
+      "lines": [
+        1,
+        9,
+        10,
+        11
+      ],
+      "category": "E",
+      "action": "Conservado",
+      "reason": "Documentación, metadatos o herramientas Android heredados; procedencia documentada pero alcance y referencias históricas requieren revisión antes de retirar bloques completos."
+    },
+    {
+      "path": "tools\\fx\\make_labels.py",
+      "lines": [
+        41,
+        48
+      ],
+      "category": "E",
+      "action": "Conservado",
+      "reason": "Documentación, metadatos o herramientas Android heredados; procedencia documentada pero alcance y referencias históricas requieren revisión antes de retirar bloques completos."
+    },
+    {
+      "path": "tools\\fx\\engine_test.cpp",
+      "lines": [
+        48,
+        59,
+        67,
+        72
+      ],
+      "category": "E",
+      "action": "Conservado",
+      "reason": "Documentación, metadatos o herramientas Android heredados; procedencia documentada pero alcance y referencias históricas requieren revisión antes de retirar bloques completos."
+    },
+    {
+      "path": "tools\\fx\\build.sh",
+      "lines": [
+        12
+      ],
+      "category": "E",
+      "action": "Conservado",
+      "reason": "Documentación, metadatos o herramientas Android heredados; procedencia documentada pero alcance y referencias históricas requieren revisión antes de retirar bloques completos."
+    },
+    {
+      "path": "CLAUDE.md",
+      "lines": [
+        1,
+        4
+      ],
+      "category": "E",
+      "action": "Conservado",
+      "reason": "Reglas y atribuciones heredadas. Algunas copias mantienen una política comercial obsoleta; no se modifican reglas en esta limpieza."
+    },
+    {
+      "path": "fastlane\\metadata\\android\\en-US\\changelogs\\4.txt",
+      "lines": [
+        5
+      ],
+      "category": "E",
+      "action": "Conservado",
+      "reason": "Documentación, metadatos o herramientas Android heredados; procedencia documentada pero alcance y referencias históricas requieren revisión antes de retirar bloques completos."
+    },
+    {
+      "path": "fastlane\\metadata\\android\\en-US\\changelogs\\3.txt",
+      "lines": [
+        11
+      ],
+      "category": "E",
+      "action": "Conservado",
+      "reason": "Documentación, metadatos o herramientas Android heredados; procedencia documentada pero alcance y referencias históricas requieren revisión antes de retirar bloques completos."
+    },
+    {
+      "path": "fastlane\\metadata\\android\\en-US\\changelogs\\1.txt",
+      "lines": [
+        1
+      ],
+      "category": "E",
+      "action": "Conservado",
+      "reason": "Documentación, metadatos o herramientas Android heredados; procedencia documentada pero alcance y referencias históricas requieren revisión antes de retirar bloques completos."
+    },
+    {
+      "path": "docs\\wiki\\index.html",
+      "lines": [
+        6,
+        7,
+        21,
+        41,
+        42,
+        45,
+        57,
+        80,
+        82,
+        84,
+        86,
+        107,
+        141,
+        183,
+        216,
+        219,
+        222,
+        225,
+        236,
+        246,
+        257,
+        261,
+        262,
+        267,
+        269,
+        272,
+        279,
+        284,
+        288,
+        302,
+        305,
+        322,
+        343,
+        344,
+        353,
+        357,
+        359,
+        444,
+        450,
+        451,
+        460,
+        486,
+        493,
+        503,
+        510,
+        545,
+        554,
+        557,
+        563,
+        568,
+        581,
+        584,
+        590,
+        591,
+        594,
+        596,
+        606,
+        612,
+        613,
+        615,
+        618,
+        619,
+        620,
+        621,
+        626,
+        633,
+        640,
+        642,
+        643,
+        646,
+        651,
+        652,
+        664,
+        665,
+        668,
+        673,
+        690,
+        717,
+        722,
+        740,
+        745,
+        749,
+        760,
+        766,
+        819,
+        828,
+        837,
+        851,
+        859,
+        860,
+        922,
+        933,
+        981,
+        1066,
+        1070,
+        1071,
+        1155,
+        1419,
+        1426,
+        1437,
+        1456,
+        1470,
+        1476,
+        1508,
+        1509,
+        1547,
+        1573,
+        1582,
+        1588,
+        1589,
+        1596,
+        1625,
+        1632,
+        1673,
+        1699,
+        1746,
+        1751,
+        1768,
+        1821,
+        1822,
+        1823,
+        1824,
+        1849,
+        1868,
+        1880,
+        1894,
+        1897,
+        1898,
+        1930,
+        1937,
+        1940,
+        1962,
+        1966,
+        1988,
+        2104,
+        2106,
+        2119,
+        2120,
+        2122,
+        2123,
+        2125,
+        2136,
+        2138,
+        2165,
+        2177,
+        2208,
+        2212,
+        2213,
+        2219,
+        2222,
+        2228,
+        2230,
+        2236,
+        2245,
+        2260,
+        2266,
+        2286,
+        2290,
+        2296,
+        2321,
+        2324,
+        2325,
+        2360,
+        2398,
+        2416,
+        2425,
+        2428,
+        2444,
+        2473,
+        2508,
+        2509,
+        2510,
+        2516,
+        2537,
+        2538,
+        2549,
+        2563,
+        2564,
+        2577,
+        2591,
+        2595,
+        2601,
+        2611,
+        2614,
+        2619,
+        2620,
+        2634,
+        2640,
+        2653,
+        2659,
+        2665,
+        2669,
+        2675,
+        2682,
+        2689,
+        2693,
+        2752,
+        2758,
+        2764,
+        2782,
+        2835,
+        2836,
+        2840,
+        2865,
+        2867,
+        2874,
+        2900,
+        2906,
+        3054,
+        3072,
+        3078,
+        3119,
+        3125,
+        3127,
+        3146,
+        3153,
+        3166,
+        3217,
+        3245,
+        3261,
+        3264,
+        3267,
+        3272,
+        3273,
+        3291,
+        3293,
+        3300,
+        3302,
+        3310,
+        3311,
+        3316,
+        3318,
+        3323,
+        3350,
+        3355,
+        3356,
+        3357,
+        3358,
+        3376,
+        3378,
+        3385,
+        3391,
+        3394,
+        3400,
+        3429,
+        3435,
+        3436,
+        3438,
+        3439,
+        3494,
+        3498,
+        3536,
+        3559,
+        3563,
+        3579,
+        3582,
+        3584,
+        3587,
+        3588,
+        3589,
+        3590,
+        3591,
+        3594,
+        3597,
+        3598,
+        3599,
+        3600,
+        3607,
+        3610,
+        3620,
+        3624,
+        3625,
+        3627,
+        3633,
+        3634,
+        3643,
+        3649,
+        3715,
+        3716,
+        3719,
+        3730,
+        3761,
+        3762,
+        3767,
+        3792,
+        3795,
+        3809,
+        3812,
+        3814,
+        3817,
+        3819,
+        3827,
+        3833,
+        3835,
+        3847,
+        3848,
+        3850,
+        3851,
+        3852,
+        3856,
+        3869,
+        3871,
+        3876,
+        3879,
+        3884,
+        3890,
+        3899,
+        3901,
+        3902,
+        3909,
+        3913,
+        3922,
+        3926,
+        3930,
+        3937,
+        3940,
+        3951,
+        3954,
+        3966,
+        3992,
+        3994,
+        3996,
+        3997,
+        3999,
+        4001,
+        4006,
+        4014,
+        4018,
+        4021,
+        4025
+      ],
+      "category": "E",
+      "action": "Conservado",
+      "reason": "Sitio/documentación antigua con referencias operativas, contenido y atribuciones mezclados. docs está vinculado al workflow Pages; necesita migración deliberada sin romper rutas ni eliminar créditos."
+    },
+    {
+      "path": "docs\\modules\\index.html",
+      "lines": [
+        2
+      ],
+      "category": "E",
+      "action": "Conservado",
+      "reason": "Sitio/documentación antigua con referencias operativas, contenido y atribuciones mezclados. docs está vinculado al workflow Pages; necesita migración deliberada sin romper rutas ni eliminar créditos."
+    },
+    {
+      "path": "docs\\index.html",
+      "lines": [
+        6,
+        7,
+        9,
+        11,
+        17,
+        22,
+        29,
+        44,
+        47,
+        54,
+        67,
+        81,
+        116,
+        129,
+        144,
+        191,
+        199,
+        206
+      ],
+      "category": "E",
+      "action": "Conservado",
+      "reason": "Sitio/documentación antigua con referencias operativas, contenido y atribuciones mezclados. docs está vinculado al workflow Pages; necesita migración deliberada sin romper rutas ni eliminar créditos."
+    },
+    {
+      "path": "docs\\download.html",
+      "lines": [
+        6,
+        7,
+        22,
+        45,
+        55,
+        57,
+        81,
+        129,
+        140,
+        159,
+        166
+      ],
+      "category": "E",
+      "action": "Conservado",
+      "reason": "Sitio/documentación antigua con referencias operativas, contenido y atribuciones mezclados. docs está vinculado al workflow Pages; necesita migración deliberada sin romper rutas ni eliminar créditos."
+    },
+    {
+      "path": "docs\\CNAME",
+      "lines": [
+        1
+      ],
+      "category": "E",
+      "action": "Conservado",
+      "reason": "Sitio/documentación antigua con referencias operativas, contenido y atribuciones mezclados. docs está vinculado al workflow Pages; necesita migración deliberada sin romper rutas ni eliminar créditos."
+    },
+    {
+      "path": "docs\\changelog.html",
+      "lines": [
+        6,
+        7,
+        22,
+        50,
+        56,
+        65
+      ],
+      "category": "E",
+      "action": "Conservado",
+      "reason": "Sitio/documentación antigua con referencias operativas, contenido y atribuciones mezclados. docs está vinculado al workflow Pages; necesita migración deliberada sin romper rutas ni eliminar créditos."
+    },
+    {
+      "path": "docs\\assets\\js\\wiki.js",
+      "lines": [
+        91
+      ],
+      "category": "E",
+      "action": "Conservado",
+      "reason": "Sitio/documentación antigua con referencias operativas, contenido y atribuciones mezclados. docs está vinculado al workflow Pages; necesita migración deliberada sin romper rutas ni eliminar créditos."
+    },
+    {
+      "path": "docs\\assets\\js\\releases.js",
+      "lines": [
+        5,
+        6,
+        7,
+        9,
+        77,
+        371,
+        374,
+        382
+      ],
+      "category": "E",
+      "action": "Conservado",
+      "reason": "Sitio/documentación antigua con referencias operativas, contenido y atribuciones mezclados. docs está vinculado al workflow Pages; necesita migración deliberada sin romper rutas ni eliminar créditos."
+    },
+    {
+      "path": "docs\\assets\\css\\site.css",
+      "lines": [
+        51,
+        235
+      ],
+      "category": "E",
+      "action": "Conservado",
+      "reason": "Sitio/documentación antigua con referencias operativas, contenido y atribuciones mezclados. docs está vinculado al workflow Pages; necesita migración deliberada sin romper rutas ni eliminar créditos."
+    },
+    {
+      "path": "docs\\assets\\css\\home.css",
+      "lines": [
+        72
+      ],
+      "category": "E",
+      "action": "Conservado",
+      "reason": "Sitio/documentación antigua con referencias operativas, contenido y atribuciones mezclados. docs está vinculado al workflow Pages; necesita migración deliberada sin romper rutas ni eliminar créditos."
+    },
+    {
+      "path": "scripts\\CLAUDE.md",
+      "lines": [
+        1,
+        4
+      ],
+      "category": "E",
+      "action": "Conservado",
+      "reason": "Reglas y atribuciones heredadas. Algunas copias mantienen una política comercial obsoleta; no se modifican reglas en esta limpieza."
+    },
+    {
+      "path": "AGENTS.md",
+      "lines": [
+        1,
+        3,
+        5,
+        14,
+        16,
+        17,
+        24,
+        28,
+        36,
+        37,
+        38,
+        39,
+        45,
+        46,
+        48,
+        49
+      ],
+      "category": "E",
+      "action": "Conservado",
+      "reason": "Reglas y atribuciones heredadas. Algunas copias mantienen una política comercial obsoleta; no se modifican reglas en esta limpieza."
+    },
+    {
+      "path": "scripts\\GEMINI.md",
+      "lines": [
+        1,
+        4
+      ],
+      "category": "E",
+      "action": "Conservado",
+      "reason": "Reglas y atribuciones heredadas. Algunas copias mantienen una política comercial obsoleta; no se modifican reglas en esta limpieza."
+    },
+    {
+      "path": "scripts\\fastlane\\metadata\\android\\en-US\\title.txt",
+      "lines": [
+        1
+      ],
+      "category": "E",
+      "action": "Conservado",
+      "reason": "Documentación, metadatos o herramientas Android heredados; procedencia documentada pero alcance y referencias históricas requieren revisión antes de retirar bloques completos."
+    },
+    {
+      "path": "README_ES.md",
+      "lines": [
+        1,
+        3,
+        10,
+        18,
+        20,
+        62,
+        65,
+        67,
+        75,
+        83,
+        85,
+        103
+      ],
+      "category": "E",
+      "action": "Conservado",
+      "reason": "Documentación, metadatos o herramientas Android heredados; procedencia documentada pero alcance y referencias históricas requieren revisión antes de retirar bloques completos."
+    },
+    {
+      "path": "README.md",
+      "lines": [
+        1,
+        7,
+        10,
+        16,
+        17,
+        19,
+        20,
+        22,
+        23,
+        24,
+        27,
+        28,
+        34,
+        49,
+        52,
+        57,
+        82,
+        84,
+        141,
+        142,
+        166,
+        169,
+        183,
+        199,
+        201,
+        202,
+        204,
+        211,
+        212,
+        216,
+        217,
+        219,
+        223,
+        225,
+        226,
+        234,
+        238,
+        251,
+        253,
+        254,
+        255
+      ],
+      "category": "E",
+      "action": "Conservado",
+      "reason": "Documentación, metadatos o herramientas Android heredados; procedencia documentada pero alcance y referencias históricas requieren revisión antes de retirar bloques completos."
+    },
+    {
+      "path": "scripts\\tools\\perf\\trace.cfg",
+      "lines": [
+        1,
+        16,
+        17
+      ],
+      "category": "E",
+      "action": "Conservado",
+      "reason": "Documentación, metadatos o herramientas Android heredados; procedencia documentada pero alcance y referencias históricas requieren revisión antes de retirar bloques completos."
+    },
+    {
+      "path": "scripts\\fastlane\\metadata\\android\\en-US\\changelogs\\4.txt",
+      "lines": [
+        5
+      ],
+      "category": "E",
+      "action": "Conservado",
+      "reason": "Documentación, metadatos o herramientas Android heredados; procedencia documentada pero alcance y referencias históricas requieren revisión antes de retirar bloques completos."
+    },
+    {
+      "path": "scripts\\fastlane\\metadata\\android\\en-US\\changelogs\\3.txt",
+      "lines": [
+        11
+      ],
+      "category": "E",
+      "action": "Conservado",
+      "reason": "Documentación, metadatos o herramientas Android heredados; procedencia documentada pero alcance y referencias históricas requieren revisión antes de retirar bloques completos."
+    },
+    {
+      "path": "scripts\\fastlane\\metadata\\android\\en-US\\changelogs\\1.txt",
+      "lines": [
+        1
+      ],
+      "category": "E",
+      "action": "Conservado",
+      "reason": "Documentación, metadatos o herramientas Android heredados; procedencia documentada pero alcance y referencias históricas requieren revisión antes de retirar bloques completos."
+    },
+    {
+      "path": "scripts\\discord_presence_images.py",
+      "lines": [
+        1,
+        2,
+        86
+      ],
+      "category": "A",
+      "action": "Eliminado",
+      "reason": "Generador exclusivo de los recursos antiguos de Discord; no invocado por la aplicación ni las tareas revisadas."
+    },
+    {
+      "path": "scripts\\Roadmap.md",
+      "lines": [
+        1,
+        10,
+        33,
+        48,
+        49,
+        50,
+        51,
+        52
+      ],
+      "category": "E",
+      "action": "Conservado",
+      "reason": "Documentación, metadatos o herramientas Android heredados; procedencia documentada pero alcance y referencias históricas requieren revisión antes de retirar bloques completos."
+    },
+    {
+      "path": "scripts\\README_ES.md",
+      "lines": [
+        1,
+        3,
+        10,
+        18,
+        20,
+        62,
+        65,
+        67,
+        75,
+        83,
+        85,
+        103
+      ],
+      "category": "E",
+      "action": "Conservado",
+      "reason": "Documentación, metadatos o herramientas Android heredados; procedencia documentada pero alcance y referencias históricas requieren revisión antes de retirar bloques completos."
+    },
+    {
+      "path": "scripts\\README.md",
+      "lines": [
+        7
+      ],
+      "category": "E",
+      "action": "Conservado",
+      "reason": "Documentación, metadatos o herramientas Android heredados; procedencia documentada pero alcance y referencias históricas requieren revisión antes de retirar bloques completos."
+    },
+    {
+      "path": "scripts\\docs\\wiki\\index.html",
+      "lines": [
+        6,
+        7,
+        21,
+        41,
+        42,
+        45,
+        57,
+        80,
+        82,
+        84,
+        86,
+        107,
+        141,
+        183,
+        216,
+        219,
+        222,
+        225,
+        236,
+        246,
+        257,
+        261,
+        262,
+        267,
+        269,
+        272,
+        279,
+        284,
+        288,
+        302,
+        305,
+        322,
+        343,
+        344,
+        353,
+        357,
+        359,
+        444,
+        450,
+        451,
+        460,
+        486,
+        493,
+        503,
+        510,
+        545,
+        554,
+        557,
+        563,
+        568,
+        581,
+        584,
+        590,
+        591,
+        594,
+        596,
+        606,
+        612,
+        613,
+        615,
+        618,
+        619,
+        620,
+        621,
+        626,
+        633,
+        640,
+        642,
+        643,
+        646,
+        651,
+        652,
+        664,
+        665,
+        668,
+        673,
+        690,
+        717,
+        722,
+        740,
+        745,
+        749,
+        760,
+        766,
+        819,
+        828,
+        837,
+        851,
+        859,
+        860,
+        922,
+        933,
+        981,
+        1066,
+        1070,
+        1071,
+        1155,
+        1419,
+        1426,
+        1437,
+        1456,
+        1470,
+        1476,
+        1508,
+        1509,
+        1547,
+        1573,
+        1582,
+        1588,
+        1589,
+        1596,
+        1625,
+        1632,
+        1673,
+        1699,
+        1746,
+        1751,
+        1768,
+        1821,
+        1822,
+        1823,
+        1824,
+        1849,
+        1868,
+        1880,
+        1894,
+        1897,
+        1898,
+        1930,
+        1937,
+        1940,
+        1962,
+        1966,
+        1988,
+        2104,
+        2106,
+        2119,
+        2120,
+        2122,
+        2123,
+        2125,
+        2136,
+        2138,
+        2165,
+        2177,
+        2208,
+        2212,
+        2213,
+        2219,
+        2222,
+        2228,
+        2230,
+        2236,
+        2245,
+        2260,
+        2266,
+        2286,
+        2290,
+        2296,
+        2321,
+        2324,
+        2325,
+        2360,
+        2398,
+        2416,
+        2425,
+        2428,
+        2444,
+        2473,
+        2508,
+        2509,
+        2510,
+        2516,
+        2537,
+        2538,
+        2549,
+        2563,
+        2564,
+        2577,
+        2591,
+        2595,
+        2601,
+        2611,
+        2614,
+        2619,
+        2620,
+        2634,
+        2640,
+        2653,
+        2659,
+        2665,
+        2669,
+        2675,
+        2682,
+        2689,
+        2693,
+        2752,
+        2758,
+        2764,
+        2782,
+        2835,
+        2836,
+        2840,
+        2865,
+        2867,
+        2874,
+        2900,
+        2906,
+        3054,
+        3072,
+        3078,
+        3119,
+        3125,
+        3127,
+        3146,
+        3153,
+        3166,
+        3217,
+        3245,
+        3261,
+        3264,
+        3267,
+        3272,
+        3273,
+        3291,
+        3293,
+        3300,
+        3302,
+        3310,
+        3311,
+        3316,
+        3318,
+        3323,
+        3350,
+        3355,
+        3356,
+        3357,
+        3358,
+        3376,
+        3378,
+        3385,
+        3391,
+        3394,
+        3400,
+        3429,
+        3435,
+        3436,
+        3438,
+        3439,
+        3494,
+        3498,
+        3536,
+        3559,
+        3563,
+        3579,
+        3582,
+        3584,
+        3587,
+        3588,
+        3589,
+        3590,
+        3591,
+        3594,
+        3597,
+        3598,
+        3599,
+        3600,
+        3607,
+        3610,
+        3620,
+        3624,
+        3625,
+        3627,
+        3633,
+        3634,
+        3643,
+        3649,
+        3715,
+        3716,
+        3719,
+        3730,
+        3761,
+        3762,
+        3767,
+        3792,
+        3795,
+        3809,
+        3812,
+        3814,
+        3817,
+        3819,
+        3827,
+        3833,
+        3835,
+        3847,
+        3848,
+        3850,
+        3851,
+        3852,
+        3856,
+        3869,
+        3871,
+        3876,
+        3879,
+        3884,
+        3890,
+        3899,
+        3901,
+        3902,
+        3909,
+        3913,
+        3922,
+        3926,
+        3930,
+        3937,
+        3940,
+        3951,
+        3954,
+        3966,
+        3992,
+        3994,
+        3996,
+        3997,
+        3999,
+        4001,
+        4006,
+        4014,
+        4018,
+        4021,
+        4025
+      ],
+      "category": "E",
+      "action": "Conservado",
+      "reason": "Sitio/documentación antigua con referencias operativas, contenido y atribuciones mezclados. docs está vinculado al workflow Pages; necesita migración deliberada sin romper rutas ni eliminar créditos."
+    },
+    {
+      "path": "scripts\\docs\\modules\\index.html",
+      "lines": [
+        2
+      ],
+      "category": "E",
+      "action": "Conservado",
+      "reason": "Sitio/documentación antigua con referencias operativas, contenido y atribuciones mezclados. docs está vinculado al workflow Pages; necesita migración deliberada sin romper rutas ni eliminar créditos."
+    },
+    {
+      "path": "scripts\\docs\\index.html",
+      "lines": [
+        6,
+        7,
+        9,
+        11,
+        17,
+        22,
+        29,
+        44,
+        47,
+        54,
+        67,
+        81,
+        116,
+        129,
+        144,
+        191,
+        199,
+        206
+      ],
+      "category": "E",
+      "action": "Conservado",
+      "reason": "Sitio/documentación antigua con referencias operativas, contenido y atribuciones mezclados. docs está vinculado al workflow Pages; necesita migración deliberada sin romper rutas ni eliminar créditos."
+    },
+    {
+      "path": "scripts\\docs\\download.html",
+      "lines": [
+        6,
+        7,
+        22,
+        45,
+        55,
+        57,
+        81,
+        129,
+        140,
+        159,
+        166
+      ],
+      "category": "E",
+      "action": "Conservado",
+      "reason": "Sitio/documentación antigua con referencias operativas, contenido y atribuciones mezclados. docs está vinculado al workflow Pages; necesita migración deliberada sin romper rutas ni eliminar créditos."
+    },
+    {
+      "path": "scripts\\docs\\CNAME",
+      "lines": [
+        1
+      ],
+      "category": "E",
+      "action": "Conservado",
+      "reason": "Sitio/documentación antigua con referencias operativas, contenido y atribuciones mezclados. docs está vinculado al workflow Pages; necesita migración deliberada sin romper rutas ni eliminar créditos."
+    },
+    {
+      "path": "scripts\\docs\\changelog.html",
+      "lines": [
+        6,
+        7,
+        22,
+        50,
+        56,
+        65
+      ],
+      "category": "E",
+      "action": "Conservado",
+      "reason": "Sitio/documentación antigua con referencias operativas, contenido y atribuciones mezclados. docs está vinculado al workflow Pages; necesita migración deliberada sin romper rutas ni eliminar créditos."
+    },
+    {
+      "path": "scripts\\docs\\assets\\js\\wiki.js",
+      "lines": [
+        91
+      ],
+      "category": "E",
+      "action": "Conservado",
+      "reason": "Sitio/documentación antigua con referencias operativas, contenido y atribuciones mezclados. docs está vinculado al workflow Pages; necesita migración deliberada sin romper rutas ni eliminar créditos."
+    },
+    {
+      "path": "scripts\\docs\\assets\\js\\releases.js",
+      "lines": [
+        5,
+        6,
+        7,
+        9,
+        77,
+        371,
+        374,
+        382
+      ],
+      "category": "E",
+      "action": "Conservado",
+      "reason": "Sitio/documentación antigua con referencias operativas, contenido y atribuciones mezclados. docs está vinculado al workflow Pages; necesita migración deliberada sin romper rutas ni eliminar créditos."
+    },
+    {
+      "path": "scripts\\docs\\assets\\css\\site.css",
+      "lines": [
+        51,
+        235
+      ],
+      "category": "E",
+      "action": "Conservado",
+      "reason": "Sitio/documentación antigua con referencias operativas, contenido y atribuciones mezclados. docs está vinculado al workflow Pages; necesita migración deliberada sin romper rutas ni eliminar créditos."
+    },
+    {
+      "path": "scripts\\docs\\assets\\css\\home.css",
+      "lines": [
+        72
+      ],
+      "category": "E",
+      "action": "Conservado",
+      "reason": "Sitio/documentación antigua con referencias operativas, contenido y atribuciones mezclados. docs está vinculado al workflow Pages; necesita migración deliberada sin romper rutas ni eliminar créditos."
+    },
+    {
+      "path": "scripts\\tools\\perf\\run.sh",
+      "lines": [
+        4,
+        6,
+        7
+      ],
+      "category": "E",
+      "action": "Conservado",
+      "reason": "Documentación, metadatos o herramientas Android heredados; procedencia documentada pero alcance y referencias históricas requieren revisión antes de retirar bloques completos."
+    },
+    {
+      "path": "scripts\\tools\\perf\\probe.sh",
+      "lines": [
+        3,
+        4,
+        56,
+        57,
+        58
+      ],
+      "category": "E",
+      "action": "Conservado",
+      "reason": "Documentación, metadatos o herramientas Android heredados; procedencia documentada pero alcance y referencias históricas requieren revisión antes de retirar bloques completos."
+    },
+    {
+      "path": "scripts\\tools\\perf\\heap.cfg",
+      "lines": [
+        1,
+        9,
+        10,
+        11
+      ],
+      "category": "E",
+      "action": "Conservado",
+      "reason": "Documentación, metadatos o herramientas Android heredados; procedencia documentada pero alcance y referencias históricas requieren revisión antes de retirar bloques completos."
+    },
+    {
+      "path": "scripts\\tools\\perf\\scen\\mem_session.sh",
+      "lines": [
+        2
+      ],
+      "category": "E",
+      "action": "Conservado",
+      "reason": "Documentación, metadatos o herramientas Android heredados; procedencia documentada pero alcance y referencias históricas requieren revisión antes de retirar bloques completos."
+    },
+    {
+      "path": "scripts\\tools\\fx\\make_labels.py",
+      "lines": [
+        41,
+        48
+      ],
+      "category": "E",
+      "action": "Conservado",
+      "reason": "Documentación, metadatos o herramientas Android heredados; procedencia documentada pero alcance y referencias históricas requieren revisión antes de retirar bloques completos."
+    },
+    {
+      "path": "scripts\\tools\\fx\\engine_test.cpp",
+      "lines": [
+        48,
+        59,
+        67,
+        72
+      ],
+      "category": "E",
+      "action": "Conservado",
+      "reason": "Documentación, metadatos o herramientas Android heredados; procedencia documentada pero alcance y referencias históricas requieren revisión antes de retirar bloques completos."
+    },
+    {
+      "path": "scripts\\tools\\fx\\build.sh",
+      "lines": [
+        12
+      ],
+      "category": "E",
+      "action": "Conservado",
+      "reason": "Documentación, metadatos o herramientas Android heredados; procedencia documentada pero alcance y referencias históricas requieren revisión antes de retirar bloques completos."
+    },
+    {
+      "path": "scripts\\scripts\\discord_presence_images.py",
+      "lines": [
+        1,
+        2,
+        86
+      ],
+      "category": "A",
+      "action": "Eliminado",
+      "reason": "Generador exclusivo de los recursos antiguos de Discord; no invocado por la aplicación ni las tareas revisadas."
+    },
+    {
+      "path": "modules\\README.md",
+      "lines": [
+        1,
+        3,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "category": "E",
+      "action": "Conservado",
+      "reason": "Documentación, metadatos o herramientas Android heredados; procedencia documentada pero alcance y referencias históricas requieren revisión antes de retirar bloques completos."
+    },
+    {
+      "path": "scripts\\AGENTS.md",
+      "lines": [
+        1,
+        3,
+        5,
+        14,
+        16,
+        17,
+        24,
+        28,
+        36,
+        37,
+        38,
+        39,
+        45,
+        46,
+        48,
+        49,
+        55
+      ],
+      "category": "E",
+      "action": "Conservado",
+      "reason": "Reglas y atribuciones heredadas. Algunas copias mantienen una política comercial obsoleta; no se modifican reglas en esta limpieza."
+    },
+    {
+      "path": "Roadmap.md",
+      "lines": [
+        1,
+        10,
+        33,
+        48,
+        49,
+        50,
+        51,
+        52
+      ],
+      "category": "E",
+      "action": "Conservado",
+      "reason": "Documentación, metadatos o herramientas Android heredados; procedencia documentada pero alcance y referencias históricas requieren revisión antes de retirar bloques completos."
+    },
+    {
+      "path": "app\\src\\main\\cpp\\third_party\\NOTICE.md",
+      "lines": [
+        18,
+        19,
+        25,
+        39,
+        40,
+        41
+      ],
+      "category": "D",
+      "action": "Conservado",
+      "reason": "Aviso de licencia o procedencia; se conserva. Los avisos Android no demuestran que ese código se utilice en el escritorio."
+    },
+    {
+      "path": "GEMINI.md",
+      "lines": [
+        1,
+        4
+      ],
+      "category": "E",
+      "action": "Conservado",
+      "reason": "Reglas y atribuciones heredadas. Algunas copias mantienen una política comercial obsoleta; no se modifican reglas en esta limpieza."
+    },
+    {
+      "path": "scripts\\app\\src\\main\\cpp\\third_party\\NOTICE.md",
+      "lines": [
+        18,
+        19,
+        25,
+        39,
+        40,
+        41
+      ],
+      "category": "D",
+      "action": "Conservado",
+      "reason": "Aviso de licencia o procedencia; se conserva. Los avisos Android no demuestran que ese código se utilice en el escritorio."
+    },
+    {
+      "path": "scripts\\modules\\README.md",
+      "lines": [
+        1,
+        3,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "category": "E",
+      "action": "Conservado",
+      "reason": "Documentación, metadatos o herramientas Android heredados; procedencia documentada pero alcance y referencias históricas requieren revisión antes de retirar bloques completos."
+    }
+  ],
+  "imageInventory": [
+    {
+      "path": "Frame 201.png",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "classification": "E (procedencia/uso no resueltos)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "assets\\icon.png",
+      "sha256": "f0916f907e1a20eef70167a09d93e5487c4ed52dd556885e2ae8878f8e6f9b49",
+      "classification": "E (procedencia/uso no resueltos)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "fastlane\\metadata\\android\\en-US\\images\\phoneScreenshots\\9.png",
+      "sha256": "680ccea36ac26db3de14f8867872b8dd5ac431047c149a08ae67d130034a2af6",
+      "classification": "E (procedencia/uso no resueltos)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "fastlane\\metadata\\android\\en-US\\images\\phoneScreenshots\\8.png",
+      "sha256": "c593a3c52344aece882eb4dda54a667580c6a8758377c7db800601eeb7acf0eb",
+      "classification": "E (procedencia/uso no resueltos)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "fastlane\\metadata\\android\\en-US\\images\\phoneScreenshots\\7.png",
+      "sha256": "d6cf038fff86fb8dda5999c39f09db9d4b1f96aafc45d80442cb6d09a93d2217",
+      "classification": "E (procedencia/uso no resueltos)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "fastlane\\metadata\\android\\en-US\\images\\phoneScreenshots\\6.png",
+      "sha256": "6ddc3deb2a3d11e1076d5354eb6331f4fadefc5da5abfa06236f7801fc70d0fb",
+      "classification": "E (procedencia/uso no resueltos)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "fastlane\\metadata\\android\\en-US\\images\\phoneScreenshots\\5.png",
+      "sha256": "a46d120de296fef38ad4dd3b545218b372e37cd243b3b56b43172c388e3f912d",
+      "classification": "E (procedencia/uso no resueltos)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "fastlane\\metadata\\android\\en-US\\images\\phoneScreenshots\\4.png",
+      "sha256": "4b65debdca00bd61497b26e7fb7f66bbd2ca7db7399021d1f7b7e9a30087dc64",
+      "classification": "E (procedencia/uso no resueltos)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "fastlane\\metadata\\android\\en-US\\images\\phoneScreenshots\\3.png",
+      "sha256": "45855e281c5f57f32d3e824a27a72430743b8ef4f7c2fbb8f6e97a5dd28cd5fd",
+      "classification": "E (procedencia/uso no resueltos)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "fastlane\\metadata\\android\\en-US\\images\\phoneScreenshots\\2.png",
+      "sha256": "b701d99e399068510ecae9c5578c54d80068907dcdb7b8238b138e96448f3ced",
+      "classification": "E (procedencia/uso no resueltos)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "fastlane\\metadata\\android\\en-US\\images\\phoneScreenshots\\19.png",
+      "sha256": "133dc979b8ca29f30d2a3a6fd5a616e9292eea57508ec0790e3a89e8087f68f5",
+      "classification": "E (procedencia/uso no resueltos)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "fastlane\\metadata\\android\\en-US\\images\\phoneScreenshots\\18.png",
+      "sha256": "7792ae4de79fff7301ee1a53e997580c3968fc37b0c9be12d09a7d2dbbf6c361",
+      "classification": "E (procedencia/uso no resueltos)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "fastlane\\metadata\\android\\en-US\\images\\phoneScreenshots\\17.png",
+      "sha256": "60b5d26da91f94ba3895fa3282da12de3e73c873e09e01d2abfc9c97dffc9a94",
+      "classification": "E (procedencia/uso no resueltos)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "fastlane\\metadata\\android\\en-US\\images\\phoneScreenshots\\16.png",
+      "sha256": "2ff680afc3ce1e88b99735d8de830709c3de8bdfba7e0f966854814dc33bef1d",
+      "classification": "E (procedencia/uso no resueltos)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "fastlane\\metadata\\android\\en-US\\images\\phoneScreenshots\\15.png",
+      "sha256": "a9720e73660553112e3bf657db52b3ce5d5b06b25647982549430b5edd122d1b",
+      "classification": "E (procedencia/uso no resueltos)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "fastlane\\metadata\\android\\en-US\\images\\phoneScreenshots\\14.png",
+      "sha256": "04edff5bb99f851e0fbba7358989a261bd2ffd84082d6e49f15873c3ed5602ae",
+      "classification": "E (procedencia/uso no resueltos)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "fastlane\\metadata\\android\\en-US\\images\\phoneScreenshots\\13.png",
+      "sha256": "03eaf9ce1eb337446eec72ffd32bab8372bcb7fda66c3084a1d99f095021db48",
+      "classification": "E (procedencia/uso no resueltos)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "fastlane\\metadata\\android\\en-US\\images\\phoneScreenshots\\12.png",
+      "sha256": "23ad5a01ad44255013582e683b4de4c74eaadf41466ec45c6584ac8759494510",
+      "classification": "E (procedencia/uso no resueltos)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "fastlane\\metadata\\android\\en-US\\images\\phoneScreenshots\\11.png",
+      "sha256": "f39efe971cd137f491cbcf254c207e1d6458593a184d5805d5f186aebb284fce",
+      "classification": "E (procedencia/uso no resueltos)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "fastlane\\metadata\\android\\en-US\\images\\phoneScreenshots\\10.png",
+      "sha256": "56f0ec5f31cc78451b0902b8f1ab5838cce2b1c04579cfecf3582516c89e7f81",
+      "classification": "E (procedencia/uso no resueltos)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "fastlane\\metadata\\android\\en-US\\images\\phoneScreenshots\\1.png",
+      "sha256": "257c80ba4de323f5f321a885facaaf0de0778bb337415f4dfbde148b664bcb44",
+      "classification": "E (procedencia/uso no resueltos)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "fastlane\\metadata\\android\\en-US\\images\\icon.png",
+      "sha256": "0eb05b215d35ba4be46826dfca424a1a7566acac09e40c4a38d1015f1f842f9d",
+      "classification": "E (procedencia/uso no resueltos)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "fastlane\\metadata\\android\\en-US\\images\\dev\\dev.jpg",
+      "sha256": "56a1c731788823c8137435ba43ad38ddb71c6407767d8ad30ed09959abe74ced",
+      "classification": "E (procedencia/uso no resueltos)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "assets\\discord\\v1\\status_playing_20.png",
+      "sha256": "9868d57feef8d31bd86995c55e720e88aad5a0c6681db5f4a6442c20e385bd3c",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "assets\\discord\\v1\\status_playing_19.png",
+      "sha256": "957423cd4280de88d1034385ebe4603b4da61a2eb0668a851aec23a9928ec792",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "assets\\discord\\v1\\status_playing_18.png",
+      "sha256": "8f54bfe26c857dfcbb639228905a357afc2758e0cd8d01486ad01b399186d832",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "assets\\discord\\v1\\status_playing_17.png",
+      "sha256": "ab0c226b25469fbda50da3e090de37946926cd95b0f60dd9bff8ffa64435b750",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "assets\\discord\\v1\\status_playing_16.png",
+      "sha256": "a524337cc93ff469914b8d9d4fe656cb977e8f33f2f41c4ab1c926f93484f3a0",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "assets\\discord\\v1\\status_playing_15.png",
+      "sha256": "09fa32dbd26c3da74575c610087548fc1b61e9ad5e7b92b6e071f46d8b6f8a12",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "assets\\discord\\v1\\status_playing_14.png",
+      "sha256": "3480736bd61193414f16913ed33faf2e95899766497ef8f3560d4c2cd5ed1e80",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "assets\\discord\\v1\\status_playing_13.png",
+      "sha256": "627e7aadbf12375a50ea530526f982affaa6f1e4f5929a48826ec9ecfa63a385",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "assets\\discord\\v1\\status_playing_12.png",
+      "sha256": "ac0240d41011d20a199567fb9d5f0d62861f8a9d941b1bf58a4a7b9a8a48deb1",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "assets\\discord\\v1\\status_playing_11.png",
+      "sha256": "3974a6df8062707ac0ed96b4db4ccf4d0c9be2ff05282b667d8b0e01e2c8c704",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "assets\\discord\\v1\\status_playing_10.png",
+      "sha256": "454d36fdab211ebba95c8b2e5b5a1f4eed60f1d863e07448a957857263453436",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "assets\\discord\\v1\\status_playing_09.png",
+      "sha256": "4651192993ce9d33811c77cda9e03ff93dc4e78a32ec9049afbc23f71e13e88a",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "assets\\discord\\v1\\status_playing_08.png",
+      "sha256": "769b9e961ce276abec75d75694eb8dcff83b2481f3caaf602434749323e260fb",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "assets\\discord\\v1\\status_playing_07.png",
+      "sha256": "ce900163221c0556d134fcfaf4abdcb7da7adcb977cb214661b7a9458ba617fb",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "assets\\discord\\v1\\status_playing_06.png",
+      "sha256": "64d2be7b949656eb517bb82c32e240c409815c8a9a20fae3c95de750f60adc74",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "assets\\discord\\v1\\status_playing_05.png",
+      "sha256": "de6ff078c4341ebe941d6e06276d0cc4048db8d09cd57500aeec2b179259302b",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "assets\\discord\\v1\\status_playing_04.png",
+      "sha256": "dd41aa8c55c1559925930a7db0a9f87bbbc5002c898e86c1100e44af5d8cfdb8",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "assets\\discord\\v1\\status_playing_03.png",
+      "sha256": "4bf46eaa86836a655161321ed129b69e89025f10f27a7b8e490864370d828cca",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "assets\\discord\\v1\\status_playing_02.png",
+      "sha256": "18fbe92015097fbe4fca8ff1183c4a78fb42d961ac36e5e9092a5b5a6b981270",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "assets\\discord\\v1\\status_playing_01.png",
+      "sha256": "08ee85c21cb54c8650a77b9e3d0083b0c1972a5e4e61ed0ad4661ec1beb8d201",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "assets\\discord\\v1\\status_playing_00.png",
+      "sha256": "a4c0b4fe4fa7755180fd2456d8aba45288b1a45739130de0c1f0e74c65611517",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "assets\\discord\\v1\\status_paused_20.png",
+      "sha256": "ba8c5b9882b759140a20dc4fcd1c307c4fbb9bf6de9ef79d1eaf8956f719d959",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "assets\\discord\\v1\\status_paused_19.png",
+      "sha256": "d1d4ab61df2ed7888426caab720f2d237f9440eed33b5b5c4f178c6b8c62fa3d",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "assets\\discord\\v1\\status_paused_18.png",
+      "sha256": "bfacb4b2ea58e15b86c0f3432f8469fe9a9f9f7b5a6fa2a1df983b16347dd494",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "assets\\discord\\v1\\status_paused_17.png",
+      "sha256": "932cc9e0ce49cf6be5354b05b68261f07a6c694a3034c7e45a622372c1b1103d",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "assets\\discord\\v1\\status_paused_16.png",
+      "sha256": "54d9031d5bdb6df864473bfbea2cb15e95b7046bcd427778569f484a871c9acd",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "assets\\discord\\v1\\status_paused_15.png",
+      "sha256": "b26496514d2d2f3eb295b76c0166bfc28261a241720f8888307ac8d9fa0f51ba",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "assets\\discord\\v1\\status_paused_14.png",
+      "sha256": "ac5cc8feb116cfa6f91247c7cae98b8936b905fccb0cb3e80c57eef0913051b7",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "assets\\discord\\v1\\status_paused_13.png",
+      "sha256": "bfdb3d4ae1ae5d7a23de7709b2d3fc6354d41de6c65580ef10316afd84fad295",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "assets\\discord\\v1\\status_paused_12.png",
+      "sha256": "e0b9546a949a2458fd13a7f9aa685957ef3fb173087d3be0692c0aa2852c33eb",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "assets\\discord\\v1\\status_paused_11.png",
+      "sha256": "759771f7dad86f2c95306e0cc2815c1e754b4d1fa1c28a209e01b076edb26ffb",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "assets\\discord\\v1\\status_paused_10.png",
+      "sha256": "d3676225bc340ed06469ed14d6c011ff9284637ddff543a005fda73ad1b67d3b",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "assets\\discord\\v1\\status_paused_09.png",
+      "sha256": "bcc156121e6548233794e88a1108cce42e9390d5ffa256f0175cf869153fbabf",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "assets\\discord\\v1\\status_paused_08.png",
+      "sha256": "71a9a631ae02f1d50838fb9301114338f413b2463485cdff6a224999d64bc46c",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "assets\\discord\\v1\\status_paused_07.png",
+      "sha256": "3dc9937a8a47a27d2910a627abe506b240b9ec5e221d8178ac66a9105cf17a39",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "assets\\discord\\v1\\status_paused_06.png",
+      "sha256": "a9435f4dbaf5e61e9b7e9aee0ab1d8b26fcfb2db75b18f0337c0738436732132",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "assets\\discord\\v1\\status_paused_05.png",
+      "sha256": "2ddbe4921c0800f3772e4907c946bfc9a00e26095c69b7a8062b4891bd3dfade",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "assets\\discord\\v1\\status_paused_04.png",
+      "sha256": "86b73839d59e077879af171241641e1182aee5b9654b2107506135d209e7e237",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "assets\\discord\\v1\\status_paused_03.png",
+      "sha256": "1eb769b19e5626cb13b0d9bc2da3eae6e8cfaea96437169330269813035a322a",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "assets\\discord\\v1\\status_paused_02.png",
+      "sha256": "2e0b00ba3d3c1f6b5e486940434cb7d5ae3eb0016be529a18e92f0dfc00609f4",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "assets\\discord\\v1\\status_paused_01.png",
+      "sha256": "25148c9c7e2e993c1284be7e11c21fe485c8a2235dbaf110eedf0c34314428a6",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "assets\\discord\\v1\\status_paused_00.png",
+      "sha256": "0ab92c9b3ffcb45c3f25e48dbcae8aca99e09effc13ee4d501f1f443b4bfbc2f",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "assets\\discord\\v1\\mochy.png",
+      "sha256": "0f4ef02d3b1991519ccf25b86b171dc9f7484f6b417af5d6e8b808db2e9a6df5",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "docs\\assets\\widget-preview.png",
+      "sha256": "edb0378c773375abb0bac143ddf5332e9a6a4e6d5467fd6b09f4e47d89128d3a",
+      "classification": "E (procedencia/uso no resueltos)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "docs\\assets\\img\\mochy.webp",
+      "sha256": "8202a2cdc3e9d44a51ab8f63e5c3634f087c1b1e73011222a71f19d79181960b",
+      "classification": "C/E (sitio heredado; recursos enlazados conservados, otros requieren revisión)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "docs\\assets\\img\\mochy-phone.webp",
+      "sha256": "c71923442d2341089734934cc366cc42c100fefb6bcdece9f76c28d18a3c205d",
+      "classification": "C/E (sitio heredado; recursos enlazados conservados, otros requieren revisión)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "C"
+    },
+    {
+      "path": "docs\\assets\\img\\mochy-hero.webp",
+      "sha256": "356aafe99b937b5fb4d00bb81b020407bc52f22a10b04318e034e23be418bc2c",
+      "classification": "C/E (sitio heredado; recursos enlazados conservados, otros requieren revisión)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "C"
+    },
+    {
+      "path": "docs\\assets\\img\\logo.svg",
+      "sha256": "ee0a9e8b7b412950f0ad7ce992e16c39ac5a2d3a7553123fa2e187eddc72f546",
+      "classification": "C/E (sitio heredado; recursos enlazados conservados, otros requieren revisión)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "C"
+    },
+    {
+      "path": "docs\\assets\\img\\app-styles.webp",
+      "sha256": "c49970c930c237408fc322d7b08046a25e26fcb5c952aa33c512b089aefb747a",
+      "classification": "C/E (sitio heredado; recursos enlazados conservados, otros requieren revisión)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "docs\\assets\\img\\app-stats.webp",
+      "sha256": "6bb20762ccc66178821e6c502d966fe2195e152c0de7e699e5a81a2f22dc9746",
+      "classification": "C/E (sitio heredado; recursos enlazados conservados, otros requieren revisión)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "docs\\assets\\img\\app-settings.webp",
+      "sha256": "02003fce9b0d783ea43e3dd754993afb8ca348dd1899a3d3f520d161e6567942",
+      "classification": "C/E (sitio heredado; recursos enlazados conservados, otros requieren revisión)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "docs\\assets\\img\\app-search.webp",
+      "sha256": "29e0a6bcf488a4a00b7fc3ec7672395f990d12d944e43e6744c58866d8446f06",
+      "classification": "C/E (sitio heredado; recursos enlazados conservados, otros requieren revisión)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "docs\\assets\\img\\app-recap.webp",
+      "sha256": "0cc798eb3c5c6263eccad686be9073a847bbcc0394bad1f82abdaef8d9da99e8",
+      "classification": "C/E (sitio heredado; recursos enlazados conservados, otros requieren revisión)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "docs\\assets\\img\\app-profile.webp",
+      "sha256": "8025776f478b28309d01d44903118a31015699bedae21ebe162127e08b6e6df1",
+      "classification": "C/E (sitio heredado; recursos enlazados conservados, otros requieren revisión)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "docs\\assets\\img\\app-player.webp",
+      "sha256": "c87a2660e343c86c5903015a1778b3264250d40971c02c992c4f47bd711b728a",
+      "classification": "C/E (sitio heredado; recursos enlazados conservados, otros requieren revisión)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "docs\\assets\\img\\app-module_page2.webp",
+      "sha256": "0a3164b4048edc75203f47f565bc05d6bef1a4873bf6deb3c1a7d5cd772ba52a",
+      "classification": "C/E (sitio heredado; recursos enlazados conservados, otros requieren revisión)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "docs\\assets\\img\\app-module_page.webp",
+      "sha256": "07ab6f4e74e819a2a2f3b9f14825148d5dcb169b48e592b4e0bb29b121a96b22",
+      "classification": "C/E (sitio heredado; recursos enlazados conservados, otros requieren revisión)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "docs\\assets\\img\\app-modules2.webp",
+      "sha256": "85dde93121dcfd10cad8b4ce36244c81193ee3e3dfafad7c37aabe5cf2fc2ebf",
+      "classification": "C/E (sitio heredado; recursos enlazados conservados, otros requieren revisión)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "docs\\assets\\img\\app-modules.webp",
+      "sha256": "375990cbe137d4857ac0e7b696c2f4a2ad0c1cf6017930d5273251d92f2159eb",
+      "classification": "C/E (sitio heredado; recursos enlazados conservados, otros requieren revisión)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "docs\\assets\\img\\app-lyrics.webp",
+      "sha256": "25a5e6fd3675aa0d186ed1fca91ec55727a28e4a2f7236a82fe8e2eadda785e2",
+      "classification": "C/E (sitio heredado; recursos enlazados conservados, otros requieren revisión)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "docs\\assets\\img\\app-library.webp",
+      "sha256": "ded126f9b642b2aa970488f78fac132d82e3e4120588e039b5022106b4d83308",
+      "classification": "C/E (sitio heredado; recursos enlazados conservados, otros requieren revisión)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "docs\\assets\\img\\app-home.webp",
+      "sha256": "871dbb8e1eb4af56313577ae8c70b9db05a4763e0621cfe1ff54d9ab9a2ef73a",
+      "classification": "C/E (sitio heredado; recursos enlazados conservados, otros requieren revisión)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "docs\\assets\\img\\app-customisation.webp",
+      "sha256": "49e9e645000e2dab5a627e39e082568de6ce8d3ab9bcb591ad82ce28ed0f60e2",
+      "classification": "C/E (sitio heredado; recursos enlazados conservados, otros requieren revisión)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "docs\\assets\\img\\app-behaviour.webp",
+      "sha256": "2092472526f8c492d7761a81c4760390ae20a24478d60642f6f1bdd43db86e32",
+      "classification": "C/E (sitio heredado; recursos enlazados conservados, otros requieren revisión)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "docs\\assets\\img\\app-audiolab.webp",
+      "sha256": "7fe2a9d34709ae5df4bc92ed3b31ef8db5b5c70812064ac8fa56dc612790192e",
+      "classification": "C/E (sitio heredado; recursos enlazados conservados, otros requieren revisión)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "scripts\\assets\\icon.png",
+      "sha256": "f0916f907e1a20eef70167a09d93e5487c4ed52dd556885e2ae8878f8e6f9b49",
+      "classification": "E (procedencia/uso no resueltos)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_playing_20.png",
+      "sha256": "9868d57feef8d31bd86995c55e720e88aad5a0c6681db5f4a6442c20e385bd3c",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_playing_19.png",
+      "sha256": "957423cd4280de88d1034385ebe4603b4da61a2eb0668a851aec23a9928ec792",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_playing_18.png",
+      "sha256": "8f54bfe26c857dfcbb639228905a357afc2758e0cd8d01486ad01b399186d832",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_playing_17.png",
+      "sha256": "ab0c226b25469fbda50da3e090de37946926cd95b0f60dd9bff8ffa64435b750",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_playing_16.png",
+      "sha256": "a524337cc93ff469914b8d9d4fe656cb977e8f33f2f41c4ab1c926f93484f3a0",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_playing_15.png",
+      "sha256": "09fa32dbd26c3da74575c610087548fc1b61e9ad5e7b92b6e071f46d8b6f8a12",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_playing_14.png",
+      "sha256": "3480736bd61193414f16913ed33faf2e95899766497ef8f3560d4c2cd5ed1e80",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_playing_13.png",
+      "sha256": "627e7aadbf12375a50ea530526f982affaa6f1e4f5929a48826ec9ecfa63a385",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_playing_12.png",
+      "sha256": "ac0240d41011d20a199567fb9d5f0d62861f8a9d941b1bf58a4a7b9a8a48deb1",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_playing_11.png",
+      "sha256": "3974a6df8062707ac0ed96b4db4ccf4d0c9be2ff05282b667d8b0e01e2c8c704",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_playing_10.png",
+      "sha256": "454d36fdab211ebba95c8b2e5b5a1f4eed60f1d863e07448a957857263453436",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_playing_09.png",
+      "sha256": "4651192993ce9d33811c77cda9e03ff93dc4e78a32ec9049afbc23f71e13e88a",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_playing_08.png",
+      "sha256": "769b9e961ce276abec75d75694eb8dcff83b2481f3caaf602434749323e260fb",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_playing_07.png",
+      "sha256": "ce900163221c0556d134fcfaf4abdcb7da7adcb977cb214661b7a9458ba617fb",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_playing_06.png",
+      "sha256": "64d2be7b949656eb517bb82c32e240c409815c8a9a20fae3c95de750f60adc74",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_playing_05.png",
+      "sha256": "de6ff078c4341ebe941d6e06276d0cc4048db8d09cd57500aeec2b179259302b",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_playing_04.png",
+      "sha256": "dd41aa8c55c1559925930a7db0a9f87bbbc5002c898e86c1100e44af5d8cfdb8",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_playing_03.png",
+      "sha256": "4bf46eaa86836a655161321ed129b69e89025f10f27a7b8e490864370d828cca",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_playing_02.png",
+      "sha256": "18fbe92015097fbe4fca8ff1183c4a78fb42d961ac36e5e9092a5b5a6b981270",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_playing_01.png",
+      "sha256": "08ee85c21cb54c8650a77b9e3d0083b0c1972a5e4e61ed0ad4661ec1beb8d201",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_playing_00.png",
+      "sha256": "a4c0b4fe4fa7755180fd2456d8aba45288b1a45739130de0c1f0e74c65611517",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_paused_20.png",
+      "sha256": "ba8c5b9882b759140a20dc4fcd1c307c4fbb9bf6de9ef79d1eaf8956f719d959",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_paused_19.png",
+      "sha256": "d1d4ab61df2ed7888426caab720f2d237f9440eed33b5b5c4f178c6b8c62fa3d",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_paused_18.png",
+      "sha256": "bfacb4b2ea58e15b86c0f3432f8469fe9a9f9f7b5a6fa2a1df983b16347dd494",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_paused_17.png",
+      "sha256": "932cc9e0ce49cf6be5354b05b68261f07a6c694a3034c7e45a622372c1b1103d",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_paused_16.png",
+      "sha256": "54d9031d5bdb6df864473bfbea2cb15e95b7046bcd427778569f484a871c9acd",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_paused_15.png",
+      "sha256": "b26496514d2d2f3eb295b76c0166bfc28261a241720f8888307ac8d9fa0f51ba",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_paused_14.png",
+      "sha256": "ac5cc8feb116cfa6f91247c7cae98b8936b905fccb0cb3e80c57eef0913051b7",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_paused_13.png",
+      "sha256": "bfdb3d4ae1ae5d7a23de7709b2d3fc6354d41de6c65580ef10316afd84fad295",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_paused_12.png",
+      "sha256": "e0b9546a949a2458fd13a7f9aa685957ef3fb173087d3be0692c0aa2852c33eb",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_paused_11.png",
+      "sha256": "759771f7dad86f2c95306e0cc2815c1e754b4d1fa1c28a209e01b076edb26ffb",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_paused_10.png",
+      "sha256": "d3676225bc340ed06469ed14d6c011ff9284637ddff543a005fda73ad1b67d3b",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_paused_09.png",
+      "sha256": "bcc156121e6548233794e88a1108cce42e9390d5ffa256f0175cf869153fbabf",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_paused_08.png",
+      "sha256": "71a9a631ae02f1d50838fb9301114338f413b2463485cdff6a224999d64bc46c",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_paused_07.png",
+      "sha256": "3dc9937a8a47a27d2910a627abe506b240b9ec5e221d8178ac66a9105cf17a39",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_paused_06.png",
+      "sha256": "a9435f4dbaf5e61e9b7e9aee0ab1d8b26fcfb2db75b18f0337c0738436732132",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_paused_05.png",
+      "sha256": "2ddbe4921c0800f3772e4907c946bfc9a00e26095c69b7a8062b4891bd3dfade",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_paused_04.png",
+      "sha256": "86b73839d59e077879af171241641e1182aee5b9654b2107506135d209e7e237",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_paused_03.png",
+      "sha256": "1eb769b19e5626cb13b0d9bc2da3eae6e8cfaea96437169330269813035a322a",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_paused_02.png",
+      "sha256": "2e0b00ba3d3c1f6b5e486940434cb7d5ae3eb0016be529a18e92f0dfc00609f4",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_paused_01.png",
+      "sha256": "25148c9c7e2e993c1284be7e11c21fe485c8a2235dbaf110eedf0c34314428a6",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\status_paused_00.png",
+      "sha256": "0ab92c9b3ffcb45c3f25e48dbcae8aca99e09effc13ee4d501f1f443b4bfbc2f",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "scripts\\assets\\discord\\v1\\mochy.png",
+      "sha256": "0f4ef02d3b1991519ccf25b86b171dc9f7484f6b417af5d6e8b808db2e9a6df5",
+      "classification": "B",
+      "action": "Eliminado",
+      "category": "B"
+    },
+    {
+      "path": "desktop\\docs\\assets\\logo.png",
+      "sha256": "bd6701b4cc21bac82d1b9fdaffa3c96d7b47c6f99b8ea8d4b315533bbee961b7",
+      "classification": "E (sin evidencia de pertenecer a Mochy; conservado)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "desktop\\docs\\assets\\hikibibox-windows.png",
+      "sha256": "c16b99ecbf5c5b52d5b3c6d1a8e6a4399f2b5e506f2ff310fa5e1a307c148dc5",
+      "classification": "E (sin evidencia de pertenecer a Mochy; conservado)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "desktop\\public\\branding\\mixes\\mix-4.png",
+      "sha256": "75be27ec22bc0aced428ea28d7b1ffe0e143260209a3fe025c771afb2da5d24d",
+      "classification": "E (sin evidencia de pertenecer a Mochy; conservado)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "desktop\\public\\branding\\mixes\\mix-3.png",
+      "sha256": "6425979d44e4f126e308a7c5b3b85bb8f851c308d67157f6de11697e19e94938",
+      "classification": "E (sin evidencia de pertenecer a Mochy; conservado)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "desktop\\public\\branding\\mixes\\mix-2.png",
+      "sha256": "eed8df2499f2aa52ed4c87ef0fba74001621c44fa43b6c3049cf7e9b375495a0",
+      "classification": "E (sin evidencia de pertenecer a Mochy; conservado)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "desktop\\public\\branding\\mixes\\mix-1.png",
+      "sha256": "e0bf01888229d89026d56224d50853c0ddf1617e5c77d9a7105d94f89a2a706a",
+      "classification": "E (sin evidencia de pertenecer a Mochy; conservado)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "desktop\\public\\branding\\logo-espiral.png",
+      "sha256": "bd6701b4cc21bac82d1b9fdaffa3c96d7b47c6f99b8ea8d4b315533bbee961b7",
+      "classification": "E (sin evidencia de pertenecer a Mochy; conservado)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "desktop\\public\\branding\\logo-espiral-blanco-transparente.png",
+      "sha256": "0906e62ae18856b0e6a2899169e22cab75e023b2dc2807ebc0cbde569fe62e09",
+      "classification": "E (sin evidencia de pertenecer a Mochy; conservado)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "desktop\\public\\branding\\companion.png",
+      "sha256": "2d505aaa58173652ec7451f672dc192254e0ca75d9f978fffc1ac19ca19f5190",
+      "classification": "E (sin evidencia de pertenecer a Mochy; conservado)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "desktop\\public\\branding\\companion-welcome.png",
+      "sha256": "ff657898d728f3ea3015304857e28bda5db627942288926454ffaef71d32e3ef",
+      "classification": "E (sin evidencia de pertenecer a Mochy; conservado)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "desktop\\public\\branding\\companion-session.png",
+      "sha256": "64d7e5c3eda4481daa7a17b52bae5e547cff9d0b035e5fa75444af75a03f1877",
+      "classification": "E (sin evidencia de pertenecer a Mochy; conservado)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "desktop\\public\\branding\\animacion-entrada.gif",
+      "sha256": "0e9986b386d93c70b6b89851bc602fa7c3ffa26de71168bffd7a95251c3c8825",
+      "classification": "E (sin evidencia de pertenecer a Mochy; conservado)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "desktop\\public\\branding\\animacion-carga.gif",
+      "sha256": "d8118fb69d9374ec49773ef51fba8909282f7d00b72409c8e936047fc7cec2c8",
+      "classification": "E (sin evidencia de pertenecer a Mochy; conservado)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "scripts\\Frame 201.png",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "classification": "E (procedencia/uso no resueltos)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "desktop\\src\\Modules\\UI\\logotipo.svg",
+      "sha256": "ab4078243dfc30190e0210bffc67187611ceedda1af1f568e05e71247d6a6b92",
+      "classification": "E (sin evidencia de pertenecer a Mochy; conservado)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "desktop\\src-tauri\\icons\\StoreLogo.png",
+      "sha256": "42e80d14e9de8cbb55eef6977f662a7e401d234fb42bf6a4cd62581e00cc739f",
+      "classification": "E (sin evidencia de pertenecer a Mochy; conservado)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "desktop\\src-tauri\\icons\\Square89x89Logo.png",
+      "sha256": "8a055474be7320cb13dbbd03216abd010eb2911d85546409f235b84f6f93a5c9",
+      "classification": "E (sin evidencia de pertenecer a Mochy; conservado)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "desktop\\src-tauri\\icons\\Square71x71Logo.png",
+      "sha256": "e826c6b212d7a0dcf53c22990a164bd7081663ddd837fa182c898e6e8af6c607",
+      "classification": "E (sin evidencia de pertenecer a Mochy; conservado)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "desktop\\src-tauri\\icons\\Square44x44Logo.png",
+      "sha256": "cb5d2ce702dfcdcdb293b6d0f9f1a39eed3b0ea3e8d418c5d183b4200a58431f",
+      "classification": "E (sin evidencia de pertenecer a Mochy; conservado)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "desktop\\src-tauri\\icons\\Square310x310Logo.png",
+      "sha256": "9384c4df7a5675710bbc21baf3ac8bfcdffb014a782892c18e4d0052b06afa7b",
+      "classification": "E (sin evidencia de pertenecer a Mochy; conservado)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "desktop\\src-tauri\\icons\\Square30x30Logo.png",
+      "sha256": "dffd525d7ade98cb8a735a5e12249853a6140f97a0998ab8364fe732afb0f22e",
+      "classification": "E (sin evidencia de pertenecer a Mochy; conservado)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "desktop\\src-tauri\\icons\\Square284x284Logo.png",
+      "sha256": "ce91b2901275c2579dac5d9e05d05f7f2eab3b73304a13c23d61e0511fbfa5c6",
+      "classification": "E (sin evidencia de pertenecer a Mochy; conservado)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "desktop\\src-tauri\\icons\\Square150x150Logo.png",
+      "sha256": "ee37e697bec4b20e1e8b37f5e67f34eb22425147d523760c04d97f4797a62081",
+      "classification": "E (sin evidencia de pertenecer a Mochy; conservado)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "desktop\\src-tauri\\icons\\Square142x142Logo.png",
+      "sha256": "92e07d39f28ed6b3709082410de1726a073391eb7276b9a6f3221e3e93f47c23",
+      "classification": "E (sin evidencia de pertenecer a Mochy; conservado)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "desktop\\src-tauri\\icons\\Square107x107Logo.png",
+      "sha256": "89739a1ff73d1c2d397be2cce11e992ca2fc75f1d619475c0fb2bba81efff87e",
+      "classification": "E (sin evidencia de pertenecer a Mochy; conservado)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "desktop\\src-tauri\\icons\\64x64.png",
+      "sha256": "aa4b702eab955d652d6a3ac9cbf01db544325533fabc3491b4e6ca800d7b455d",
+      "classification": "E (sin evidencia de pertenecer a Mochy; conservado)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "desktop\\src-tauri\\icons\\32x32.png",
+      "sha256": "bbaa72e145bd72c95b0073ff1b42eaf488d34a76b0e3f87a57d36860855cd93a",
+      "classification": "E (sin evidencia de pertenecer a Mochy; conservado)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "desktop\\src-tauri\\icons\\128x128@2x.png",
+      "sha256": "5cb4255b4bcc2dc96fb32aeaa4f676d8fef56b4abeeb9aad48d95b6d688a64ed",
+      "classification": "E (sin evidencia de pertenecer a Mochy; conservado)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "desktop\\src-tauri\\icons\\128x128.png",
+      "sha256": "63babc9fb4124cd823268c008ab5fafc4729c94b7c32a921845b2bda9835b6fd",
+      "classification": "E (sin evidencia de pertenecer a Mochy; conservado)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "desktop\\src-tauri\\icons\\icon.icns",
+      "sha256": "03f253a9133b0640fe3f7317af1de8def2024abea0da73c891359a0fc005cbdc",
+      "classification": "E (sin evidencia de pertenecer a Mochy; conservado)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "desktop\\src-tauri\\icons\\icon.ico",
+      "sha256": "b8ce6874a3f9fe920ce63fa2bccfcd0237c95b876f013aa9bc2d9a97958cc9f0",
+      "classification": "E (sin evidencia de pertenecer a Mochy; conservado)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "desktop\\src-tauri\\icons\\icon.png",
+      "sha256": "465e6c8236e1a1865afd393dcd3820f49738bfe0a3f05c446c5778552c6408db",
+      "classification": "E (sin evidencia de pertenecer a Mochy; conservado)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "desktop\\src-tauri\\icons\\ios\\AppIcon-20x20@2x-1.png",
+      "sha256": "614e070d356162ced7131cb2f25428c96167adc357411b81a0b3099a04a2aa7a",
+      "classification": "E (sin evidencia de pertenecer a Mochy; conservado)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "desktop\\src-tauri\\icons\\ios\\AppIcon-20x20@1x.png",
+      "sha256": "14214e31982d04d32ffebcdae0e523daffbf0cd4b4a2968f3c399b288cb4548c",
+      "classification": "E (sin evidencia de pertenecer a Mochy; conservado)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "desktop\\src-tauri\\icons\\ios\\AppIcon-20x20@2x.png",
+      "sha256": "614e070d356162ced7131cb2f25428c96167adc357411b81a0b3099a04a2aa7a",
+      "classification": "E (sin evidencia de pertenecer a Mochy; conservado)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "desktop\\src-tauri\\icons\\ios\\AppIcon-83.5x83.5@2x.png",
+      "sha256": "f934efcd9df50c2624cc2fcc3bdb8d5237c019a3f772498a2242046b65afa0c4",
+      "classification": "E (sin evidencia de pertenecer a Mochy; conservado)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "desktop\\src-tauri\\icons\\android\\mipmap-xxxhdpi\\ic_launcher_round.png",
+      "sha256": "deea08c8068e24bb18704a49f92f22882bdce3ebc1f9a022a2ca918e04628777",
+      "classification": "E (sin evidencia de pertenecer a Mochy; conservado)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "desktop\\src-tauri\\icons\\android\\mipmap-xxxhdpi\\ic_launcher_foreground.png",
+      "sha256": "bcbf4c6471e70174f4e1b20b30ccf2bf09304c2ed4307c05cdad6b2b45ccccc5",
+      "classification": "E (sin evidencia de pertenecer a Mochy; conservado)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "desktop\\src-tauri\\icons\\android\\mipmap-xxxhdpi\\ic_launcher.png",
+      "sha256": "b4b05efefcb5f8393146264c1ed78405bdff2e05d2c0033d08100a46191db069",
+      "classification": "E (sin evidencia de pertenecer a Mochy; conservado)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "scripts\\fastlane\\metadata\\android\\en-US\\images\\phoneScreenshots\\9.png",
+      "sha256": "680ccea36ac26db3de14f8867872b8dd5ac431047c149a08ae67d130034a2af6",
+      "classification": "E (procedencia/uso no resueltos)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "scripts\\fastlane\\metadata\\android\\en-US\\images\\phoneScreenshots\\8.png",
+      "sha256": "c593a3c52344aece882eb4dda54a667580c6a8758377c7db800601eeb7acf0eb",
+      "classification": "E (procedencia/uso no resueltos)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "scripts\\fastlane\\metadata\\android\\en-US\\images\\phoneScreenshots\\7.png",
+      "sha256": "d6cf038fff86fb8dda5999c39f09db9d4b1f96aafc45d80442cb6d09a93d2217",
+      "classification": "E (procedencia/uso no resueltos)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "scripts\\fastlane\\metadata\\android\\en-US\\images\\phoneScreenshots\\6.png",
+      "sha256": "6ddc3deb2a3d11e1076d5354eb6331f4fadefc5da5abfa06236f7801fc70d0fb",
+      "classification": "E (procedencia/uso no resueltos)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "scripts\\fastlane\\metadata\\android\\en-US\\images\\phoneScreenshots\\5.png",
+      "sha256": "a46d120de296fef38ad4dd3b545218b372e37cd243b3b56b43172c388e3f912d",
+      "classification": "E (procedencia/uso no resueltos)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "scripts\\fastlane\\metadata\\android\\en-US\\images\\phoneScreenshots\\4.png",
+      "sha256": "4b65debdca00bd61497b26e7fb7f66bbd2ca7db7399021d1f7b7e9a30087dc64",
+      "classification": "E (procedencia/uso no resueltos)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "scripts\\fastlane\\metadata\\android\\en-US\\images\\phoneScreenshots\\3.png",
+      "sha256": "45855e281c5f57f32d3e824a27a72430743b8ef4f7c2fbb8f6e97a5dd28cd5fd",
+      "classification": "E (procedencia/uso no resueltos)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "scripts\\fastlane\\metadata\\android\\en-US\\images\\phoneScreenshots\\2.png",
+      "sha256": "b701d99e399068510ecae9c5578c54d80068907dcdb7b8238b138e96448f3ced",
+      "classification": "E (procedencia/uso no resueltos)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "scripts\\fastlane\\metadata\\android\\en-US\\images\\phoneScreenshots\\19.png",
+      "sha256": "133dc979b8ca29f30d2a3a6fd5a616e9292eea57508ec0790e3a89e8087f68f5",
+      "classification": "E (procedencia/uso no resueltos)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "scripts\\fastlane\\metadata\\android\\en-US\\images\\phoneScreenshots\\18.png",
+      "sha256": "7792ae4de79fff7301ee1a53e997580c3968fc37b0c9be12d09a7d2dbbf6c361",
+      "classification": "E (procedencia/uso no resueltos)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "scripts\\fastlane\\metadata\\android\\en-US\\images\\phoneScreenshots\\17.png",
+      "sha256": "60b5d26da91f94ba3895fa3282da12de3e73c873e09e01d2abfc9c97dffc9a94",
+      "classification": "E (procedencia/uso no resueltos)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "scripts\\fastlane\\metadata\\android\\en-US\\images\\phoneScreenshots\\16.png",
+      "sha256": "2ff680afc3ce1e88b99735d8de830709c3de8bdfba7e0f966854814dc33bef1d",
+      "classification": "E (procedencia/uso no resueltos)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "scripts\\fastlane\\metadata\\android\\en-US\\images\\phoneScreenshots\\15.png",
+      "sha256": "a9720e73660553112e3bf657db52b3ce5d5b06b25647982549430b5edd122d1b",
+      "classification": "E (procedencia/uso no resueltos)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "scripts\\fastlane\\metadata\\android\\en-US\\images\\phoneScreenshots\\14.png",
+      "sha256": "04edff5bb99f851e0fbba7358989a261bd2ffd84082d6e49f15873c3ed5602ae",
+      "classification": "E (procedencia/uso no resueltos)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "scripts\\fastlane\\metadata\\android\\en-US\\images\\phoneScreenshots\\13.png",
+      "sha256": "03eaf9ce1eb337446eec72ffd32bab8372bcb7fda66c3084a1d99f095021db48",
+      "classification": "E (procedencia/uso no resueltos)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "scripts\\fastlane\\metadata\\android\\en-US\\images\\phoneScreenshots\\12.png",
+      "sha256": "23ad5a01ad44255013582e683b4de4c74eaadf41466ec45c6584ac8759494510",
+      "classification": "E (procedencia/uso no resueltos)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "scripts\\fastlane\\metadata\\android\\en-US\\images\\phoneScreenshots\\11.png",
+      "sha256": "f39efe971cd137f491cbcf254c207e1d6458593a184d5805d5f186aebb284fce",
+      "classification": "E (procedencia/uso no resueltos)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "scripts\\fastlane\\metadata\\android\\en-US\\images\\phoneScreenshots\\10.png",
+      "sha256": "56f0ec5f31cc78451b0902b8f1ab5838cce2b1c04579cfecf3582516c89e7f81",
+      "classification": "E (procedencia/uso no resueltos)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "scripts\\fastlane\\metadata\\android\\en-US\\images\\phoneScreenshots\\1.png",
+      "sha256": "257c80ba4de323f5f321a885facaaf0de0778bb337415f4dfbde148b664bcb44",
+      "classification": "E (procedencia/uso no resueltos)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "scripts\\fastlane\\metadata\\android\\en-US\\images\\icon.png",
+      "sha256": "0eb05b215d35ba4be46826dfca424a1a7566acac09e40c4a38d1015f1f842f9d",
+      "classification": "E (procedencia/uso no resueltos)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "desktop\\src-tauri\\icons\\android\\mipmap-xxhdpi\\ic_launcher_round.png",
+      "sha256": "8e953873b061d178291a457e4b7906ba43f6d0c00a67293861cc490a342b59e0",
+      "classification": "E (sin evidencia de pertenecer a Mochy; conservado)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "desktop\\src-tauri\\icons\\android\\mipmap-xxhdpi\\ic_launcher_foreground.png",
+      "sha256": "3a82c559ea1a871b2e75dfdc18dc85f0fa6342f94297d62758e89b0442a33119",
+      "classification": "E (sin evidencia de pertenecer a Mochy; conservado)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "desktop\\src-tauri\\icons\\android\\mipmap-xxhdpi\\ic_launcher.png",
+      "sha256": "9e1c819bba62ba5733d6c534549e92b8709a89c3509c0f599a0729a31b9f26ec",
+      "classification": "E (sin evidencia de pertenecer a Mochy; conservado)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "scripts\\fastlane\\metadata\\android\\en-US\\images\\dev\\dev.jpg",
+      "sha256": "56a1c731788823c8137435ba43ad38ddb71c6407767d8ad30ed09959abe74ced",
+      "classification": "E (procedencia/uso no resueltos)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "desktop\\src-tauri\\icons\\android\\mipmap-xhdpi\\ic_launcher_round.png",
+      "sha256": "f9466d0f9460db740e76e529495d7f7b3393f5f331231f5b8bcdc882124d4e02",
+      "classification": "E (sin evidencia de pertenecer a Mochy; conservado)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "desktop\\src-tauri\\icons\\android\\mipmap-xhdpi\\ic_launcher_foreground.png",
+      "sha256": "e6940aed107750916c41c76cbcf0eddcc1bb7813e6458e8f85590162fbca53ed",
+      "classification": "E (sin evidencia de pertenecer a Mochy; conservado)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "desktop\\src-tauri\\icons\\android\\mipmap-xhdpi\\ic_launcher.png",
+      "sha256": "f40da2c99847b537a946e74a4f69afd57189ed8e6321e23ff2215cf8fb7d9d80",
+      "classification": "E (sin evidencia de pertenecer a Mochy; conservado)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "desktop\\src-tauri\\icons\\android\\mipmap-mdpi\\ic_launcher_round.png",
+      "sha256": "52cc5cfb799c7a132a8e1d79beff2cfde0c190720d764b5f3f0f739689181d97",
+      "classification": "E (sin evidencia de pertenecer a Mochy; conservado)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "desktop\\src-tauri\\icons\\android\\mipmap-mdpi\\ic_launcher_foreground.png",
+      "sha256": "4588a488fbca0612d16f406f7f4493d6a71c22eaede69556b575709b9d35e031",
+      "classification": "E (sin evidencia de pertenecer a Mochy; conservado)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "desktop\\src-tauri\\icons\\android\\mipmap-mdpi\\ic_launcher.png",
+      "sha256": "d3489777f5def1aa6ad5c61d794413764ee21bdcb3e0256d143f0e579c9ade33",
+      "classification": "E (sin evidencia de pertenecer a Mochy; conservado)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "desktop\\src-tauri\\icons\\ios\\AppIcon-40x40@2x-1.png",
+      "sha256": "c5357873bcf4ca42e233b552a4d2b5a9258363be86b5bbec31075178e59c6068",
+      "classification": "E (sin evidencia de pertenecer a Mochy; conservado)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "desktop\\src-tauri\\icons\\ios\\AppIcon-40x40@1x.png",
+      "sha256": "614e070d356162ced7131cb2f25428c96167adc357411b81a0b3099a04a2aa7a",
+      "classification": "E (sin evidencia de pertenecer a Mochy; conservado)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "desktop\\src-tauri\\icons\\ios\\AppIcon-29x29@3x.png",
+      "sha256": "99453ba8a28e8aa16a9fe8f97c8c99b76d8b29caa2bbf381896e9320f3c9d591",
+      "classification": "E (sin evidencia de pertenecer a Mochy; conservado)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "desktop\\src-tauri\\icons\\ios\\AppIcon-29x29@2x.png",
+      "sha256": "3efd62550499a9e8a45ccd3bda82b9ae4834641c86b8b50df0c2b5fd3d6f4d84",
+      "classification": "E (sin evidencia de pertenecer a Mochy; conservado)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "desktop\\src-tauri\\icons\\ios\\AppIcon-29x29@2x-1.png",
+      "sha256": "3efd62550499a9e8a45ccd3bda82b9ae4834641c86b8b50df0c2b5fd3d6f4d84",
+      "classification": "E (sin evidencia de pertenecer a Mochy; conservado)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "desktop\\src-tauri\\icons\\ios\\AppIcon-29x29@1x.png",
+      "sha256": "72488a11ce964087f4420c8b643ccc9ce40231e300e5715c58c35e76952159ab",
+      "classification": "E (sin evidencia de pertenecer a Mochy; conservado)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "desktop\\src-tauri\\icons\\ios\\AppIcon-20x20@3x.png",
+      "sha256": "8e15060d36cee22102c63bb7a7574bb9063e1384a9e7b8a88ea5d0ebaad6ffa4",
+      "classification": "E (sin evidencia de pertenecer a Mochy; conservado)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "desktop\\src-tauri\\icons\\ios\\AppIcon-512@2x.png",
+      "sha256": "412b8cf601461554d08eebcbb107a11f6d68491d0bf75b84e02e907de0867595",
+      "classification": "E (sin evidencia de pertenecer a Mochy; conservado)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "desktop\\src-tauri\\icons\\ios\\AppIcon-40x40@3x.png",
+      "sha256": "8597161f344c54725d490073859e56ad7d24ddb1b99e34d3c51a8f3623ad6348",
+      "classification": "E (sin evidencia de pertenecer a Mochy; conservado)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "desktop\\src-tauri\\icons\\ios\\AppIcon-40x40@2x.png",
+      "sha256": "c5357873bcf4ca42e233b552a4d2b5a9258363be86b5bbec31075178e59c6068",
+      "classification": "E (sin evidencia de pertenecer a Mochy; conservado)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "desktop\\src-tauri\\icons\\ios\\AppIcon-60x60@3x.png",
+      "sha256": "8438f85f3ab792b0e81895da4e28ecc20c29836d6452435dab81bf552fbaaf06",
+      "classification": "E (sin evidencia de pertenecer a Mochy; conservado)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "desktop\\src-tauri\\icons\\ios\\AppIcon-60x60@2x.png",
+      "sha256": "8597161f344c54725d490073859e56ad7d24ddb1b99e34d3c51a8f3623ad6348",
+      "classification": "E (sin evidencia de pertenecer a Mochy; conservado)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "desktop\\src-tauri\\icons\\ios\\AppIcon-76x76@1x.png",
+      "sha256": "0d00d4364a8d95515c84ec354b4343fba1aa7d8304e13d318ba954e8cb9cba2a",
+      "classification": "E (sin evidencia de pertenecer a Mochy; conservado)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "desktop\\src-tauri\\icons\\ios\\AppIcon-76x76@2x.png",
+      "sha256": "593076265b70208069254aef4a91bab116075876c85387dad79292e16e706cd8",
+      "classification": "E (sin evidencia de pertenecer a Mochy; conservado)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "desktop\\src-tauri\\icons\\android\\mipmap-hdpi\\ic_launcher_round.png",
+      "sha256": "a62114579718190858c8c775e8ebdb3361e4d37bf5c77d9969332ea01e1b3fc2",
+      "classification": "E (sin evidencia de pertenecer a Mochy; conservado)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "desktop\\src-tauri\\icons\\android\\mipmap-hdpi\\ic_launcher_foreground.png",
+      "sha256": "58e5623d6dbb9c6ee31e42189c15eabda9c42289604154681c47356ac340fb52",
+      "classification": "E (sin evidencia de pertenecer a Mochy; conservado)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "desktop\\src-tauri\\icons\\android\\mipmap-hdpi\\ic_launcher.png",
+      "sha256": "b241ef3921e1d2ff8fe894f1ffeb44a60d815d5550e7b7dcfe6bec1a1d1ea3b8",
+      "classification": "E (sin evidencia de pertenecer a Mochy; conservado)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "scripts\\docs\\assets\\widget-preview.png",
+      "sha256": "edb0378c773375abb0bac143ddf5332e9a6a4e6d5467fd6b09f4e47d89128d3a",
+      "classification": "E (procedencia/uso no resueltos)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "scripts\\docs\\assets\\img\\mochy.webp",
+      "sha256": "8202a2cdc3e9d44a51ab8f63e5c3634f087c1b1e73011222a71f19d79181960b",
+      "classification": "C/E (sitio heredado; recursos enlazados conservados, otros requieren revisión)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "scripts\\docs\\assets\\img\\mochy-phone.webp",
+      "sha256": "c71923442d2341089734934cc366cc42c100fefb6bcdece9f76c28d18a3c205d",
+      "classification": "C/E (sitio heredado; recursos enlazados conservados, otros requieren revisión)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "C"
+    },
+    {
+      "path": "scripts\\docs\\assets\\img\\mochy-hero.webp",
+      "sha256": "356aafe99b937b5fb4d00bb81b020407bc52f22a10b04318e034e23be418bc2c",
+      "classification": "C/E (sitio heredado; recursos enlazados conservados, otros requieren revisión)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "C"
+    },
+    {
+      "path": "scripts\\docs\\assets\\img\\logo.svg",
+      "sha256": "ee0a9e8b7b412950f0ad7ce992e16c39ac5a2d3a7553123fa2e187eddc72f546",
+      "classification": "C/E (sitio heredado; recursos enlazados conservados, otros requieren revisión)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "C"
+    },
+    {
+      "path": "scripts\\docs\\assets\\img\\app-styles.webp",
+      "sha256": "c49970c930c237408fc322d7b08046a25e26fcb5c952aa33c512b089aefb747a",
+      "classification": "C/E (sitio heredado; recursos enlazados conservados, otros requieren revisión)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "scripts\\docs\\assets\\img\\app-stats.webp",
+      "sha256": "6bb20762ccc66178821e6c502d966fe2195e152c0de7e699e5a81a2f22dc9746",
+      "classification": "C/E (sitio heredado; recursos enlazados conservados, otros requieren revisión)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "scripts\\docs\\assets\\img\\app-settings.webp",
+      "sha256": "02003fce9b0d783ea43e3dd754993afb8ca348dd1899a3d3f520d161e6567942",
+      "classification": "C/E (sitio heredado; recursos enlazados conservados, otros requieren revisión)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "scripts\\docs\\assets\\img\\app-search.webp",
+      "sha256": "29e0a6bcf488a4a00b7fc3ec7672395f990d12d944e43e6744c58866d8446f06",
+      "classification": "C/E (sitio heredado; recursos enlazados conservados, otros requieren revisión)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "scripts\\docs\\assets\\img\\app-recap.webp",
+      "sha256": "0cc798eb3c5c6263eccad686be9073a847bbcc0394bad1f82abdaef8d9da99e8",
+      "classification": "C/E (sitio heredado; recursos enlazados conservados, otros requieren revisión)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "scripts\\docs\\assets\\img\\app-profile.webp",
+      "sha256": "8025776f478b28309d01d44903118a31015699bedae21ebe162127e08b6e6df1",
+      "classification": "C/E (sitio heredado; recursos enlazados conservados, otros requieren revisión)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "scripts\\docs\\assets\\img\\app-player.webp",
+      "sha256": "c87a2660e343c86c5903015a1778b3264250d40971c02c992c4f47bd711b728a",
+      "classification": "C/E (sitio heredado; recursos enlazados conservados, otros requieren revisión)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "scripts\\docs\\assets\\img\\app-module_page2.webp",
+      "sha256": "0a3164b4048edc75203f47f565bc05d6bef1a4873bf6deb3c1a7d5cd772ba52a",
+      "classification": "C/E (sitio heredado; recursos enlazados conservados, otros requieren revisión)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "scripts\\docs\\assets\\img\\app-module_page.webp",
+      "sha256": "07ab6f4e74e819a2a2f3b9f14825148d5dcb169b48e592b4e0bb29b121a96b22",
+      "classification": "C/E (sitio heredado; recursos enlazados conservados, otros requieren revisión)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "scripts\\docs\\assets\\img\\app-modules2.webp",
+      "sha256": "85dde93121dcfd10cad8b4ce36244c81193ee3e3dfafad7c37aabe5cf2fc2ebf",
+      "classification": "C/E (sitio heredado; recursos enlazados conservados, otros requieren revisión)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "scripts\\docs\\assets\\img\\app-modules.webp",
+      "sha256": "375990cbe137d4857ac0e7b696c2f4a2ad0c1cf6017930d5273251d92f2159eb",
+      "classification": "C/E (sitio heredado; recursos enlazados conservados, otros requieren revisión)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "scripts\\docs\\assets\\img\\app-lyrics.webp",
+      "sha256": "25a5e6fd3675aa0d186ed1fca91ec55727a28e4a2f7236a82fe8e2eadda785e2",
+      "classification": "C/E (sitio heredado; recursos enlazados conservados, otros requieren revisión)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "scripts\\docs\\assets\\img\\app-library.webp",
+      "sha256": "ded126f9b642b2aa970488f78fac132d82e3e4120588e039b5022106b4d83308",
+      "classification": "C/E (sitio heredado; recursos enlazados conservados, otros requieren revisión)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "scripts\\docs\\assets\\img\\app-home.webp",
+      "sha256": "871dbb8e1eb4af56313577ae8c70b9db05a4763e0621cfe1ff54d9ab9a2ef73a",
+      "classification": "C/E (sitio heredado; recursos enlazados conservados, otros requieren revisión)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "scripts\\docs\\assets\\img\\app-customisation.webp",
+      "sha256": "49e9e645000e2dab5a627e39e082568de6ce8d3ab9bcb591ad82ce28ed0f60e2",
+      "classification": "C/E (sitio heredado; recursos enlazados conservados, otros requieren revisión)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "scripts\\docs\\assets\\img\\app-behaviour.webp",
+      "sha256": "2092472526f8c492d7761a81c4760390ae20a24478d60642f6f1bdd43db86e32",
+      "classification": "C/E (sitio heredado; recursos enlazados conservados, otros requieren revisión)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    },
+    {
+      "path": "scripts\\docs\\assets\\img\\app-audiolab.webp",
+      "sha256": "7fe2a9d34709ae5df4bc92ed3b31ef8db5b5c70812064ac8fa56dc612790192e",
+      "classification": "C/E (sitio heredado; recursos enlazados conservados, otros requieren revisión)",
+      "action": "Conservado o cambio concurrente indicado",
+      "category": "E"
+    }
+  ],
+  "licenses": [
+    {
+      "path": "desktop\\tools\\audio\\NOTICE.md",
+      "category": "D",
+      "reason": "Licencias de dependencias, fuentes y motores; licenses/* se muestra en AboutPanel y licenses/tools se distribuyen por Tauri."
+    },
+    {
+      "path": "desktop\\tools\\audio\\LICENSE-yt-dlp.txt",
+      "category": "D",
+      "reason": "Licencias de dependencias, fuentes y motores; licenses/* se muestra en AboutPanel y licenses/tools se distribuyen por Tauri."
+    },
+    {
+      "path": "desktop\\tools\\audio\\LICENSE-yt-dlp-binary-GPL-3.0.txt",
+      "category": "D",
+      "reason": "Licencias de dependencias, fuentes y motores; licenses/* se muestra en AboutPanel y licenses/tools se distribuyen por Tauri."
+    },
+    {
+      "path": "desktop\\tools\\audio\\LICENSE-node.txt",
+      "category": "D",
+      "reason": "Licencias de dependencias, fuentes y motores; licenses/* se muestra en AboutPanel y licenses/tools se distribuyen por Tauri."
+    },
+    {
+      "path": "desktop\\licenses\\zune-jpeg-0.5.15-LICENSE-ZLIB",
+      "category": "D",
+      "reason": "Licencias de dependencias, fuentes y motores; licenses/* se muestra en AboutPanel y licenses/tools se distribuyen por Tauri."
+    },
+    {
+      "path": "desktop\\licenses\\zune-jpeg-0.5.15-LICENSE-MIT",
+      "category": "D",
+      "reason": "Licencias de dependencias, fuentes y motores; licenses/* se muestra en AboutPanel y licenses/tools se distribuyen por Tauri."
+    },
+    {
+      "path": "desktop\\licenses\\zune-jpeg-0.5.15-LICENSE-APACHE",
+      "category": "D",
+      "reason": "Licencias de dependencias, fuentes y motores; licenses/* se muestra en AboutPanel y licenses/tools se distribuyen por Tauri."
+    },
+    {
+      "path": "desktop\\licenses\\zune-core-0.5.4-LICENSE-ZLIB",
+      "category": "D",
+      "reason": "Licencias de dependencias, fuentes y motores; licenses/* se muestra en AboutPanel y licenses/tools se distribuyen por Tauri."
+    },
+    {
+      "path": "desktop\\licenses\\zune-core-0.5.4-LICENSE-MIT",
+      "category": "D",
+      "reason": "Licencias de dependencias, fuentes y motores; licenses/* se muestra en AboutPanel y licenses/tools se distribuyen por Tauri."
+    },
+    {
+      "path": "desktop\\licenses\\zune-core-0.5.4-LICENSE-APACHE",
+      "category": "D",
+      "reason": "Licencias de dependencias, fuentes y motores; licenses/* se muestra en AboutPanel y licenses/tools se distribuyen por Tauri."
+    },
+    {
+      "path": "desktop\\licenses\\pxfm-0.1.30-LICENSE.md",
+      "category": "D",
+      "reason": "Licencias de dependencias, fuentes y motores; licenses/* se muestra en AboutPanel y licenses/tools se distribuyen por Tauri."
+    },
+    {
+      "path": "desktop\\licenses\\pxfm-0.1.30-LICENSE-APACHE.md",
+      "category": "D",
+      "reason": "Licencias de dependencias, fuentes y motores; licenses/* se muestra en AboutPanel y licenses/tools se distribuyen por Tauri."
+    },
+    {
+      "path": "desktop\\licenses\\moxcms-0.8.1-LICENSE.md",
+      "category": "D",
+      "reason": "Licencias de dependencias, fuentes y motores; licenses/* se muestra en AboutPanel y licenses/tools se distribuyen por Tauri."
+    },
+    {
+      "path": "desktop\\licenses\\moxcms-0.8.1-LICENSE-APACHE.md",
+      "category": "D",
+      "reason": "Licencias de dependencias, fuentes y motores; licenses/* se muestra en AboutPanel y licenses/tools se distribuyen por Tauri."
+    },
+    {
+      "path": "desktop\\licenses\\image-0.25.10-LICENSE-MIT",
+      "category": "D",
+      "reason": "Licencias de dependencias, fuentes y motores; licenses/* se muestra en AboutPanel y licenses/tools se distribuyen por Tauri."
+    },
+    {
+      "path": "desktop\\licenses\\image-0.25.10-LICENSE-APACHE",
+      "category": "D",
+      "reason": "Licencias de dependencias, fuentes y motores; licenses/* se muestra en AboutPanel y licenses/tools se distribuyen por Tauri."
+    },
+    {
+      "path": "desktop\\licenses\\hls.js-LICENSE.txt",
+      "category": "D",
+      "reason": "Licencias de dependencias, fuentes y motores; licenses/* se muestra en AboutPanel y licenses/tools se distribuyen por Tauri."
+    },
+    {
+      "path": "desktop\\licenses\\byteorder-lite-0.1.0-LICENSE-MIT",
+      "category": "D",
+      "reason": "Licencias de dependencias, fuentes y motores; licenses/* se muestra en AboutPanel y licenses/tools se distribuyen por Tauri."
+    },
+    {
+      "path": "desktop\\public\\licenses\\unifrakturcook.txt",
+      "category": "D",
+      "reason": "Licencias de dependencias, fuentes y motores; licenses/* se muestra en AboutPanel y licenses/tools se distribuyen por Tauri."
+    },
+    {
+      "path": "desktop\\public\\licenses\\space-grotesk.txt",
+      "category": "D",
+      "reason": "Licencias de dependencias, fuentes y motores; licenses/* se muestra en AboutPanel y licenses/tools se distribuyen por Tauri."
+    },
+    {
+      "path": "desktop\\public\\licenses\\outfit.txt",
+      "category": "D",
+      "reason": "Licencias de dependencias, fuentes y motores; licenses/* se muestra en AboutPanel y licenses/tools se distribuyen por Tauri."
+    },
+    {
+      "path": "desktop\\public\\licenses\\cormorant-garamond.txt",
+      "category": "D",
+      "reason": "Licencias de dependencias, fuentes y motores; licenses/* se muestra en AboutPanel y licenses/tools se distribuyen por Tauri."
+    },
+    {
+      "path": "scripts\\LICENSE",
+      "category": "D",
+      "reason": "Licencia o aviso histórico; conservado para preservar procedencia, sin asumir que se aplica a todo el código de PC."
+    },
+    {
+      "path": "LICENSE",
+      "category": "D",
+      "reason": "Licencia o aviso histórico; conservado para preservar procedencia, sin asumir que se aplica a todo el código de PC."
+    },
+    {
+      "path": "app\\src\\main\\cpp\\third_party\\NOTICE.md",
+      "category": "D",
+      "reason": "Licencia o aviso histórico; conservado para preservar procedencia, sin asumir que se aplica a todo el código de PC."
+    },
+    {
+      "path": "app\\src\\main\\cpp\\third_party\\jamesdsp_eel2\\LICENSE-libjamesdsp-GPL2",
+      "category": "D",
+      "reason": "Licencia o aviso histórico; conservado para preservar procedencia, sin asumir que se aplica a todo el código de PC."
+    },
+    {
+      "path": "scripts\\app\\src\\main\\cpp\\third_party\\NOTICE.md",
+      "category": "D",
+      "reason": "Licencia o aviso histórico; conservado para preservar procedencia, sin asumir que se aplica a todo el código de PC."
+    },
+    {
+      "path": "scripts\\app\\src\\main\\cpp\\third_party\\jamesdsp_eel2\\LICENSE-libjamesdsp-GPL2",
+      "category": "D",
+      "reason": "Licencia o aviso histórico; conservado para preservar procedencia, sin asumir que se aplica a todo el código de PC."
+    }
+  ],
+  "pendingDecisions": [
+    "Migrar o archivar el sitio docs y su copia scripts/docs, incluidos CNAME mochy.fun y configuración Pages.",
+    "Revisar README y documentación Android separando instrucciones obsoletas de avisos de origen.",
+    "Resolver contradicciones en reglas auxiliares sin eliminar créditos.",
+    "Confirmar autoría y licencia del código y gráficos propios de PC; no deducirla por ausencia del nombre Mochy.",
+    "Aclarar el cambio concurrente de assets/icon.png."
+  ],
+  "tests": {
+    "typescript": "Aprobado mediante npm run build",
+    "frontendBuild": "Aprobado; advertencia chunks >500kB",
+    "unit": "35/35",
+    "rust": "22/22; advertencias previas chrono/rusqlite",
+    "playwright": {
+      "total": 69,
+      "passed": 60,
+      "failed": 9,
+      "duration": "9.1 minutos",
+      "failures": [
+        "tests/browser/player.spec.ts:43 — no aparece Historial",
+        "tests/browser/player.spec.ts:77 — no aparece Playlists",
+        "tests/browser/polish.spec.ts:4 — overflow-y visible, esperado auto",
+        "tests/browser/polish.spec.ts:8 — object-fit contain, esperado cover; la imagen carga",
+        "tests/browser/polish.spec.ts:10 — falta src de la pista precargada",
+        "tests/browser/sessions.spec.ts:3 — falta .discovery-local",
+        "tests/browser/sessions.spec.ts:5 — no aparece Dentro de 15 minutos",
+        "tests/browser/sessions.spec.ts:7 — falta .queue-list li",
+        "tests/browser/stabilization.spec.ts:73 — falta Solicitud de ejemplo al deshacer"
+      ],
+      "note": "No se modificaron pruebas ni lógica para resolver estos fallos durante esta limpieza."
+    },
+    "notRun": "Pruebas contra servicios musicales externos, Google real, instalador y despliegue"
+  },
+  "legalReference": "https://www.gnu.org/licenses/gpl-3.0.en.html"
+}

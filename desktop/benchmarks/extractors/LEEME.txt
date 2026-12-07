@@ -1,0 +1,47 @@
+PRUEBA AISLADA DE EXTRACTORES - HIKIBI BOX
+
+Desde desktop, en PowerShell:
+  npm.cmd ci --prefix benchmarks/extractors --ignore-scripts --no-audit --no-fund
+  powershell -NoProfile -ExecutionPolicy Bypass -File benchmarks/extractors/self-test.ps1
+  powershell -NoProfile -ExecutionPolicy Bypass -File benchmarks/extractors/run.ps1 -Repetitions 3
+
+Requiere Windows y Node 24. El ejecutable por defecto es tools/audio/yt-dlp.exe,
+que es el extractor utilizado por esta app (yt-dlp y youtube-dl son distintos).
+Para probar youtube-dl, proporcionar -Extractor ruta/al/youtube-dl.exe
+-ExtractorName youtube-dl. Esa variante no se ha ejecutado en este equipo.
+Los IDs de las mismas canciones para ambas rutas están en tracks.json.
+No reproduce audio ni cambia la app instalada.
+
+Compara procesos nuevos: yt-dlp frente a youtubei.js 18.3.0 (YouTube.js,
+LuanRT, licencia MIT; https://github.com/LuanRT/YouTube.js).
+La alternativa directa sigue haciendo extracción de información de YouTube:
+no significa trabajo gratis ni demuestra que pueda reemplazar el motor actual.
+No usa código, activos ni servicios de Liner.
+
+Se alterna el orden de las rutas. Ambas buscan audio MP4/AAC, consultan
+el mismo vídeo y leen aproximadamente los primeros 64 KiB, sin transcodificar.
+Solo se comparan parejas exitosas con el mismo identificador de formato.
+Los fallos no cuentan como victorias por terminar más rápido.
+El resumen queda en results/FECHA/summary.json; results.json contiene las
+muestras y mediciones individuales. Un valor null significa sin datos válidos.
+
+CPU: Windows Job Objects incluyen el proceso Node y todos sus descendientes,
+incluso hijos que ya terminaron. cpu_seconds es trabajo total de CPU;
+cpu_machine_percent se normaliza por procesadores lógicos, con muestras de
+250 ms. No equivale exactamente al gráfico del Administrador de tareas:
+sus intervalos y su normalización pueden diferir. Ambos procesos usan
+prioridad inferior a normal y no tienen límite artificial de CPU.
+
+resolved_ms: tiempo hasta obtener la dirección del audio.
+first_audio_byte_ms: tiempo hasta recibir datos de audio, NO hasta oír música.
+Ambos comienzan dentro del worker; wall_ms comienza al reanudar el proceso
+suspendido e incluye el inicio de Node. Su final tiene granularidad de muestreo.
+No se limpian las cachés del sistema ni de la red; no representa un servicio
+residente con caché caliente. Repetir con el equipo sin otras cargas para
+comparar ejecuciones; después contrastar con el perfilador de la app real.
+
+Esta prueba no incluye decodificación, portadas, letras, React ni WebView.
+No atribuye por sí sola los picos de 41% de la app al extractor y no promete
+un porcentaje de mejora en videojuegos. Una alternativa que no entrega audio
+no permite decidir qué motor es mejor. No se guardan URLs firmadas ni cookies.
+El Job tiene un máximo de 90 s y termina sus procesos al finalizar.
