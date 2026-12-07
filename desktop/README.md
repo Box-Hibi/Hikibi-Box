@@ -2,7 +2,7 @@
 
 **[Descargar el instalador de Windows x64](https://github.com/Box-Hibi/Hikibi-Box/releases/latest)**
 
-Esta rama contiene la aplicación de escritorio hecha con Tauri, Rust, React y TypeScript. El proyecto anterior de Android fue retirado de la rama principal; su código, licencia y créditos permanecen en el historial de Git.
+HikibiBox es una aplicación de escritorio para Windows desarrollada con Tauri, Rust, React y TypeScript.
 
 La licencia general del código propio de PC está pendiente de elección por su propietario. Las licencias y avisos de las dependencias se conservan en `licenses/` y `tools/audio/`.
 
