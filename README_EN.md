@@ -52,4 +52,4 @@ Real `.env` files and private keys are excluded from Git. Developers configure t
 
 The repository retains its [GPL-3.0 LICENSE](LICENSE), [desktop dependency licenses](desktop/licenses/) and [audio engine notices](desktop/tools/audio/NOTICE.md). This presentation does not replace those terms or impose restrictions inconsistent with them. Separate provenance review is required before assigning different terms to original assets.
 
-The existing [credit notices](README.md#créditos-conservados) remain available in the main README. They describe the provenance of included materials, not the current HikibiBox interface or feature list.
+Dependency copyright notices remain in their corresponding license files.
