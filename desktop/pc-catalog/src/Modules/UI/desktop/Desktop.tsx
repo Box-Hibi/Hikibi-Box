@@ -214,9 +214,6 @@ export default function Desktop(){
   return()=>clearTimeout(t)
  },[p.message])
  useEffect(()=>{
-  const video=el('video-source') as HTMLAnchorElement
-  video.hidden=!track?.catalogId?.startsWith('yt:')
-  if(!video.hidden)video.href='https://www.youtube.com/watch?v='+track?.catalogId?.slice(3)
   each('title',e=>{const title=track?.title||'HiKibi Box';if(e.textContent!==title)e.textContent=title})
   each('artist',e=>{const artist=track?.artist||'Elige una canción';if(e.textContent!==artist)e.textContent=artist;if(track&&e.closest('#imm')){e.dataset.a='artc';e.classList.add('lnk')}})
   each('cv',e=>{const source=track?.cover||'';if(e.dataset.coverSource!==source){e.dataset.coverSource=source;e.style.background=source?'url('+JSON.stringify(source)+') center/contain no-repeat':''}})
@@ -345,7 +342,9 @@ export default function Desktop(){
   const link=t.catalogId?.startsWith('yt:')?'https://www.youtube.com/watch?v='+t.catalogId.slice(3):t.catalogId?.startsWith('sc:')?'https://api.soundcloud.com/tracks/'+t.catalogId.slice(3):''
   try{await navigator.clipboard.writeText(t.title+' · '+t.artist+' '+link);p.setMessage('Copiado al portapapeles')}catch{p.setMessage('No se pudo copiar')}
  }
- const activeLine=useMemo(()=>p.lyricLines.filter(l=>l.time<=p.time+p.lyricPrefs.offset).at(-1),[p.lyricLines,p.time,p.lyricPrefs.offset]);
+ const activeIndex=useMemo(()=>p.lyricLines.reduce((index,line,i)=>line.time<=p.time+p.lyricPrefs.offset?i:index,-1),[p.lyricLines,p.time,p.lyricPrefs.offset]);
+ const threeLyrics=()=> <div className="pc10-three-lyrics" aria-label="Letras sincronizadas">{[-1,0,1].map(delta=><div key={delta} className={delta===0?'current':'adjacent'}>{p.lyricLines[activeIndex+delta]?.text||'\u00a0'}</div>)}{!p.lyricLines.length&&<small>Sin letra sincronizada</small>}</div>;
+ useEffect(()=>{if(mode!=='video'||!p.expanded)return;const root=el('imm');let timer:number;const hide=()=>{window.clearTimeout(timer);root.classList.remove('pc10-controls-visible')};const schedule=()=>{window.clearTimeout(timer);timer=window.setTimeout(()=>{if(!root.querySelector('.bar:hover,.meta:hover,.bar:focus-within,.meta:focus-within'))hide()},2500)};const show=()=>{root.classList.add('pc10-controls-visible');schedule()};root.addEventListener('pointermove',show);root.addEventListener('focusin',show);root.addEventListener('focusout',schedule);root.addEventListener('pointerleave',hide);show();return()=>{hide();root.removeEventListener('pointermove',show);root.removeEventListener('focusin',show);root.removeEventListener('focusout',schedule);root.removeEventListener('pointerleave',hide)}},[mode,p.expanded]);
  const content=useMemo(view,[page,tab,detail,results,query,busy,error,discover,currentId,queue,sel,downloads,favorites,taste,playlists,profile,alerts,p.motion,p.playing,preferences,inLyrics,descriptions,person,followed])
  const [welcomeName,setWelcomeName]=useState('')
  const needsName=welcome&&(!profile.name.trim()||profile.name==='Invitado')
@@ -358,8 +357,8 @@ export default function Desktop(){
  return <>
  {p.mediaNodes}
  {mode==='video'&&p.expanded&&portal('video-player',<VideoPanel key={currentId} track={track} playing={p.playing} clock={()=>p.audio.current?.currentTime??p.time}/>)}
- {miniLyrics&&portal('mini-lyrics',<span>{activeLine?.text||'Sin letra sincronizada'}</span>)}
- {p.playing&&track&&activeLine?.text&&portal('live-lyric',<span key={activeLine.time}>{activeLine.text}</span>)}
+ {miniLyrics&&portal('mini-lyrics',threeLyrics())}
+ 
  {importReady&&<Suspense><ImportJob open={p.importOpen} provider={preferences.provider} onClose={()=>p.setImportOpen(false)} onOpen={()=>p.setImportOpen(true)} onSave={(name,items)=>{
    const songs=items.map(p.asTrack)
    p.setQueue(old=>list([...old,...songs]))
@@ -412,7 +411,8 @@ export default function Desktop(){
  {['remove','delete'].includes(popup)&&<SessionDialog title={popup==='remove'?'¿Quitar la canción?':'¿Eliminar esta playlist?'} onClose={()=>setPopup('')}>{pill('Cancelar',()=>setPopup(''))}{pill('Confirmar',()=>{if(popup==='remove')p.remove();else{p.updatePlaylists(playlists.filter(x=>x.id!==detail));go('biblioteca')}setPopup('')})}</SessionDialog>}
  {popup==='artists'&&<SessionDialog title="Seleccionar artista" onClose={()=>setPopup('')}>{artistChoices.map(a=><button className="pill" key={a.name} onClick={()=>{setPopup('');artist(a.name,a.id)}}>{a.name}</button>)}</SessionDialog>}
  {popup==='lyrics'&&<SessionDialog title="Letras y karaoke" onClose={()=>setPopup('')}>{p.lyricTools()}</SessionDialog>}
- {(mode==='lyrics'||mode==='video')&&p.expanded&&portal('ly',<Suspense><Lyrics playbackClock={()=>p.audio.current?.currentTime||0} running={p.playing} currentTime={p.time} lines={p.lyricLines} offset={p.lyricPrefs.offset} custom={p.lyricPrefs.custom} translations={p.translation.texts} plain={p.automaticLyrics.plain} status={p.automaticLyrics.status} onRetry={p.automaticLyrics.retry} onSeek={p.seek}/></Suspense>)}
+ {mode==='video'&&p.expanded&&portal('ly',threeLyrics())}
+ {mode==='lyrics'&&p.expanded&&portal('ly',<Suspense><Lyrics playbackClock={()=>p.audio.current?.currentTime||0} running={p.playing} currentTime={p.time} lines={p.lyricLines} offset={p.lyricPrefs.offset} custom={p.lyricPrefs.custom} translations={p.translation.texts} plain={p.automaticLyrics.plain} status={p.automaticLyrics.status} onRetry={p.automaticLyrics.retry} onSeek={p.seek}/></Suspense>)}
  <Suspense><Extras p={p} onProfile={()=>go('perfil')} enableFont={()=>enableFont(true)} enableLyrics={()=>enableLyrics(true)} crop={crop} onCrop={url=>{if(url)p.updatePlaylists(playlists.map(x=>x.id===detail?{...x,cover:url}:x));setCrop(undefined)}}/></Suspense>
  </>
 }

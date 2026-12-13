@@ -9,3 +9,15 @@
 #imm[data-m=video] .stage,#imm[data-m=video] .pv,#video-player{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-height:none!important;margin:0!important;padding:0!important}
 #video-player video{width:100%;height:100%;object-fit:contain;background:black}
 #imm[data-m=video] #ly{width:min(42%,620px);background:linear-gradient(90deg,transparent,#000b 35%,#000 95%);pointer-events:auto}
+
+/* PC10: shared compact lyrics and brand placeholders */
+.artist-logo-placeholder{object-fit:contain!important;padding:24%!important;background:#161616;filter:grayscale(1)}
+#live-lyric{display:none!important}
+.pc10-three-lyrics{display:grid;gap:14px;align-content:center;line-height:1.45;overflow-wrap:anywhere;text-align:center;color:white}
+.pc10-three-lyrics .adjacent{color:#999;font-weight:400}.pc10-three-lyrics .current{color:#fff;font-weight:650}
+#imm[data-m=video] #ly{display:flex!important;align-items:center;justify-content:center;padding:24px 30px 24px 12%!important;overflow:hidden}
+#imm[data-m=video] .pc10-three-lyrics{width:100%;font-size:clamp(16px,2vw,30px);gap:22px}
+#mini-lyrics .pc10-three-lyrics{font-size:14px;gap:8px}
+#imm[data-m=video] :is(.bar,.meta){opacity:0;transition:opacity .45s ease}
+#imm[data-m=video].pc10-controls-visible :is(.bar,.meta),#imm[data-m=video] :is(.bar,.meta):hover,#imm[data-m=video] :is(.bar,.meta):focus-within{opacity:1}
+.pc10-account{margin-block:16px;padding:12px;border:1px solid #8883;border-radius:16px}.pc10-account summary{cursor:pointer}

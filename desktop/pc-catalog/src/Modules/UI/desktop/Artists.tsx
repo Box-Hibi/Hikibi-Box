@@ -17,8 +17,8 @@ function hydrate(a:Person){const k=artistIdentity(a);if(pictures.has(k))return P
 export default function Artists({person,following,suggestions,visit,back,follow,rows,convert}:Props){
  const [data,set]=useState<Data>(),[error,fail]=useState(''),[release,open]=useState<RecordCard>(),[songs,update]=useState<Track[]>()
  const [,refresh]=useState(0)
- const signature=JSON.stringify(mergeArtists(following))
- useEffect(()=>{let live=true;void(async()=>{for(const a of JSON.parse(signature) as Person[]){if(!live)return;await hydrate(a);if(live)refresh(n=>n+1)}})();return()=>{live=false}},[signature])
+ const signature=JSON.stringify(mergeArtists([...following,...suggestions,...(data?.related||[]),...(data?.choices||[])]))
+ useEffect(()=>{let live=true;void(async()=>{const items=JSON.parse(signature) as Person[];for(let i=0;i<items.length;i+=3){if(!live)return;await Promise.all(items.slice(i,i+3).map(a=>hydrate(a).then(()=>{if(live)refresh(n=>n+1)})))}})();return()=>{live=false}},[signature])
  const key=person?.id||person?.name
  useEffect(()=>{
   set(undefined);fail('');open(undefined);update(undefined);
@@ -39,8 +39,8 @@ export default function Artists({person,following,suggestions,visit,back,follow,
    .catch(()=>{if(live)update([])})
   return()=>{live=false}
  },[release])
- function photo(a:Person){a={...a,photo:a.photo||pictures.get(artistIdentity(a))?.photo};return a.photo?<img className="portrait" src={a.photo} key={a.photo} loading="lazy" decoding="async" alt="" onError={e=>{e.currentTarget.style.visibility='hidden'}}/>:<div className="portrait placeholder">{a.name?.slice(0,1)}</div>}
- function cards(xs:Person[],marked=false){return <div className="grid people">{xs.map(a=><button className="card" key={a.id||a.name} onClick={()=>visit(a)}>{photo(a)}<b>{marked?'✓ ':''}{a.name}</b></button>)}</div>}
+ function photo(a:Person){const source=a.photo||pictures.get(artistIdentity(a))?.photo;return <img className={'portrait '+(!source?'artist-logo-placeholder':'')} src={source||'/branding/logo-espiral-blanco-transparente.png'} key={source||artistIdentity(a)} loading="lazy" decoding="async" alt="" onError={e=>{const img=e.currentTarget;if(!img.classList.contains('artist-logo-placeholder')){img.classList.add('artist-logo-placeholder');img.src='/branding/logo-espiral-blanco-transparente.png'}}}/>;}
+ function cards(xs:Person[],marked=false){return <div className="grid people">{xs.map(a=><button className="card" key={a.id||a.name} onClick={()=>visit({...a,...(pictures.get(artistIdentity(a))||{})})}>{photo(a)}<b>{marked?'✓ ':''}{a.name}</b></button>)}</div>}
  if(!person)return <><h1>Artistas</h1><h2>Artistas que sigues</h2>{following.length?cards(following,true):<p className="sub">Abre un perfil para seguirlo.</p>}<h2>Artistas recomendados</h2>{cards(suggestions)}</>
  if(!data)return <><button className="pill" onClick={back}>Artistas</button><h1>{person.name}</h1><p>{error||'Buscando perfil…'}</p></>
  if(data.choices)return <><button className="pill" onClick={back}>Artistas</button><h2>{data.choices.length?'Selecciona el perfil':'No se encontró un perfil verificado'}</h2>{cards(data.choices)}</>
