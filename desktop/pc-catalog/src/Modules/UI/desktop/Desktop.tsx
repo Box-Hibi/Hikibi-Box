@@ -1,4 +1,8 @@
 import VideoPanel from './VideoPanel';
+import VideoLyricOverlay from './VideoLyricOverlay';
+import FloatingLyrics from './FloatingLyrics';
+import SettingsDialog from '../SettingsDialog';
+import {clearMusicCache} from '../catalog';
 import AuthAccount from '../../../auth/AuthAccount';
 import {useAuth} from '../../../auth/AuthProvider';
 import {bestCover} from '../coverQuality';
@@ -85,7 +89,7 @@ export default function Desktop(){
  }
  function artist(a:string,id='',photo?:string){if(api.current.expanded)void api.current.closeExpanded();document.body.classList.remove('mini');el('imm').classList.remove('open');setPerson({id,name:a,photo});go('artista',a)}
  function artistList(t:Track){const names=t.credits?.length?t.credits:t.artists?.length?t.artists.map(name=>({name,id:''})):t.artist.split(/\s*(?:,|;| feat\. | ft\. | x )\s*/i).filter(Boolean).map(name=>({name,id:''}));return [...new Map(names.map(a=>[a.name,a])).values()]}
- function chooseArtist(t:Track){const xs=artistList(t);if(xs.length===1)artist(xs[0].name,xs[0].id);else{setArtistChoices(xs);setPopup('artists')}}
+ function chooseArtist(t:Track){if(api.current.expanded)void api.current.closeExpanded();const xs=artistList(t);if(xs.length===1)artist(xs[0].name,xs[0].id);else{setArtistChoices(xs);setPopup('artists')}}
  function follow(a:Person){
   const match=followed.some(x=>artistIdentity(x)===artistIdentity(a))||taste.artists.some(x=>artistIdentity({name:x,id:''})===artistIdentity(a))
   const next=match?followed.filter(x=>artistIdentity(x)!==artistIdentity(a)):mergeArtists([...followed,a])
@@ -202,10 +206,10 @@ export default function Desktop(){
   el('mn').classList.toggle('open',popup==='menu')
   el('imm').classList.toggle('open',p.expanded)
   el('imm').dataset.m=mode
-  el('imm').dataset.lyricPosition=preferences.videoLyricsPosition
+  el('imm').dataset.lyricPosition=preferences.videoLyricsPosition;el('imm').dataset.videoFit=preferences.videoFit
   el('imm').querySelectorAll<HTMLElement>('[data-a=mode]').forEach(b=>b.classList.toggle('on',b.dataset.v===mode))
   document.body.classList.toggle('selm',!!sel.length)
- },[profile,notices,readNotices,page,popup,p.queueOpen,p.expanded,mode,sel,p.settings,preferences.videoLyricsPosition])
+ },[profile,notices,readNotices,page,popup,p.queueOpen,p.expanded,mode,sel,p.settings,preferences.videoLyricsPosition,preferences.videoFit])
  useLayoutEffect(()=>{
   Array.from(el('view').children).forEach((e,i)=>(e as HTMLElement).style.setProperty('--i',String(i)))
   reveal()
@@ -338,7 +342,7 @@ export default function Desktop(){
     return <Suspense><Artists key={page+(person?.id||detail)} person={page==='artista'?person:undefined} following={following} suggestions={suggestions} visit={a=>artist(a.name,a.id,a.photo)} back={()=>go('artistas')} follow={follow} rows={rows} convert={p.asTrack}/></Suspense>
    }
    case 'social':case 'perfil':return <Suspense><Profile p={p} social={page==='social'}/></Suspense>
-   case 'ajustes':return <><h1>Ajustes</h1><h2>Reproducción</h2><div className="set"><div>Reproducción y almacenamiento{pill('Configurar',()=>p.setSettings(true))}</div><div>Teclado{pill('Atajos',()=>p.setShortcuts(true))}</div></div></>
+   case 'ajustes':return <SettingsDialog embedded onClose={()=>go('inicio')} onThemes={()=>p.setThemesOpen(true)} onProfile={()=>go('perfil')} light={p.themeLight} onLight={p.setLight} motion={p.motion} onMotion={p.setMotion} font={p.font} onFont={v=>{enableFont(true);p.setFont(v)}} lyricsFont={p.lyricsFont} onLyricsFont={v=>{enableLyrics(true);p.setLyricsFont(v)}} preferences={preferences} onPreferences={p.setPreferences} volume={p.volume} onVolume={p.setVolume} onClearCache={clearMusicCache} onShortcuts={()=>p.setShortcuts(true)}/>
   }
  }
  function action(key:string,label:string,fn:()=>void){return <button onClick={()=>{setPopup('');fn()}}>{icon(key)}{label}</button>}
@@ -347,9 +351,10 @@ export default function Desktop(){
   try{await navigator.clipboard.writeText(t.title+' · '+t.artist+' '+link);p.setMessage('Copiado al portapapeles')}catch{p.setMessage('No se pudo copiar')}
  }
  const activeIndex=useMemo(()=>p.lyricLines.reduce((index,line,i)=>line.time<=p.time+p.lyricPrefs.offset?i:index,-1),[p.lyricLines,p.time,p.lyricPrefs.offset]);
- const threeLyrics=()=> <div className="pc10-three-lyrics" aria-label="Letras sincronizadas">{[-1,0,1].map(delta=><div key={delta} className={delta===0?'current':'adjacent'}>{p.lyricLines[activeIndex+delta]?.text||'\u00a0'}</div>)}{!p.lyricLines.length&&<small>Sin letra sincronizada</small>}</div>;
+ const lyricAt=(i:number)=>i>=0&&p.lyricLines[i]?{id:currentId+'-'+i,text:p.lyricLines[i].text}:null;
+ const lyricProps={previous:lyricAt(activeIndex-1),current:lyricAt(activeIndex),next:lyricAt(activeIndex+1),unavailable:!p.lyricLines.length,resetKey:currentId};
  useEffect(()=>{if(mode!=='video'||!p.expanded)return;const root=el('imm');let timer:number;const hide=()=>{window.clearTimeout(timer);root.classList.remove('pc10-controls-visible')};const schedule=()=>{window.clearTimeout(timer);timer=window.setTimeout(()=>{if(!root.querySelector('.bar:hover,.meta:hover,.bar:focus-within,.meta:focus-within'))hide()},2500)};const show=()=>{root.classList.add('pc10-controls-visible');schedule()};root.addEventListener('pointermove',show);root.addEventListener('focusin',show);root.addEventListener('focusout',schedule);root.addEventListener('pointerleave',hide);show();return()=>{hide();root.removeEventListener('pointermove',show);root.removeEventListener('focusin',show);root.removeEventListener('focusout',schedule);root.removeEventListener('pointerleave',hide)}},[mode,p.expanded]);
- const content=useMemo(view,[page,tab,detail,results,query,busy,error,discover,currentId,queue,sel,downloads,favorites,taste,playlists,profile,alerts,p.motion,p.playing,preferences,inLyrics,descriptions,person,followed])
+ const content=useMemo(view,[p.font,p.lyricsFont,p.volume,page,tab,detail,results,query,busy,error,discover,currentId,queue,sel,downloads,favorites,taste,playlists,profile,alerts,p.motion,p.playing,preferences,inLyrics,descriptions,person,followed])
  const [welcomeName,setWelcomeName]=useState('')
  const needsName=welcome&&(!profile.name.trim()||profile.name==='Invitado')
  useEffect(()=>{if(auth.session&&(!profile.name.trim()||profile.name==='Invitado')){const u=auth.session.user;const name=String(u.user_metadata?.full_name||u.user_metadata?.name||u.email?.split('@')[0]||'').trim().slice(0,32);if(name.length>=3)p.saveProfile({name,photo:profile.photo||''})}},[auth.session,profile.name])
@@ -361,7 +366,7 @@ export default function Desktop(){
  return <>
  {p.mediaNodes}
  {mode==='video'&&p.expanded&&portal('video-player',<VideoPanel key={currentId} track={track} playing={p.playing} clock={()=>p.audio.current?.currentTime??p.time}/>)}
- {miniLyrics&&portal('mini-lyrics',threeLyrics())}
+ {miniLyrics&&portal('mini-lyrics',<FloatingLyrics {...lyricProps}/>)}
  
  {importReady&&<Suspense><ImportJob showProgress={page==='biblioteca'||page==='playlist'} open={p.importOpen} provider={preferences.provider} onClose={()=>p.setImportOpen(false)} onOpen={()=>p.setImportOpen(true)} onSave={(name,items)=>{
    const songs=items.map(p.asTrack)
@@ -417,7 +422,7 @@ export default function Desktop(){
  {['remove','delete'].includes(popup)&&<SessionDialog title={popup==='remove'?'¿Quitar la canción?':'¿Eliminar esta playlist?'} onClose={()=>setPopup('')}>{pill('Cancelar',()=>setPopup(''))}{pill('Confirmar',()=>{if(popup==='remove')p.remove();else{p.updatePlaylists(playlists.filter(x=>x.id!==detail));go('biblioteca')}setPopup('')})}</SessionDialog>}
  {popup==='artists'&&<SessionDialog title="Seleccionar artista" onClose={()=>setPopup('')}>{artistChoices.map(a=><button className="pill" key={a.name} onClick={()=>{setPopup('');artist(a.name,a.id)}}>{a.name}</button>)}</SessionDialog>}
  {popup==='lyrics'&&<SessionDialog title="Letras y karaoke" onClose={()=>setPopup('')}>{p.lyricTools()}</SessionDialog>}
- {mode==='video'&&p.expanded&&portal('ly',threeLyrics())}
+ {mode==='video'&&p.expanded&&portal('ly',<VideoLyricOverlay {...lyricProps}/>)}
  {mode==='lyrics'&&p.expanded&&portal('ly',<Suspense><Lyrics playbackClock={()=>p.audio.current?.currentTime||0} running={p.playing} currentTime={p.time} lines={p.lyricLines} offset={p.lyricPrefs.offset} custom={p.lyricPrefs.custom} translations={p.translation.texts} plain={p.automaticLyrics.plain} status={p.automaticLyrics.status} onRetry={p.automaticLyrics.retry} onSeek={p.seek}/></Suspense>)}
  <Suspense><Extras p={p} onProfile={()=>go('perfil')} enableFont={()=>enableFont(true)} enableLyrics={()=>enableLyrics(true)} crop={crop} onCrop={url=>{if(url)p.updatePlaylists(playlists.map(x=>x.id===detail?{...x,cover:url}:x));setCrop(undefined)}}/></Suspense>
  </>

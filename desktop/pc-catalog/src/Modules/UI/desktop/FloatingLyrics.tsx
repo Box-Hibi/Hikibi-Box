@@ -1,0 +1,1 @@
+import {LyricsWheel,type LyricsProps} from "./LyricsWheel";export default function FloatingLyrics(props:LyricsProps){return <LyricsWheel variant="floating" {...props}/>}

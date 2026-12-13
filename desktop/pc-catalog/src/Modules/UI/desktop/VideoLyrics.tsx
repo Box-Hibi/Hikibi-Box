@@ -1,0 +1,1 @@
+import {LyricsWheel,type LyricsProps} from "./LyricsWheel";export default function VideoLyrics(props:LyricsProps){return <LyricsWheel variant="video" {...props}/>}
