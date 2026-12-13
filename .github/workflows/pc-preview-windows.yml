@@ -42,9 +42,14 @@ jobs:
           $sum = $release.assets | Where-Object name -eq 'SHA2-256SUMS'
           if (!$asset -or !$sum) { throw 'Missing audio engine release assets' }
           Invoke-WebRequest $asset.browser_download_url -OutFile tools/audio/yt-dlp.exe
-          $checks = (Invoke-WebRequest $sum.browser_download_url).Content
-          $line = ($checks -split "`n" | Where-Object { $_ -match '^[a-fA-F0-9]{64}\s+\*?yt-dlp\.exe\s*$' } | Select-Object -First 1)
-          if (!$line -or (Get-FileHash tools/audio/yt-dlp.exe).Hash -ne ($line -split '\s+')[0]) { throw 'Audio engine checksum mismatch' }
+          Invoke-WebRequest $sum.browser_download_url -OutFile tools/audio/download-checksums.txt
+          $checks = Get-Content tools/audio/download-checksums.txt -Raw
+          $match = [regex]::Match($checks, '(?m)^([a-fA-F0-9]{64})[ \t]+\*?yt-dlp\.exe[ \t\r]*$')
+          $expected = if ($match.Success) { $match.Groups[1].Value } elseif ($asset.digest -match '^sha256:([a-fA-F0-9]{64})$') { $Matches[1] } else { throw 'No published SHA256 for yt-dlp.exe' }
+          $actual = (Get-FileHash tools/audio/yt-dlp.exe -Algorithm SHA256).Hash
+          Write-Host "Published SHA256: $expected; downloaded SHA256: $actual"
+          if ($actual -ne $expected) { throw 'Audio engine checksum mismatch' }
+          Remove-Item tools/audio/download-checksums.txt
           ./scripts/mpv-setup.ps1
           # Resolve the original NewPipe dependency and transitive JARs using Gradle.
           @'
