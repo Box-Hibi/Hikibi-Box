@@ -96,11 +96,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          $tag='pc-0.1.0-preview.8'
-          gh release view $tag *> $null
-          if ($LASTEXITCODE -ne 0) {
-            gh release create $tag --target "${{ github.sha }}" --prerelease --title 'HiKibi Box PC 08 - Windows' --notes 'Windows preview. Responsive layout, artwork, onboarding and player improvements. Google and Supabase integration pending.'
-            if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          }
-          gh release upload $tag release/HiKibi-Box-PC-08-Windows-x64.exe --clobber
+          $tag="pc-0.1.0-preview.8-build.${{ github.run_number }}"
+          gh release create $tag release/HiKibi-Box-PC-08-Windows-x64.exe --target "${{ github.sha }}" --prerelease --title 'HiKibi Box PC 08 - Windows' --notes 'Windows preview. Google and Supabase integration pending.'
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
