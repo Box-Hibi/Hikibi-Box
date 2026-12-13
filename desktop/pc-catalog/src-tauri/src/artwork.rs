@@ -1,0 +1,3 @@
+use serde_json::Value;
+#[tauri::command]
+pub async fn search_artwork(title:String,artist:String)->Result<Value,String>{if title.len()>600||artist.len()>600||title.trim().is_empty(){return Err("Datos de canción no válidos.".into());}let client=reqwest::Client::builder().timeout(std::time::Duration::from_secs(8)).build().map_err(|_|"No se pudo iniciar la búsqueda de portada.")?;let response=client.get("https://itunes.apple.com/search").query(&[("term",format!("{title} {artist}")),("media","music".into()),("entity","song".into()),("limit","8".into())]).send().await.map_err(|_|"No se pudo buscar la portada.")?;if !response.status().is_success(){return Err("Carátulas no disponibles.".into());}response.json().await.map_err(|_|"Datos de carátula no válidos.".into())}

@@ -1,0 +1,26 @@
+mod music_catalog;
+mod library_view;
+mod pipe;
+mod native;
+mod playback;
+mod fast_music;
+pub mod audio;
+pub mod metadata;
+pub mod catalog;
+pub mod music;
+pub mod translation;
+pub mod themes;
+pub mod artwork;
+pub mod playlists;
+pub mod releases;
+pub mod efficiency;
+
+#[cfg_attr(mobile, tauri::mobile_entry_point)]
+pub fn run() {
+    tauri::Builder::default()
+        .setup(|app| { efficiency::configure(app.handle());pipe::start(); tauri::WebviewWindowBuilder::from_config(app.handle(), &app.config().app.windows[0])?.build()?; Ok(()) })
+        .plugin(tauri_plugin_updater::Builder::new().build())
+        .invoke_handler(tauri::generate_handler![music_catalog::music_artist,music_catalog::music_release,library_view::saved_catalog_ids,library_view::forget_download,native::deck,native::stage_audio, audio::resolve_direct_stream, metadata::read_audio_metadata, catalog::search_catalog, catalog::get_catalog_track, catalog::get_track_lyrics, music::search_music, music::resolve_music, music::offline_path, music::download_song, translation::translate_line, themes::fetch_theme, artwork::search_artwork, playlists::import_public_playlist, releases::release_news, efficiency::track_gain, efficiency::set_cache_budget])
+        .build(tauri::generate_context!())
+        .expect("No se pudo iniciar HIKIBIBOX").run(|_,event|if matches!(event,tauri::RunEvent::Exit){pipe::shutdown();native::shutdown()});
+}

@@ -1,0 +1,6 @@
+import {isTauri} from '@tauri-apps/api/core';
+import {nativeDeck} from './nativeDeck';
+import {useEffect} from 'react';
+export function useHlsDeck(index:number,source:{url:string;streamType?:'direct'|'hls';revision?:number},decks:{current:(HTMLAudioElement|null)[]},active:{current:HTMLAudioElement|null},onError:{current:()=>void}){
+ useEffect(()=>{const deck=decks.current[index];if(!deck)return;deck.dataset.failed='';if(isTauri())return nativeDeck(deck,index,source.url);if(source.streamType!=='hls'||!source.url){if(source.url&&source.revision)deck.load();return;}let live=true;let instance:import('hls.js').default|null=null;void import('hls.js').then(({default:Hls})=>{if(!live)return;if(!Hls.isSupported()){if(deck===active.current)onError.current();return;}instance=new Hls({enableWorker:false,maxBufferLength:12,maxMaxBufferLength:20,backBufferLength:8,maxBufferSize:2000000});instance.on(Hls.Events.ERROR,(_event,data)=>{if(data.fatal&&live){deck.dataset.failed='true';if(deck===active.current)onError.current();}});instance.loadSource(source.url);instance.attachMedia(deck);}).catch(()=>{if(live&&deck===active.current)onError.current();});return()=>{live=false;instance?.destroy();};},[source.url,source.streamType,source.revision]);
+}

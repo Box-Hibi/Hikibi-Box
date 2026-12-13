@@ -1,0 +1,408 @@
+import {lazy,Suspense,useEffect,useMemo,useRef,useState,useLayoutEffect} from 'react'
+import {createPortal,flushSync} from 'react-dom'
+import {invoke,isTauri} from '@tauri-apps/api/core'
+import {usePlayer,type Track} from '../usePlayer'
+import {resolveCatalogAudio,searchCatalog} from '../catalog'
+import {recommendations,moveItem} from '../musicTaste'
+import SessionDialog from '../SessionDialog'
+import {I,NM,T,intro,sd,spin,swap,reveal} from './shell'
+import {fonts} from '../typography'
+import {themeVariables} from '../boxTheme'
+import type {Person} from './Artists'
+import './layout.css'
+import './chibi.css'
+import './mixes.css'
+const Artists=lazy(()=>import('./Artists'))
+const Mixes=lazy(()=>import('./Mixes'))
+const ImportJob=lazy(()=>import('./ImportJob'))
+const Extras=lazy(()=>import('./Extras'))
+const Lyrics=lazy(()=>import('../lyricsPanel'))
+const Profile=lazy(()=>import('./Identity'))
+const el=(id:string)=>document.getElementById(id)!
+const each=(key:string,fn:(e:HTMLElement)=>void)=>document.querySelectorAll<HTMLElement>('[data-b="'+key+'"]').forEach(fn)
+const clock=(s:number)=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')
+const icon=(name:string,fill=false)=><span style={{display:'contents'}} dangerouslySetInnerHTML={{__html:I(name,fill)}}/>
+const portal=(id:string,child:React.ReactNode)=>createPortal(child,el(id))
+const list=(xs:Track[])=>[...new Map(xs.map(t=>[t.id,t])).values()]
+function cover(t?:Pick<Track,'cover'>,cls='',h=285){return <div className={'cv '+cls} style={{'--h':h} as React.CSSProperties}>{t?.cover&&<img src={t.cover} loading="lazy" decoding="async" alt="" style={{width:'100%',height:'100%',objectFit:'contain'}}/>}</div>}
+export type Player=ReturnType<typeof usePlayer>
+function useSaved<T,>(key:string,value:T){
+ const [v,set]=useState<T>(()=>{try{return JSON.parse(localStorage.getItem(key)??'null')??value}catch{return value}})
+ useEffect(()=>{try{localStorage.setItem(key,JSON.stringify(v))}catch{}},[v,key])
+ return [v,set] as const
+}
+export default function Desktop(){
+ const p=usePlayer()
+ const {track,queue,currentId,profile,preferences,taste,playlists,favorites}=p
+ const [page,setPage]=useState('inicio'),[tab,setTab]=useState('pl'),[detail,setDetail]=useState(''),[mode,setMode]=useState('cover')
+ const [query,setQuery]=useState(''),[results,setResults]=useState<Track[]>([]),[busy,setBusy]=useState(false),[error,setError]=useState('')
+ const [discover,setDiscover]=useState<Track[]>([])
+ const [downloads,setDownloads]=useState<Record<string,string>>({})
+ const [popup,setPopup]=useState(''),[target,setTarget]=useState<Track>(),[pos,setPos]=useState([0,0])
+ const [sel,setSel]=useState<Track[]>([]),[name,setName]=useState(''),[editing,setEditing]=useState('')
+ const [alerts,setAlerts]=useSaved('hb-notices',true)
+ const [notices,notify]=useSaved<string[]>('hb-notifications',[])
+ const [welcome,setWelcome]=useState(false)
+ const [inLyrics,setInLyrics]=useState(false)
+ const [request,bump]=useState(0)
+ const [descriptions,describe]=useSaved<Record<string,string>>('hb-desktop-descriptions',{})
+ const [description,setDescription]=useState('')
+ const [customFont,enableFont]=useSaved('hb-desktop-custom-font',false)
+ const [customLyrics,enableLyrics]=useSaved('hb-desktop-custom-lyrics',false)
+ const input=el('q') as HTMLInputElement
+ const picks=useMemo(()=>recommendations(queue,taste,undefined,favorites),[queue,taste,favorites])
+ const byId=useMemo(()=>new Map(queue.map(t=>[t.id,t])),[queue])
+ const get=(ids:string[])=>ids.map(k=>byId.get(k)).filter((t):t is Track=>!!t)
+ const [person,setPerson]=useState<Person>()
+ const [followed,storeFollowed]=useSaved<Person[]>('hb-following-v2',[])
+ const [importReady,setImportReady]=useState(false)
+ const mascot=useRef<HTMLButtonElement>(null)
+ const artists=useMemo(()=>[...new Set([...taste.artists,...queue.flatMap(t=>t.artists?.length?t.artists:[t.artist])])].filter(Boolean),[queue,taste])
+ const playlist=playlists.find(t=>t.id===detail)
+ const tracks=page==='playlist'?get(playlist?.trackIds||[]):page==='favoritos'?get(favorites):page==='album'?queue.filter(t=>t.album===detail):page==='artista'?queue.filter(t=>t.artist===detail||t.artists?.includes(detail)):queue
+ const status=p.catalogPending!==null||p.loadingAudio
+ const api=useRef(p);api.current=p
+ function go(v:string,d=''){
+  if(v!=='buscar'){input.value='';setInLyrics(false)}
+  setPopup('');setSel([])
+  swap(()=>flushSync(()=>{setPage(v);setDetail(d);el('main').scrollTop=0}))
+ }
+ function search(q:string){
+  input.value=q
+  if(!q.trim()){go('inicio');return}
+  bump(i=>i+1);setQuery(q.trim());go('buscar',q)
+ }
+ function artist(a:string,id='',photo?:string){if(p.expanded)p.closeExpanded();setPerson({id,name:a,photo});go('artista',a)}
+ function follow(a:Person){
+  const match=followed.some(x=>x.id===a.id)
+  const legacy=taste.artists.includes(a.name)&&!followed.some(x=>x.name===a.name)
+  const next=match?followed.filter(x=>x.id!==a.id):legacy?followed:[...followed,a]
+  storeFollowed(next)
+  p.setTaste(t=>({...t,artists:[...new Set([...t.artists.filter(x=>x!==a.name),...next.map(x=>x.name)])]}))
+ }
+ function play(t?:Track){
+  if(!t){if(queue.length||taste.artists.length)p.startSession();else input.focus();return}
+  if(t.id===currentId){if(!p.playing)p.toggle();return}
+  if(byId.has(t.id))p.select(t.id,true)
+  else if(t.catalogId)p.playCatalog({...t,id:t.catalogId,title:t.title,artist:t.artist,genre:t.album,cover:t.cover,duration:t.duration||0})
+ }
+ function mix(xs:Track[],random=false){
+  const items=random?[...xs].sort(()=>Math.random()-.5):xs
+  if(!items.length){play();return}
+  items.forEach(p.remember);p.setUpNext(items.slice(1).map(t=>t.id));play(items[0])
+ }
+ function menu(t:Track|undefined,b:HTMLElement){
+  if(!t){input.focus();return}
+  const r=b.getBoundingClientRect()
+  setPos([Math.max(6,Math.min(innerWidth-260,r.right-220)),Math.max(6,Math.min(innerHeight-465,r.bottom+4))])
+  setTarget(t);setPopup('menu')
+ }
+ function toggleSelect(t:Track){setSel(xs=>xs.some(x=>x.id===t.id)?xs.filter(x=>x.id!==t.id):[...xs,t])}
+ function makePlaylist(id=''){setDescription(descriptions[id]||"");setEditing(id);setName(playlists.find(x=>x.id===id)?.name||'');setPopup('name')}
+ function addTo(id:string){
+  const songs=sel.length?sel:target?[target]:[]
+  songs.forEach(p.remember)
+  p.updatePlaylists(playlists.map(x=>x.id===id?{...x,trackIds:[...new Set([...x.trackIds,...songs.map(t=>t.id)])]}:x))
+  setSel([]);setPopup('');p.setMessage('Guardado en playlist')
+ }
+ async function download(t:Track){
+  const id=t.catalogId
+  if(downloads[t.id]==='done'){setTarget(t);setPopup('forget');return}
+  if(!id||downloads[t.id])return
+  const mark=(s:string)=>setDownloads(xs=>({...xs,[t.id]:s}))
+  mark('busy')
+  try{
+   const r=await resolveCatalogAudio(id)
+   if(r.streamType==='hls')throw Error('Esta fuente solo permite streaming.')
+   await invoke('download_song',{id,url:r.downloadUrl||r.url})
+   p.remember(t);mark('done');p.setMessage('Guardada sin conexión · '+t.title)
+  }catch(e){mark('');p.setMessage(String(e))}
+ }
+ useEffect(()=>{
+  let live=true
+  if(!isTauri())return
+  invoke<string[]>('saved_catalog_ids').then(ids=>{
+   if(live)setDownloads(old=>({...Object.fromEntries(ids.map(id=>[id,'done'])),...old}))
+  }).catch(()=>p.setMessage('No se pudieron comprobar las descargas'))
+  return()=>{live=false}
+ },[])
+ useEffect(()=>{
+  if(page!=='buscar')return
+  const ctrl=new AbortController(),q=query
+  setBusy(true);setResults([]);setError('')
+  if(page==='buscar'&&inLyrics){
+   const normalize=(s:string)=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+   setResults(queue.filter(t=>(t.lyrics||(t===track?p.lyricLines:[])).some(l=>normalize(l.text).includes(normalize(q)))))
+   setBusy(false);return
+  }
+  const timer=setTimeout(async()=>{try{
+   const xs=await searchCatalog(q,ctrl.signal,preferences.provider,preferences.musicOnly)
+   if(!ctrl.signal.aborted)setResults(xs.map(p.asTrack))
+  }catch(e){if(!ctrl.signal.aborted)setError(String(e))}finally{if(!ctrl.signal.aborted)setBusy(false)}},180)
+  return()=>{ctrl.abort();clearTimeout(timer)}
+ },[page,detail,query,preferences.provider,preferences.musicOnly,request,inLyrics])
+ useEffect(()=>{
+  if(page!=='inicio'||discover.length>=12)return
+  const ctrl=new AbortController()
+  void (async()=>{
+   let items:Track[]=[]
+   for(const q of [...new Set([taste.artists[0]||'pop hits','rock','electronic music'])]){
+    if(ctrl.signal.aborted||items.length>=12)break
+    const found=await searchCatalog(q,ctrl.signal,preferences.provider,true).catch(()=>[])
+    if(ctrl.signal.aborted)break
+    items=list([...items,...found.map(p.asTrack)])
+    setDiscover(items)
+   }
+  })()
+  return()=>ctrl.abort()
+ },[page,preferences.provider])
+ useLayoutEffect(()=>{
+  document.body.style.fontSize=preferences.uiSize+'px'
+  document.body.style.fontFamily=customFont?fonts[p.font].family:''
+  el('ly').style.fontFamily=customLyrics?fonts[p.lyricsFont].family:''
+  el('ly').style.setProperty('--lyric-size',preferences.lyricsSize===22?'clamp(22px,3.2vw,32px)':preferences.lyricsSize+'px')
+  el('imm').tabIndex=-1
+  p.expandedPanel.current=el('imm') as HTMLDivElement
+  document.documentElement.toggleAttribute('data-still',!p.motion)
+  document.documentElement.style.setProperty('--ac','#fff')
+  document.body.classList.toggle('light',p.themeLight)
+ },[p.motion,p.themeLight,preferences,p.font,p.lyricsFont,customFont,customLyrics])
+ useEffect(()=>{
+  const visibility=()=>document.body.classList.toggle('asleep',document.hidden)
+  document.addEventListener('visibilitychange',visibility)
+  intro()
+  const timer=setTimeout(()=>setWelcome(true),p.motion?4800:10)
+  const submit=(e:KeyboardEvent)=>{if(e.key==='Enter'){clearTimeout(debounce);search(input.value)}}
+  let debounce=0;const change=()=>{clearTimeout(debounce);if(!input.value)go('inicio');else if(input.value.trim().length>2)debounce=window.setTimeout(()=>search(input.value),550)}
+  input.addEventListener('keydown',submit);input.addEventListener('input',change)
+  return()=>{document.removeEventListener('visibilitychange',visibility);clearTimeout(timer);clearTimeout(debounce);input.removeEventListener('keydown',submit);input.removeEventListener('input',change)}
+ },[])
+ useLayoutEffect(()=>{
+  const img=profile.photo
+  el('av').textContent=img?'':profile.name.slice(0,1).toUpperCase()||'H'
+  el('av').style.backgroundImage=img?'url('+JSON.stringify(img)+')':''
+  el('bell').querySelector('i')!.hidden=!notices.length
+  el('gear').classList.toggle('on',page==='ajustes')
+  el('np').classList.toggle('open',popup==='bell')
+  el('queue').classList.toggle('open',p.queueOpen)
+  el('mn').classList.toggle('open',popup==='menu')
+  el('imm').classList.toggle('open',p.expanded)
+  el('imm').dataset.m=mode
+  el('imm').querySelectorAll<HTMLElement>('[data-a=mode]').forEach(b=>b.classList.toggle('on',b.dataset.v===mode))
+  document.body.classList.toggle('selm',!!sel.length)
+ },[profile,notices,page,popup,p.queueOpen,p.expanded,mode,sel])
+ useLayoutEffect(()=>{
+  Array.from(el('view').children).forEach((e,i)=>(e as HTMLElement).style.setProperty('--i',String(i)))
+  reveal()
+ },[page,detail,results,discover,tab])
+ useEffect(()=>{
+  if(!p.message)return
+  notify(v=>[p.message,...v.filter(m=>m!==p.message)].slice(0,20))
+  el('toast').textContent=p.message;el('toast').classList.toggle('show',alerts)
+  const t=setTimeout(()=>{el('toast').classList.remove('show');p.setMessage('')},3600)
+  return()=>clearTimeout(t)
+ },[p.message])
+ useEffect(()=>{
+  const video=el('video-source') as HTMLAnchorElement
+  video.hidden=!track?.catalogId?.startsWith('yt:')
+  if(!video.hidden)video.href='https://www.youtube.com/watch?v='+track?.catalogId?.slice(3)
+  each('title',e=>e.textContent=track?.title||'HiKibi Box')
+  each('artist',e=>e.textContent=track?.artist||'Elige una canción')
+  each('cv',e=>e.style.background=track?.cover?'url('+JSON.stringify(track.cover)+') center/cover':'')
+  document.documentElement.style.setProperty('--h',String(currentId.split('').reduce((a,c)=>a+c.charCodeAt(0),0)%360))
+ },[track])
+ useEffect(()=>{
+  document.body.classList.toggle('pl-on',p.playing&&!status)
+  each('pp',e=>{e.dataset.s=status?'load':p.playing?'pause':'play';e.innerHTML=status?spin():I(p.playing?'pause':'play',1);e.ariaLabel=status?'Cargando':p.playing?'Pausar':'Reproducir'})
+  each('shuf',e=>e.setAttribute('aria-pressed',String(p.shuffle)))
+  each('rep',e=>{e.setAttribute('aria-pressed',String(p.repeat!=='off'));e.innerHTML=I(p.repeat==='one'?'rep1':'rep')})
+  const volume=document.querySelector<HTMLInputElement>('[data-a=vol]')!;volume.value=String(p.volume);volume.style.setProperty('--p',p.volume*100+'%')
+ },[status,p.playing,p.shuffle,p.repeat,p.volume])
+ useEffect(()=>{
+  const d=p.duration||track?.duration||0
+  each('cur',e=>e.textContent=clock(p.time));each('dur',e=>e.textContent=clock(d))
+  each('seek',e=>{Object.assign(e,{max:d,value:p.time});e.style.setProperty('--p',p.time/(d||1)*100+'%')})
+  if(mode!=='video'||!p.expanded)return
+  const l=p.lyricLines.filter(x=>x.time<=p.time+p.lyricPrefs.offset).at(-1)
+  el('vl').textContent=l?.text||''
+ },[p.time,p.duration,p.lyricLines,mode,p.expanded])
+ useEffect(()=>{
+  const change=(e:Event)=>{const b=e.target as HTMLInputElement
+   if(b.dataset.a==='seek')api.current.seek(+b.value)
+   if(b.dataset.a==='vol')api.current.setVolume(+b.value)
+  }
+  const click=(e:MouseEvent)=>{
+   const b=(e.target as Element).closest<HTMLElement>('[data-a],.soc a')
+   if(!(e.target as Element).closest('#mn,#np,[data-row-menu],[data-a=mn],[data-a=bell],dialog'))setPopup(v=>v==='menu'||v==='bell'?'':v)
+   if(!(e.target as Element).closest('#queue,[data-a=que]'))p.setQueueOpen(false)
+   if(!b)return
+   const a=api.current,v=b.dataset.v||''
+   if(b.matches('.soc a'))return
+   switch(b.dataset.a){
+    case 'go':go(v);break
+    case 'bell':setPopup(x=>x==='bell'?'':'bell');break
+    case 'prev':a.advance(-1);break
+    case 'next':a.advance(1);break
+    case 'tog':if(a.track||a.catalogPending)a.toggle();else if(a.queue.length)a.startSession();else input.focus();break
+    case 'shuf':a.setShuffle(x=>!x);break
+    case 'rep':a.setRepeat(r=>r==='off'?'all':r==='all'?'one':'off');break
+    case 'mn':menu(a.track,b);break
+    case 'que':a.setQueueOpen(x=>!x);break
+    case 'imm':case 'unmini':document.body.classList.remove('mini');a.expanded?a.closeExpanded():a.openExpanded();break
+    case 'mini':if(a.expanded)a.closeExpanded();document.body.classList.add('mini');break
+    case 'xmini':document.body.classList.remove('mini');break
+    case 'mode':setMode(v);break
+    case 'artc':if(a.track){e.stopPropagation();if(a.expanded)a.closeExpanded();artist(a.track.credits?.[0]?.name||a.track.artist,a.track.credits?.[0]?.id)}break
+   }
+  }
+  const key=(e:KeyboardEvent)=>{if(e.key==='Escape'){setPopup('');setSel([]);p.setQueueOpen(false)}
+   if(e.ctrlKey&&e.key.toLowerCase()==='k'){e.preventDefault();input.focus()}}
+  document.addEventListener('click',click);document.addEventListener('input',change);document.addEventListener('keydown',key)
+  return()=>{document.removeEventListener('click',click);document.removeEventListener('input',change);document.removeEventListener('keydown',key)}
+ },[])
+ const press=useRef(0),held=useRef(false)
+ function reorder(from:number,to:number){
+  if(!playlist||to<0||to>=playlist.trackIds.length)return
+  p.updatePlaylists(playlists.map(x=>x.id===detail?{...x,trackIds:moveItem(x.trackIds,from,to)}:x))
+ }
+ function rows(xs:Track[]){
+  if(!xs.length)return <p className="sub">Todavía no hay canciones.</p>
+  return xs.map((t,k)=><div key={t.id} data-id={t.id} draggable={page==='playlist'} onDragStart={()=>{p.dragged.current=k;clearTimeout(press.current)}} onDragOver={e=>{if(page==='playlist')e.preventDefault()}} onDrop={()=>{if(page==='playlist')reorder(p.dragged.current,k)}} role="button" tabIndex={0} className={'row'+(currentId===t.id?' on':'')+(sel.some(x=>x.id===t.id)?' sl':'')}
+   onPointerDown={e=>{held.current=false;if(e.button===0&&!(e.target as Element).closest('button'))press.current=window.setTimeout(()=>{held.current=true;toggleSelect(t)},550)}}
+   onPointerLeave={()=>clearTimeout(press.current)} onPointerUp={()=>clearTimeout(press.current)} onContextMenu={e=>{e.preventDefault();menu(t,e.currentTarget)}}
+   onKeyDown={e=>{if(e.key==='Enter'&&e.target===e.currentTarget)play(t)}} onClick={e=>{if(!(e.target as Element).closest('button')&&!held.current)(sel.length?toggleSelect(t):play(t))}}>
+    <span className="n" title={page==="playlist"?"Arrastra para ordenar":undefined}>{k+1}</span>{cover(t,'',k*51)}
+    <div className="t"><b>{t.title}</b><small className="lnk">{(t.artists?.length?t.artists:[t.artist]).map((a,i)=><button key={i} onClick={()=>artist(a,t.credits?.find(c=>c.name===a)?.id)}>{i?', ':''}{a}</button>)}</small></div>
+    <span className="al">{t.album}</span><span className="du">{clock(t.duration||0)}</span>
+    <button className={'ib '+(favorites.includes(t.id)?'f':'')} aria-label="Favorito" onClick={()=>p.songActions.onLike(t)}>{icon('heart',favorites.includes(t.id))}</button>
+    <button className={'ib '+(downloads[t.id]==='done'?'ok':'')} aria-label={downloads[t.id]==='done'?'Quitar descarga':'Descargar'} onClick={()=>download(t)}>{downloads[t.id]==='busy'?<span dangerouslySetInnerHTML={{__html:spin()}}/>:icon(downloads[t.id]==='done'?'dlok':'dl')}</button>
+    <button className="ib" data-row-menu="" aria-label="Más opciones" onClick={e=>menu(t,e.currentTarget)}>{icon('dots')}</button>
+  </div>)
+ }
+ function shelf(title:string,xs:Track[]){
+  return !!xs.length&&<div><h2>{title}</h2><div className="shelf">{xs.slice(0,12).map((t,i)=><button key={t.id} className="card" onClick={()=>play(t)} onContextMenu={e=>{e.preventDefault();menu(t,e.currentTarget)}}>{cover(t,'',i*61)}<b>{t.title}</b><small>{t.artist}</small></button>)}</div></div>
+ }
+ function pill(text:string,fn:()=>void,on=false){return <button className={'pill'+(on?' active':'')} onClick={fn}>{text}</button>}
+ function ib(key:string,label:string,fn:()=>void){return <button className="ib" title={label} aria-label={label} onClick={fn}>{icon(key)}</button>}
+ const [crop,setCrop]=useState<File>()
+
+ function view(){
+  const home=list([...picks.today,...discover.filter(t=>!taste.excluded.includes(t.id))])
+  switch(page){
+   case 'inicio':return <>
+    <div className="hero"><svg className="big" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round"><path d={sd(16,16,15,3.2)}/></svg>
+     <h1>{new Date().getHours()<12?'Buenos días':new Date().getHours()<19?'Buenas tardes':'Buenas noches'}</h1><p className="sub">Tu música, tus videos y tus letras en un solo lugar.</p>
+     <button className="btn" onClick={()=>mix(home,true)}>{icon('play',true)}Reproducir mix</button>
+    </div>
+    <Suspense><Mixes songs={home} taste={taste} name={profile.name} onPlay={ids=>mix(ids.flatMap(id=>home.filter(t=>t.id===id)))}/></Suspense>
+    <section className="randomMode"><h2>Modo aleatorio</h2><button className="btn" onClick={()=>mascot.current?.click()}>{icon('shuf')}Sorpréndeme</button><button ref={mascot} className="mascotPick" aria-label="Música aleatoria" onAnimationEnd={e=>e.currentTarget.classList.remove('hop')} onClick={e=>{e.currentTarget.classList.add('hop');mix(home,true)}}><img src="/branding/chibi.png" decoding="async" alt=""/></button></section>
+    {shelf('Recomendados para ti',home)}{shelf('Escuchado recientemente',picks.recent)}{shelf('Populares ahora',discover)}
+    {shelf('Descubre algo nuevo',picks.fresh.length?picks.fresh:discover.slice(4))}{shelf('Para concentrarte',picks.mixes[2]?.length?picks.mixes[2]:discover.slice(2))}
+    {shelf('Más escuchadas',picks.most)}{shelf('Marcadores rápidos',picks.bookmarks)}
+    {!home.length&&<p className="sub">Busca una canción o un artista para empezar.</p>}
+   </>
+   case 'buscar':return <><h1>Resultados</h1><div className="tabs">{pill('Canción o artista',()=>setInLyrics(false),!inLyrics)}{pill('En tus letras',()=>setInLyrics(true),inLyrics)}</div><p className="sub" style={{margin:'6px 0 18px'}}>{busy?'Buscando…':error||results.length+' para «'+query+'»'}</p>{!busy&&!error&&rows(results)}</>
+   case 'biblioteca':return <>
+    <div className="between"><h1>Biblioteca</h1><div>{ib('link','Importar música',()=>{setImportReady(true);p.setImportOpen(true)})}{ib('plus','Crear playlist',()=>makePlaylist())}</div></div>
+    <div className="opts tabs">{[['pl','Playlists'],['songs','Canciones'],['albums','Álbumes'],['history','Historial']].map(([k,v])=><button key={k} className={'pill '+(tab===k?'active':'')} onClick={()=>swap(()=>flushSync(()=>setTab(k)))}>{v}</button>)}</div>
+    {tab==='pl'?<div className="lib">
+     <button className="pc2" onClick={()=>go('favoritos')}><div className="cv hc">{icon('heart',true)}</div><div><b>Favoritos</b><small>Playlist · {favorites.length} canciones</small></div></button>
+     {playlists.map(x=><button key={x.id} className="pc2" onClick={()=>go('playlist',x.id)}>{cover(x.cover?x:byId.get(x.trackIds[0]))}<div><b>{x.name}</b><small>Playlist · {x.trackIds.length} canciones</small></div></button>)}
+    </div>:tab==='albums'?<div className="grid">{[...new Set(queue.map(t=>t.album))].map(a=>{const t=queue.find(t=>t.album===a);return <button className="card" key={a} onClick={()=>go('album',a)}>{cover(t)}<b>{a}</b><small>{t?.artist}</small></button>})}</div>:rows(tab==='songs'?queue:list(taste.history.slice().reverse().flatMap(h=>get([h.id]))))}
+   </>
+   case 'playlist':case 'album':case 'favoritos':return <>
+    {pill('Biblioteca',()=>go('biblioteca'))}
+    <div className="collection"><div style={{width:160,flex:'none'}}>{page==='favoritos'?<div className="cv hc">{icon('heart',true)}</div>:cover(playlist?.cover?playlist:tracks[0])}</div>
+     <div><h1>{playlist?.name||(page==='favoritos'?'Favoritos':detail)}</h1><p className="sub">{descriptions[detail]&&descriptions[detail]+" · "}{tracks.length} canciones</p>
+      <button className="btn" disabled={!tracks.length} onClick={()=>mix(tracks)}>{icon('play',true)}Reproducir</button>
+      {ib('shuf','Aleatorio',()=>mix(tracks,true))}
+      {playlist&&<>{ib('edit','Editar nombre',()=>makePlaylist(detail))}<label className="pill">Portada<input hidden type="file" accept="image/png,image/jpeg,image/webp" onChange={e=>setCrop(e.target.files?.[0])}/></label>{playlist.cover&&pill('Restablecer portada',()=>p.updatePlaylists(playlists.map(x=>x.id===detail?{...x,cover:undefined}:x)))}{ib('trash','Eliminar playlist',()=>setPopup('delete'))}</>}
+     </div></div>{rows(tracks)}</>
+   case 'descargas':return <><h1>Descargas</h1><p className="sub tabs">{queue.filter(t=>downloads[t.id]==='done').length} canciones disponibles sin conexión</p>{shelf("Descargas recomendadas",home.filter(t=>!downloads[t.id]))}{rows([...queue].sort((a,b)=>Number(!!downloads[b.id])-Number(!!downloads[a.id])))}</>
+   case 'artistas':case 'artista':{
+    const following=[...followed.filter(x=>taste.artists.includes(x.name)),...taste.artists.filter(x=>!followed.some(a=>a.name===x)).map(name=>({name,id:''}))]
+    const pool=[...queue,...discover,...results].flatMap(t=>t.credits||[])
+    const suggestions=[...new Map(pool.filter(x=>!following.some(f=>f.id?f.id===x.id:f.name===x.name)).map(x=>[x.id,x])).values()]
+    for(const name of artists)if(!pool.some(x=>x.name===name)&&!taste.artists.includes(name))suggestions.push({name,id:''})
+    return <Suspense><Artists key={page+(person?.id||detail)} person={page==='artista'?person:undefined} following={following} suggestions={suggestions} visit={a=>artist(a.name,a.id,a.photo)} back={()=>go('artistas')} follow={follow} rows={rows} convert={p.asTrack}/></Suspense>
+   }
+   case 'social':case 'perfil':return <Suspense><Profile p={p} social={page==='social'}/></Suspense>
+   case 'ajustes':return <><h1>Ajustes</h1><h2>Apariencia</h2><div className="set"><div><span>Reducir movimiento<small>Quita transiciones y animaciones</small></span><input type="checkbox" className="sw" checked={!p.motion} onChange={e=>p.setMotion(!e.target.checked)}/></div></div>
+    <h2>Avisos</h2><div className="set"><div><span>Avisos discretos<small>Una pastilla breve arriba, sin sonido</small></span><input type="checkbox" className="sw" checked={alerts} onChange={e=>setAlerts(e.target.checked)}/></div></div>
+    <h2>Inicio</h2><div className="set"><div><span>Animación de entrada<small>Vuelve a ver cómo se forma la espiral</small></span>{pill('Ver de nuevo',intro)}</div></div>
+    <h2>Reproducción y personalización</h2><div className="set"><div>Audio, proveedor, letras y temas{pill('Configurar',()=>p.setSettings(true))}</div><div>Teclado{pill('Atajos',()=>p.setShortcuts(true))}</div><div>Artistas favoritos{pill('Gestionar',()=>p.setProfileOpen(true))}</div></div></>
+  }
+ }
+ function action(key:string,label:string,fn:()=>void){return <button onClick={()=>{setPopup('');fn()}}>{icon(key)}{label}</button>}
+ const share=async(t:Track)=>{
+  const link=t.catalogId?.startsWith('yt:')?'https://www.youtube.com/watch?v='+t.catalogId.slice(3):t.catalogId?.startsWith('sc:')?'https://api.soundcloud.com/tracks/'+t.catalogId.slice(3):''
+  try{await navigator.clipboard.writeText(t.title+' · '+t.artist+' '+link);p.setMessage('Copiado al portapapeles')}catch{p.setMessage('No se pudo copiar')}
+ }
+ const content=useMemo(view,[page,tab,detail,results,query,busy,error,discover,currentId,queue,sel,downloads,favorites,taste,playlists,profile,alerts,p.motion,p.playing,preferences,inLyrics,descriptions,person,followed])
+ const [guest,setGuest]=useState(false)
+ const needsName=welcome&&!profile.name&&!guest
+ useEffect(()=>{el('wel').classList.toggle('on',needsName)},[needsName])
+ useEffect(()=>{
+  el('mn').style.left=pos[0]+'px';el('mn').style.top=pos[1]+'px'
+ },[pos])
+ useEffect(()=>{
+  const css=p.themes.theme?{...themeVariables(p.themes.theme),'--ac':'#fff','--tx':p.themes.theme.colors.text,'--mu':p.themes.theme.colors.text+'ac','--ln':p.themes.theme.colors.text+'28'}:{}
+  for(const [key,v] of Object.entries(css))document.body.style.setProperty(key,String(v))
+  return()=>Object.keys(css).forEach(key=>document.body.style.removeProperty(key))
+ },[p.themes.theme])
+ return <>
+ {p.mediaNodes}
+ {importReady&&<Suspense><ImportJob open={p.importOpen} provider={preferences.provider} onClose={()=>p.setImportOpen(false)} onOpen={()=>p.setImportOpen(true)} onSave={(name,items)=>{
+   const songs=items.map(p.asTrack)
+   p.setQueue(old=>list([...old,...songs]))
+   p.updatePlaylists([...playlists,{id:crypto.randomUUID(),name,trackIds:songs.map(t=>t.id)}])
+   p.setMessage('Playlist importada · '+name)
+ }}/></Suspense>}
+ {portal('nav',Object.keys(T).map(k=><button key={k} className={'nb '+(k===page||(page==='artista'&&k==='artistas')||(['playlist','album','favoritos','importar'].includes(page)&&k==='biblioteca')?'on':'')} data-a="go" data-v={k} title={NM[k]} aria-label={NM[k]}>{icon(T[k])}<span>{NM[k]}</span></button>))}
+ {portal('view',content)}
+ {portal('wel',needsName&&<div className="wb"><svg className="lg2" viewBox="0 0 32 32"><path d={sd(16,16,13,2.4)} fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"/></svg><h1>Bienvenido a HiKibi <span className="pl">Box</span></h1><p className="sub" style={{marginTop:8}}>Tu música, sin complicaciones.</p><button className="btn" onClick={()=>{setGuest(true);go('perfil')}}>Crear perfil local</button><button className="btn o" onClick={()=>p.saveProfile({name:'Invitado',photo:''})}>Continuar sin cuenta</button></div>)}
+ {portal('np',popup==='bell'&&<><div className="between"><b>Notificaciones</b>{ib('checks','Limpiar',()=>notify([]))}</div>{notices.length?notices.map((n,i)=><p key={i}>{n}</p>):<p>Sin avisos pendientes</p>}{pill('Novedades',()=>{setPopup('');window.dispatchEvent(new Event('hb-notifications'))})}</>)}
+ {portal('mn',popup==='menu'&&target&&<>
+  {action('next','Reproducir a continuación',()=>{p.remember(target);p.setUpNext(xs=>[target.id,...xs])})}
+  {action('que','Añadir a la fila',()=>p.songActions.onQueue(target))}
+  {action('heart',favorites.includes(target.id)?'Quitar de favoritos':'Guardar en favoritos',()=>p.songActions.onLike(target))}
+  {action('plus','Añadir a playlist',()=>setPopup('add'))}
+  {action('dl',downloads[target.id]==='done'?'Quitar descarga':'Descargar',()=>download(target))}
+  {action('share','Compartir',()=>share(target))}
+  {action('mic','Ir al artista',()=>artist(target.credits?.[0]?.name||target.artist,target.credits?.[0]?.id))}
+  {action('checks','Seleccionar',()=>toggleSelect(target))}
+  {action('clock','Temporizador',()=>p.setSleepOpen(true))}
+  {action('lyr','Letras y karaoke',()=>setPopup('lyrics'))}
+  {action('x',p.songActions.isExcluded(target.id)?'Volver a recomendar':'No recomendar',()=>p.songActions.onExclude(target))}
+  {page==='playlist'&&playlist&&<>{action('prev','Subir',()=>{const i=playlist.trackIds.indexOf(target.id);reorder(i,i-1)})}{action('next','Bajar',()=>{const i=playlist.trackIds.indexOf(target.id);reorder(i,i+1)})}</>}
+  {playlist&&action('trash','Quitar de esta playlist',()=>p.updatePlaylists(playlists.map(x=>x===playlist?{...x,trackIds:x.trackIds.filter(k=>k!==target.id)}:x)))}
+  {target.id===currentId&&<>{action('edit','Cambiar portada',()=>p.coverInput.current?.click())}{action('trash','Quitar de biblioteca',()=>setPopup('remove'))}</>}
+ </>)}
+ {portal('selbar',!!sel.length&&<><b>{sel.length}</b>{playlist&&ib('trash','Quitar selección de la playlist',()=>{p.updatePlaylists(playlists.map(x=>x.id===detail?{...x,trackIds:x.trackIds.filter(id=>!sel.some(t=>t.id===id))}:x));setSel([])})}{ib('que','Añadir a la fila',()=>{sel.forEach(p.songActions.onQueue);setSel([])})}{ib('plus','Añadir a playlist',()=>setPopup('add'))}{ib('dl','Descargar',async()=>{for(let i=0;i<sel.length;i+=3)await Promise.all(sel.slice(i,i+3).filter(t=>!downloads[t.id]).map(download));setSel([])})}{ib('x','Cancelar',()=>setSel([]))}</>)}
+ {portal('queue',p.queueOpen&&<><div className="between"><h3>Fila de reproducción</h3>{ib('x','Cerrar',()=>p.setQueueOpen(false))}</div>
+  {track&&<div className="row on">{cover(track)}<b>{track.title}</b></div>}
+  {get(p.upNext).map((t,i)=><div key={i} className="row" draggable onDragStart={()=>p.dragged.current=i} onDragOver={e=>e.preventDefault()} onDrop={()=>p.setUpNext(xs=>moveItem(xs,p.dragged.current,i))}>{cover(t)}<button onClick={()=>{p.setUpNext(xs=>xs.slice(i+1));play(t)}}>{t.title}</button>{ib('x','Quitar',()=>p.setUpNext(xs=>xs.filter((_,n)=>n!==i)))}</div>)}
+  {!p.upNext.length&&queue.slice(Math.max(0,queue.findIndex(t=>t.id===currentId)+1)).slice(0,8).map(t=><button key={t.id} className="row" onClick={()=>play(t)}>{cover(t)}<b>{t.title}</b></button>)}
+  {pill('Vaciar fila',()=>p.setUpNext([]))}
+ </>)}
+ {popup==='add'&&<SessionDialog title="Añadir a playlist" onClose={()=>setPopup('')}>{playlists.map(x=><button className="pill" key={x.id} onClick={()=>addTo(x.id)}>{x.name}</button>)}{pill('Nueva playlist',()=>{setEditing('add');setDescription('');setName('');setPopup('name')})}</SessionDialog>}
+ {popup==='name'&&<SessionDialog title="Playlist" onClose={()=>setPopup('')}><form onSubmit={e=>{
+   e.preventDefault();if(!name.trim())return
+   const newId=editing&&editing!=='add'?editing:crypto.randomUUID()
+   describe(v=>({...v,[newId]:description}))
+   const songs=editing==='add'?(sel.length?sel:target?[target]:[]):[]
+   songs.forEach(p.remember)
+   p.updatePlaylists(editing&&editing!=='add'?playlists.map(x=>x.id===editing?{...x,name:name.trim()}:x):[...playlists,{id:newId,name:name.trim(),trackIds:songs.map(t=>t.id)}])
+   setSel([]);setPopup('')
+  }}><input className="txi" maxLength={60} autoFocus required placeholder="Nombre de playlist" value={name} onChange={e=>setName(e.target.value)}/><input className="txi" value={description} placeholder="Descripción" maxLength={240} onChange={e=>setDescription(e.target.value)}/><button className="btn">Guardar</button></form></SessionDialog>}
+ {popup==='forget'&&target&&<SessionDialog title="¿Quitar descarga?" onClose={()=>setPopup('')}><p>{target.title} seguirá en tu biblioteca. Para escucharla volverás a necesitar conexión.</p>{pill('Cancelar',()=>setPopup(''))}{pill('Quitar descarga',async()=>{
+    setPopup('')
+    try{await invoke('forget_download',{id:target.catalogId});setDownloads(xs=>({...xs,[target.id]:''}));p.setMessage('Descarga eliminada')}
+    catch{p.setMessage('No se pudo quitar la descarga. Comprueba si está en uso.')}
+ })}</SessionDialog>}
+ {['remove','delete'].includes(popup)&&<SessionDialog title={popup==='remove'?'¿Quitar la canción?':'¿Eliminar esta playlist?'} onClose={()=>setPopup('')}>{pill('Cancelar',()=>setPopup(''))}{pill('Confirmar',()=>{if(popup==='remove')p.remove();else{p.updatePlaylists(playlists.filter(x=>x.id!==detail));go('biblioteca')}setPopup('')})}</SessionDialog>}
+ {popup==='lyrics'&&<SessionDialog title="Letras y karaoke" onClose={()=>setPopup('')}>{p.lyricTools()}</SessionDialog>}
+ {mode==='lyrics'&&p.expanded&&portal('ly',<Suspense><Lyrics playbackClock={()=>p.audio.current?.currentTime||0} running={p.playing} currentTime={p.time} lines={p.lyricLines} offset={p.lyricPrefs.offset} custom={p.lyricPrefs.custom} translations={p.translation.texts} plain={p.automaticLyrics.plain} status={p.automaticLyrics.status} onRetry={p.automaticLyrics.retry} onSeek={p.seek}/></Suspense>)}
+ <Suspense><Extras p={p} onProfile={()=>go('perfil')} enableFont={()=>enableFont(true)} enableLyrics={()=>enableLyrics(true)} crop={crop} onCrop={url=>{if(url)p.updatePlaylists(playlists.map(x=>x.id===detail?{...x,cover:url}:x));setCrop(undefined)}}/></Suspense>
+ </>
+}

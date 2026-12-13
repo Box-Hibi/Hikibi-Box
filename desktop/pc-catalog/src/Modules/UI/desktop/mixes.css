@@ -1,0 +1,28 @@
+.mix-art{aspect-ratio:1;position:relative;overflow:hidden;border-radius:6px;background:linear-gradient(140deg,color-mix(in srgb,var(--mix-color) 35%,#111),#181922);display:grid;place-items:center}
+.mix-art>img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.mix-label{position:absolute;left:0;bottom:10px;right:0;background:var(--mix-color);color:#111;font-size:14px;line-height:1.4;font-weight:750;text-align:left;padding:2px 6px}
+.mix-play-overlay{position:absolute;top:10px;right:10px;border-radius:50%;background:var(--accent);color:#101a12;padding:9px;opacity:0}
+.mix-play:hover .mix-play-overlay,.mix-play:focus-visible .mix-play-overlay{opacity:1}
+.mix-caption{display:flex;gap:3px;align-items:start}
+.mix-caption p{font-size:11px;color:var(--muted);line-height:1.5;flex:1;margin:9px 0}
+.mix-caption button{padding:8px 0!important}
+/* HiKibi desktop layout, independently implemented using the existing player. */
+.mix-art{position:relative;isolation:isolate;background:linear-gradient(145deg,#25252c,#070709)}
+
+.mix-art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#08080d20,#08080d80 55%,#08080dee);pointer-events:none;z-index:1}
+
+.mix-art>img:not(.mix-logo){object-fit:cover;object-position:center 32%;filter:brightness(.75);width:100%;height:100%}
+
+.personal-mixes .mix-art>img.mix-logo,.personal-mixes .mix-art>img.mix-logo{position:absolute;inset:16px auto auto 16px;width:30px;height:30px;object-fit:contain;z-index:2;filter:none;background:none;opacity:1;transform:none}
+
+.personal-mixes .mix-art .mix-label{position:absolute;left:18px;bottom:14px;z-index:2;color:#fff;font-size:clamp(26px,3.6vw,58px);font-weight:700;letter-spacing:-1px;line-height:1}
+
+.mix-art .mix-play-overlay{z-index:3}
+
+.personal-mixes .mix-art{aspect-ratio:1;border-radius:18px;overflow:hidden}
+
+.personal-mixes .mix-art img,.personal-mixes .discovery-cover img,.personal-mixes .playlist-hero-cover img{width:100%;height:100%;object-fit:cover;object-position:center}
+
+.personal-mixes .mix-label{font-size:clamp(24px,3vw,52px);letter-spacing:-1px}
+
+.personal-mixes .mix-art>.mix-label,.personal-mixes .mix-art>.mix-label{background:transparent!important;padding:0!important;inset:auto auto 16px 18px;width:auto;font-size:clamp(32px,4vw,58px);color:#fff;letter-spacing:-1px;line-height:1;border:0}

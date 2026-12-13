@@ -1,0 +1,48 @@
+import {useEffect,useState} from 'react'
+import {invoke} from '@tauri-apps/api/core'
+import type {Track} from '../usePlayer'
+import type {CatalogTrack} from '../catalog'
+export type Person={id:string;name:string;photo?:string}
+type RecordCard=Person&{kind:string;year:string}
+type Data=Person&{choices?:Person[];banner?:string;bio:string;albums:RecordCard[];related:Person[];tracks:CatalogTrack[]}
+type Props={person?:Person;following:Person[];suggestions:Person[];visit:(p:Person)=>void;back:()=>void;follow:(p:Person)=>void;rows:(t:Track[])=>React.ReactNode;convert:(t:CatalogTrack)=>Track}
+const cache=new Map<string,Data>()
+export default function Artists({person,following,suggestions,visit,back,follow,rows,convert}:Props){
+ const [data,set]=useState<Data>(),[error,fail]=useState(''),[release,open]=useState<RecordCard>(),[songs,update]=useState<Track[]>()
+ const key=person?.id||person?.name
+ useEffect(()=>{
+  if(!key||!person)return
+  let live=true
+  const saved=cache.get(key)
+  if(saved){set(saved);return}
+  invoke<Data>('music_artist',{id:person.id,name:person.name}).then(d=>{
+   if(cache.size>=20)cache.delete(cache.keys().next().value!)
+   cache.set(key,d);if(live)set(d)
+  }).catch(()=>{if(live)fail('No se pudo verificar este perfil.')})
+  return()=>{live=false}
+ },[key])
+ useEffect(()=>{
+  if(!release)return
+  let live=true;update(undefined)
+  invoke<CatalogTrack[]>('music_release',{id:release.id}).then(items=>{if(live)update(items.map(t=>convert({...t,cover:t.cover||release.photo,genre:release.name,artist:t.artist||data?.name||''})))})
+   .catch(()=>{if(live)update([])})
+  return()=>{live=false}
+ },[release])
+ function photo(a:Person){return a.photo?<img className="portrait" src={a.photo} loading="lazy" decoding="async" alt=""/>:<div className="portrait placeholder">{a.name?.slice(0,1)}</div>}
+ function cards(xs:Person[],marked=false){return <div className="grid people">{xs.map(a=><button className="card" key={a.id||a.name} onClick={()=>visit(a)}>{photo(a)}<b>{marked?'✓ ':''}{a.name}</b></button>)}</div>}
+ if(!person)return <><h1>Artistas</h1><h2>Artistas que sigues</h2>{following.length?cards(following,true):<p className="sub">Abre un perfil para seguirlo.</p>}<h2>Artistas recomendados</h2>{cards(suggestions)}</>
+ if(!data)return <><button className="pill" onClick={back}>Artistas</button><h1>{person.name}</h1><p>{error||'Buscando perfil…'}</p></>
+ if(data.choices)return <><button className="pill" onClick={back}>Artistas</button><h2>{data.choices.length?'Selecciona el perfil':'No se encontró un perfil verificado'}</h2>{cards(data.choices)}</>
+ if(release)return <><button className="pill" onClick={()=>open(undefined)}>‹ {data.name}</button><div className="collection"><img src={release.photo} width="140" alt=""/><h1>{release.name}</h1></div>{songs?rows(songs):'Buscando canciones…'}</>
+ const a={id:data.id,name:data.name||person.name,photo:data.photo||person.photo}
+ const marked=following.some(f=>f.id?f.id===a.id:f.name===a.name)
+ return <><button className="pill" onClick={back}>Artistas</button>
+ <div className="ban" style={data.banner?{backgroundImage:'url('+JSON.stringify(data.banner)+')',backgroundSize:'cover',backgroundPosition:'center'}:{}}/>
+ <div className="pf">{photo(a)}<h1>{a.name}</h1><button className={'pill '+(marked?'active':'')} onClick={()=>follow(a)}>{marked?'✓ Siguiendo':'Seguir'}</button></div>
+ {data.bio&&<details className="bio"><summary>Biografía</summary>{data.bio}</details>}
+ <h2>Canciones populares</h2>{rows(data.tracks.map(convert))}
+ {data.albums.length>0&&<h2>Discografía</h2>}
+ {[...new Set(data.albums.map(x=>x.kind))].map(k=><div key={k}><h2>{k}</h2><div className="shelf">{data.albums.filter(x=>x.kind===k).map(x=><button className="card" key={x.id} onClick={()=>open(x)}><img className="albumArt" src={x.photo} loading="lazy" alt=""/><b>{x.name}</b><small>{x.year}</small></button>)}</div></div>)}
+ {data.related.length>0&&<><h2>Artistas relacionados</h2>{cards(data.related)}</>}
+ </>
+}
