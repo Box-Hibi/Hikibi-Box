@@ -7,6 +7,7 @@ const key='hb-desktop-identity'
 function read(){try{return JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{return {}}}
 export default function Identity({p,social}:{p:Player,social:boolean}){
  const [d,set]=useState<Record<string,string>>(()=>({...read(),name:p.profile.name,photo:p.profile.photo}))
+ const [editing,setEditing]=useState(false)
  const change=(k:string,v:string)=>set(o=>({...o,[k]:v}))
  const [contact,setContact]=useState('')
  const [url,setUrl]=useState('')
@@ -21,7 +22,7 @@ export default function Identity({p,social}:{p:Player,social:boolean}){
  }
  if(social)return <Social/>;
  function field(k:string,ph:string){return <input className="txi" placeholder={ph} maxLength={k==='name'?32:200} required={k==='name'} value={d[k]||''} onChange={e=>change(k,e.target.value)}/>}
- function options(k:string,xs:string[][]){return <span className="opts">{xs.map(([v,t])=><button type="button" key={v} className={'pill '+((d[k]||'')===v?'active':'')} onClick={()=>change(k,v)}>{t}</button>)}</span>}
+ function options(k:string,xs:string[][]){return <span className="tiles">{xs.map(([v,t])=><button type="button" key={v} className={'tile '+((d[k]||'')===v?'on':'')} onClick={()=>change(k,v)}>{t}</button>)}</span>}
  function upload(k:string,t:string){return <label className="pill">{t}<input hidden type="file" accept="image/png,image/jpeg,image/webp" onChange={async e=>{
  const f=e.target.files?.[0];if(!f)return
  try{const img=await createImageBitmap(f),c=document.createElement('canvas'),scale=Math.min(1,(k==='photo'?480:1450)/img.width,1200/img.height)
@@ -30,9 +31,9 @@ export default function Identity({p,social}:{p:Player,social:boolean}){
  const image=(u:string)=>u?.startsWith('data:image/')?'url('+JSON.stringify(u)+') center/cover':undefined
  return <form onSubmit={e=>{e.preventDefault();if(!d.name.trim())return
  if(d.dc&&!valid(d.dc)){p.setMessage('Comprueba el enlace');return}
- try{const {name,photo,...more}=d;localStorage.setItem(key,JSON.stringify(more));p.saveProfile({name,photo});p.setMessage('Perfil guardado')}catch{p.setMessage('No se pudo guardar el perfil')}}}>
- <div className={'ban '+(d.fb||'')} style={{background:image(d.bn)}}/><div className="pf" style={{paddingLeft:36}}><div className={'avw '+(d.fa==='ring'?'fr-ring':'')}>{d.fa==='ears'&&<svg className="ears" viewBox="0 0 112 50"><path fill="#ddd" d="M5 48L8 0 42 18H70L104 0 107 48Z"/></svg>}<div className="cv" style={{background:image(d.photo)}}/></div><div><h1 style={{fontSize:30}}><span className={'nm '+(d.ns||'')}>{d.name||'Perfil'}</span>{d.bd&&<span className="bdg" dangerouslySetInnerHTML={{__html:I('flask')}}/>}</h1><span className="sub">{d.desc}</span><br/><span className="stt">{d.game&&'Jugando a '+d.game+' · '}{p.playing&&'Escuchando '+p.track?.title}</span></div>{valid(d.dc)&&<a href={d.dc} target="_blank" rel="noreferrer">Discord</a>}</div>
- <h2>Personalizar</h2><div className="set">
+ try{const {name,photo,...more}=d;localStorage.setItem(key,JSON.stringify(more));p.saveProfile({name,photo});p.setMessage('Perfil guardado');setEditing(false)}catch{p.setMessage('No se pudo guardar el perfil')}}}>
+ <div className={'ban '+(d.fb||'')} style={{background:image(d.bn)}}>{editing&&<div className="pc11-photo-overlay">{upload('bn','Cambiar banner')}</div>}</div><div className="pf" style={{paddingLeft:36}}><div className={'avw '+(d.fa==='ring'?'fr-ring':'')}>{d.fa==='ears'&&<svg className="ears" viewBox="0 0 112 50"><path fill="#ddd" d="M5 48L8 0 42 18H70L104 0 107 48Z"/></svg>}<div className="cv" style={{background:image(d.photo)}}/>{editing&&<div className="pc11-photo-overlay">{upload('photo','Cambiar foto')}</div>}</div><div><h1 style={{fontSize:30}}><span className={'nm '+(d.ns||'')}>{d.name||'Perfil'}</span>{d.bd&&<span className="bdg" dangerouslySetInnerHTML={{__html:I('flask')}}/>}</h1><span className="sub">{d.desc}</span><br/><span className="stt">{d.game&&'Jugando a '+d.game+' · '}{p.playing&&'Escuchando '+p.track?.title}</span></div>{valid(d.dc)&&<a href={d.dc} target="_blank" rel="noreferrer">Discord</a>}</div>
+ {!editing&&<button className="pill pc11-edit-profile" type="button" onClick={()=>setEditing(true)}>Editar perfil</button>}{editing&&<><div className="sec">Personalizar</div><div className="set">
  <div>Nombre y descripción<span className="opts">{field('name','Nombre')}{field('desc','Descripción')}</span></div>
 
  <div>Estado{field('game','Juego actual')}</div>
@@ -41,5 +42,5 @@ export default function Identity({p,social}:{p:Player,social:boolean}){
  <div>Marco de banner{options('fb',[['','Ninguno'],['fr-glow','Resplandor'],['fr-dbl','Doble borde']])}</div>
  <div>Estilo del nombre{options('ns',[['','Normal'],['gold','Oro'],['neon','Neón'],['aura','Aurora']])}</div>
  <div>Insignia de beta tester{options('bd',[['1','Visible'],['','Oculta']])}</div></div>
- <h2>Cuenta</h2><AuthAccount/><h2>Conexiones</h2><div className="set"><div>Discord{field('dc','https://discord.gg/…')}</div></div><button className="btn tabs">Guardar perfil</button></form>
+ <div className="sec">Cuenta</div><AuthAccount/><h2>Conexiones</h2><div className="set"><div>Discord{field('dc','https://discord.gg/…')}</div></div><div className="pc11-edit-actions"><button type="button" className="pill" onClick={()=>{set({...read(),name:p.profile.name,photo:p.profile.photo});setEditing(false)}}>Cancelar</button><button className="btn">Guardar perfil</button></div></>}</form>
 }

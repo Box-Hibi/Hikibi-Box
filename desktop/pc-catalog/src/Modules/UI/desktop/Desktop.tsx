@@ -51,6 +51,8 @@ export default function Desktop(){
  const [sel,setSel]=useState<Track[]>([]),[name,setName]=useState(''),[editing,setEditing]=useState('')
  const alerts=true
  const [notices,notify]=useSaved<string[]>('hb-notifications',[])
+ const [readNotices,markNotices]=useSaved<string[]>('hb-pc11-notices-read',[])
+ const [noticeDetail,setNoticeDetail]=useState('')
  const [welcome,setWelcome]=useState(false)
  const [inLyrics,setInLyrics]=useState(false)
  const [request,bump]=useState(0)
@@ -81,7 +83,7 @@ export default function Desktop(){
   if(!q.trim()){go('inicio');return}
   bump(i=>i+1);setQuery(q.trim());go('buscar',q)
  }
- function artist(a:string,id='',photo?:string){if(p.expanded)p.closeExpanded();setPerson({id,name:a,photo});go('artista',a)}
+ function artist(a:string,id='',photo?:string){if(api.current.expanded)void api.current.closeExpanded();document.body.classList.remove('mini');el('imm').classList.remove('open');setPerson({id,name:a,photo});go('artista',a)}
  function artistList(t:Track){const names=t.credits?.length?t.credits:t.artists?.length?t.artists.map(name=>({name,id:''})):t.artist.split(/\s*(?:,|;| feat\. | ft\. | x )\s*/i).filter(Boolean).map(name=>({name,id:''}));return [...new Map(names.map(a=>[a.name,a])).values()]}
  function chooseArtist(t:Track){const xs=artistList(t);if(xs.length===1)artist(xs[0].name,xs[0].id);else{setArtistChoices(xs);setPopup('artists')}}
  function follow(a:Person){
@@ -192,7 +194,7 @@ export default function Desktop(){
   const img=profile.photo
   el('av').textContent=img?'':profile.name.slice(0,1).toUpperCase()||'H'
   el('av').style.backgroundImage=img?'url('+JSON.stringify(img)+')':''
-  el('bell').querySelector('i')!.hidden=!notices.length
+  el('bell').querySelector('i')!.hidden=!notices.some(n=>!readNotices.includes(n))
   el('gear').classList.toggle('on',page==='ajustes')
   document.body.classList.toggle('pc-settings-open',page==='ajustes'||p.settings)
   el('np').classList.toggle('open',popup==='bell')
@@ -200,9 +202,10 @@ export default function Desktop(){
   el('mn').classList.toggle('open',popup==='menu')
   el('imm').classList.toggle('open',p.expanded)
   el('imm').dataset.m=mode
+  el('imm').dataset.lyricPosition=preferences.videoLyricsPosition
   el('imm').querySelectorAll<HTMLElement>('[data-a=mode]').forEach(b=>b.classList.toggle('on',b.dataset.v===mode))
   document.body.classList.toggle('selm',!!sel.length)
- },[profile,notices,page,popup,p.queueOpen,p.expanded,mode,sel,p.settings])
+ },[profile,notices,readNotices,page,popup,p.queueOpen,p.expanded,mode,sel,p.settings,preferences.videoLyricsPosition])
  useLayoutEffect(()=>{
   Array.from(el('view').children).forEach((e,i)=>(e as HTMLElement).style.setProperty('--i',String(i)))
   reveal()
@@ -370,7 +373,8 @@ export default function Desktop(){
  {portal('view',content)}
  {portal('wel',needsName&&<form className="wb" onSubmit={e=>{e.preventDefault();const n=welcomeName.trim();if(n.length>=3)p.saveProfile({name:n,photo:profile.photo||''})}}><img className="lg2" src="/branding/logo-espiral-blanco-transparente.png" alt=""/><h1>Bienvenido a HiKibi <span className="pl">Box</span></h1><p className="sub">Tu música. Tu espacio.</p><input aria-label="Nombre de usuario" value={welcomeName} onChange={e=>setWelcomeName(e.target.value)} required minLength={3} maxLength={32} placeholder="Nombre de usuario"/><button className="btn" disabled={welcomeName.trim().length<3}>Continuar sin cuenta</button><AuthAccount/></form>)}
 
- {portal('np',popup==='bell'&&<><div className="between"><b>Notificaciones</b>{ib('checks','Limpiar',()=>notify([]))}</div>{notices.length?notices.map((n,i)=><p key={i}>{n}</p>):<p>Sin avisos pendientes</p>}{pill('Novedades',()=>{setPopup('');window.dispatchEvent(new Event('hb-notifications'))})}</>)}
+ {portal('np',popup==='bell'&&<><header className="pc11-notice-head"><span>Notificaciones <em>{notices.filter(n=>!readNotices.includes(n)).length}</em></span><span>{ib('checks','Marcar todo como leído',()=>markNotices(notices))}{ib('trash','Borrar todo',()=>{notify([]);markNotices([])})}</span></header>{notices.length?notices.map(n=><div key={n} className={'nb2 '+(readNotices.includes(n)?'rd':'')}><button className="pc11-notice-main" onClick={()=>{markNotices(xs=>[...new Set([...xs,n])]);setNoticeDetail(n);setPopup('')}}><span className="ni">{icon('bell')}</span><span className="nt"><b>{n}</b></span></button><span className="na">{!readNotices.includes(n)&&ib('ok','Marcar como leída',()=>markNotices(xs=>[...xs,n]))}{ib('x','Borrar',()=>notify(xs=>xs.filter(x=>x!==n)))}</span></div>):<div className="em">Todo al día</div>}{pill('Novedades',()=>{setPopup('');window.dispatchEvent(new Event('hb-notifications'))})}</>)}
+ {noticeDetail&&<SessionDialog title="Notificación" onClose={()=>setNoticeDetail('')}><div className="ntd"><div className="ntc">{icon('bell')}</div><p className="bubble">{noticeDetail}</p><div className="ntb">{pill('Borrar',()=>{notify(xs=>xs.filter(x=>x!==noticeDetail));setNoticeDetail('')})}{pill('Cerrar',()=>setNoticeDetail(''))}</div></div></SessionDialog>}
  {portal('mn',popup==='menu'&&target&&<>
   {!playerMenu&&action('next','Reproducir a continuación',()=>{p.remember(target);p.setUpNext(xs=>[target.id,...xs])})}
   {playerMenu?action('que','Fila de reproducción',()=>p.setQueueOpen(true)):action('que','Añadir a la fila',()=>p.songActions.onQueue(target))}
