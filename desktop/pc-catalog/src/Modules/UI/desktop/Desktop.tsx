@@ -12,7 +12,9 @@ import {recommendations,moveItem} from '../musicTaste'
 import SessionDialog from '../SessionDialog'
 import {I,NM,T,intro,spin,swap,reveal} from './shell'
 import {fonts} from '../typography'
+import {artistIdentity,mergeArtists} from './Artists'
 import type {Person} from './Artists'
+import './pc09.css'
 import './layout.css'
 import './chibi.css'
 import './mixes.css'
@@ -83,11 +85,10 @@ export default function Desktop(){
  function artistList(t:Track){const names=t.credits?.length?t.credits:t.artists?.length?t.artists.map(name=>({name,id:''})):t.artist.split(/\s*(?:,|;| feat\. | ft\. | x )\s*/i).filter(Boolean).map(name=>({name,id:''}));return [...new Map(names.map(a=>[a.name,a])).values()]}
  function chooseArtist(t:Track){const xs=artistList(t);if(xs.length===1)artist(xs[0].name,xs[0].id);else{setArtistChoices(xs);setPopup('artists')}}
  function follow(a:Person){
-  const match=followed.some(x=>x.id===a.id)
-  const legacy=taste.artists.includes(a.name)&&!followed.some(x=>x.name===a.name)
-  const next=match?followed.filter(x=>x.id!==a.id):legacy?followed:[...followed,a]
+  const match=followed.some(x=>artistIdentity(x)===artistIdentity(a))||taste.artists.some(x=>artistIdentity({name:x,id:''})===artistIdentity(a))
+  const next=match?followed.filter(x=>artistIdentity(x)!==artistIdentity(a)):mergeArtists([...followed,a])
   storeFollowed(next)
-  p.setTaste(t=>({...t,artists:[...new Set([...t.artists.filter(x=>x!==a.name),...next.map(x=>x.name)])]}))
+  p.setTaste(t=>({...t,artists:[...new Set([...t.artists.filter(x=>artistIdentity({name:x,id:''})!==artistIdentity(a)),...next.map(x=>x.name)])]}))
  }
  function play(t?:Track){
   if(!t){if(queue.length||taste.artists.length)p.startSession();else input.focus();return}
@@ -216,11 +217,11 @@ export default function Desktop(){
   const video=el('video-source') as HTMLAnchorElement
   video.hidden=!track?.catalogId?.startsWith('yt:')
   if(!video.hidden)video.href='https://www.youtube.com/watch?v='+track?.catalogId?.slice(3)
-  each('title',e=>e.textContent=track?.title||'HiKibi Box')
-  each('artist',e=>{e.textContent=track?.artist||'Elige una canción';if(track&&e.closest('#imm')){e.dataset.a='artc';e.classList.add('lnk')}})
-  each('cv',e=>e.style.background=track?.cover?'url('+JSON.stringify(track.cover)+') center/contain no-repeat':'')
+  each('title',e=>{const title=track?.title||'HiKibi Box';if(e.textContent!==title)e.textContent=title})
+  each('artist',e=>{const artist=track?.artist||'Elige una canción';if(e.textContent!==artist)e.textContent=artist;if(track&&e.closest('#imm')){e.dataset.a='artc';e.classList.add('lnk')}})
+  each('cv',e=>{const source=track?.cover||'';if(e.dataset.coverSource!==source){e.dataset.coverSource=source;e.style.background=source?'url('+JSON.stringify(source)+') center/contain no-repeat':''}})
   document.documentElement.style.setProperty('--h',String(currentId.split('').reduce((a,c)=>a+c.charCodeAt(0),0)%360))
- },[track])
+ },[track?.title,track?.artist,track?.cover,track?.catalogId,currentId])
  useEffect(()=>{
   document.body.classList.toggle('pl-on',p.playing&&!status)
   each('pp',e=>{e.dataset.s=status?'load':p.playing?'pause':'play';e.innerHTML=status?spin():I(p.playing?'pause':'play',1);e.ariaLabel=status?'Cargando':p.playing?'Pausar':'Reproducir'})
@@ -300,11 +301,11 @@ export default function Desktop(){
   const home=list([...picks.today,...discover.filter(t=>!taste.excluded.includes(t.id))])
   switch(page){
    case 'inicio':return <>
-    <div className="hero"><img className="big hero-chibi" src="/branding/logo-espiral-blanco-transparente.png" alt="" draggable={false}/>
+    {preferences.showDiscovery&&<div className="hero"><img className="big hero-chibi" src="/branding/logo-espiral-blanco-transparente.png" alt="" draggable={false}/>
      <h1>Atrévete a descubrir</h1><p className="sub">Tu música, tus letras. Un universo sonoro por descubrir.</p>
      <button className="btn" onClick={()=>mix(home,true)}>{icon('shuf')}Sorpréndeme</button>
-    </div>
-    <Suspense><Mixes songs={home} taste={taste} name={profile.name} onPlay={ids=>mix(ids.flatMap(id=>home.filter(t=>t.id===id)))}/></Suspense>
+    </div>}
+    {preferences.showMixes&&<Suspense><Mixes songs={home} taste={taste} name={profile.name} onPlay={ids=>mix(ids.flatMap(id=>home.filter(t=>t.id===id)))}/></Suspense>}
     {shelf('Recomendados para ti',home)}{shelf('Escuchado recientemente',picks.recent)}{shelf('Populares ahora',discover)}
     {shelf('Descubre algo nuevo',picks.fresh.length?picks.fresh:discover.slice(4))}{shelf('Para concentrarte',picks.mixes[2]?.length?picks.mixes[2]:discover.slice(2))}
     {shelf('Más escuchadas',picks.most)}{shelf('Marcadores rápidos',picks.bookmarks)}
@@ -329,7 +330,7 @@ export default function Desktop(){
      </div></div>{rows(tracks)}</>
    case 'descargas':return <><h1>Descargas</h1><p className="sub tabs">{queue.filter(t=>downloads[t.id]==='done').length} canciones disponibles sin conexión</p>{shelf("Descargas recomendadas",home.filter(t=>!downloads[t.id]))}{rows([...queue].sort((a,b)=>Number(!!downloads[b.id])-Number(!!downloads[a.id])))}</>
    case 'artistas':case 'artista':{
-    const following=[...followed.filter(x=>taste.artists.includes(x.name)),...taste.artists.filter(x=>!followed.some(a=>a.name===x)).map(name=>({name,id:''}))]
+    const following=mergeArtists([...taste.artists.map(name=>({name,id:''})),...followed])
     const pool=[...queue,...discover,...results].flatMap(t=>t.credits||[])
     const suggestions=[...new Map(pool.filter(x=>!following.some(f=>f.id?f.id===x.id:f.name===x.name)).map(x=>[x.id,x])).values()]
     for(const name of artists)if(!pool.some(x=>x.name===name)&&!taste.artists.includes(name))suggestions.push({name,id:''})

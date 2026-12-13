@@ -21,7 +21,7 @@ const listeners = new Set<(value: AuthState) => void>();
 function update(patch: Partial<AuthState>) {state = {...state,...patch}; listeners.forEach(listener=>listener(state));}
 async function initialize() {
   try {
-    const config = authConfig(import.meta.env.VITE_SUPABASE_URL, import.meta.env.VITE_SUPABASE_ANON_KEY);
+    const config = authConfig(import.meta.env.VITE_SUPABASE_URL || 'https://ivufyihuwjnmvhundypc.supabase.co', import.meta.env.VITE_SUPABASE_ANON_KEY || 'sb_publishable_DDk9Wyk6Etaqg2CZocCYcg_zCBGnLFC');
     if (!config || !isTauri()) {update({ready:true}); return;}
     const previousProject = await storage.getItem('hikibibox-auth-project');
     if (previousProject !== config.url) {
