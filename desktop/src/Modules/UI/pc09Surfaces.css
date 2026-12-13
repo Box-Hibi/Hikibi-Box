@@ -1,0 +1,31 @@
+/* PC 09: visual tokens adapted from the supplied HTML prototype.
+   Scoped to settings, notifications and social/profile surfaces; no player changes. */
+.vax:not(.light) :is(.settings-window,.notification-menu,.social-workspace,.profile-dialog){--pc9-panel:#101010;--pc9-line:rgba(255,255,255,.09);--pc9-text:#f4f4f2;--pc9-muted:#a1a1a1;}
+.vax:not(.light) .settings-window{background:rgba(14,14,14,.94);border:1px solid var(--pc9-line);border-radius:24px;backdrop-filter:blur(24px);color:var(--pc9-text);--text:var(--pc9-text);--muted:var(--pc9-muted);--line:var(--pc9-line);grid-template-rows:minmax(0,1fr);}
+.vax .settings-window>nav{min-height:0;overflow-y:auto;gap:6px;padding:16px 12px;}
+.vax .settings-window>nav button{border-radius:13px;transition:background .25s,color .25s;}
+.vax .settings-body{padding:clamp(18px,3vw,36px);min-width:0;}
+.vax .settings-body h2{font-size:clamp(22px,3vw,32px);font-weight:600;letter-spacing:-.045em;}
+.vax .settings-group{border-radius:22px;overflow:hidden;}
+.vax .setting-row,.vax .settings-theme-row{padding:16px 20px!important;}
+.vax .setting-row small,.vax .settings-theme-row small{line-height:1.55;}
+.vax:not(.light) .settings-group{border-color:var(--pc9-line);background:rgba(255,255,255,.025);}
+.vax:not(.light) .notification-menu{background:rgba(14,14,14,.96);border:1px solid var(--pc9-line);color:var(--pc9-text);backdrop-filter:blur(24px);}
+.vax .notification-menu{border-radius:20px;box-shadow:0 20px 50px #0006;}
+.vax .notice-list{padding:6px;gap:8px;}
+.vax .notice-tabs button,.vax .notice-actions button,.vax .notice-pill{border-radius:99px;}
+.vax .notice-copy{min-width:0;overflow-wrap:anywhere;}
+.vax .social-workspace{max-width:1180px;padding:4px clamp(12px,2vw,28px) 24px;}
+.vax .social-heading h1{font-size:clamp(28px,4vw,48px);letter-spacing:-.045em;font-weight:600;line-height:1.05;}
+.vax .social-tabs{border-radius:24px;padding:6px;gap:6px;}
+.vax .social-tabs button{border-radius:99px;}
+.vax :is(.social-card,.social-account,.social-person,.social-messages,.hb-activity-section,.social-editor,.profile-dialog){border-radius:24px;}
+.vax .social-banner{height:200px;border-radius:24px 24px 0 0;}
+.vax .social-card-body{padding-inline:28px;}
+.vax .social-avatar{width:104px;height:104px;flex-basis:104px;}
+.vax .social-profile-actions button,.vax .social-actions button,.vax .social-primary{border-radius:99px;}
+.vax:not(.light) :is(.social-card,.social-account,.social-person,.social-messages,.hb-activity-section,.social-tabs){background:var(--pc9-panel);border-color:var(--pc9-line);}
+.vax :is(.social-search,.profile-field) input{border-radius:99px;}
+.vax .profile-editor-tabs button{border-radius:99px;}
+@media(max-width:700px){.vax .settings-window{grid-template-columns:minmax(125px,32%) minmax(0,1fr)}.vax .settings-body{padding:14px}.vax .setting-row{flex-wrap:wrap}.vax .social-card-body{padding-inline:14px}}
+@media(prefers-reduced-motion:reduce){.vax :is(.settings-window,.notification-menu,.social-workspace,.profile-dialog) *{transition-duration:0s!important;animation-duration:0s!important}}
