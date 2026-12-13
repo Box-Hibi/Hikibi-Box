@@ -49,7 +49,7 @@ import './studio.css';
 import './library.css';
 import './desktopPolish.css';import './sessions.css';import './collections.css';
 import {artistKey,uniqueArtists} from './musicTaste';
-import PersonalMixes from './PersonalMixes';import ArtistPanel,{artistPicture} from './ArtistPanel';import {shuffled,restoreOrder,durationLabel,relatedSongs,songIdentity} from './collectionModel';
+import PersonalMixes from './PersonalMixes';import ArtistPanel,{artistPicture,useArtistPhotos} from './ArtistPanel';import {shuffled,restoreOrder,durationLabel,relatedSongs,songIdentity} from './collectionModel';
 import SessionDialog from './SessionDialog';import PlaylistImport from './PlaylistImport';import ReleaseNotice from './ReleaseNotice';
 import {readTaste,recordListen,recommendations,moveItem} from './musicTaste';import type {SongActions} from './TrackActions';
 import LibraryPanel, { readSongs, readPlaylists, saveSongs } from './LibraryPanel';
@@ -126,6 +126,7 @@ export default function PlayerControls() {
   const [shuffle, setShuffle] = useState(false);
   const [favorites, setFavorites] = useState<string[]>(() => { const value = saved<unknown>('jv-favorites', []); return Array.isArray(value) ? value.filter((x): x is string => typeof x === 'string') : []; });
   const [view, setView] = useState('discover');const [online,setOnline]=useState(navigator.onLine);useEffect(()=>{const update=()=>setOnline(navigator.onLine);window.addEventListener('online',update);window.addEventListener('offline',update);return()=>{window.removeEventListener('online',update);window.removeEventListener('offline',update);};},[]);
+  useArtistPhotos(taste.artists,online);
   const [font, setFont] = useState<FontChoice>(() => validFont(saved('hb-font', 'outfit')));
   const [lyricsFont, setLyricsFont] = useState<FontChoice>(() => validFont(saved('hb-lyrics-font', 'outfit')));
   const [starting, setStarting] = useState(true);
