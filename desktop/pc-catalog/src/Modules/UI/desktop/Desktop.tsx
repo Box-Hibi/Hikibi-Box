@@ -1,3 +1,5 @@
+import AuthAccount from '../../../auth/AuthAccount';
+import {useAuth} from '../../../auth/AuthProvider';
 import {bestCover} from '../coverQuality';
 import {useAmbientCover} from './ambientCover';
 import {lazy,Suspense,useEffect,useMemo,useRef,useState,useLayoutEffect} from 'react'
@@ -35,6 +37,7 @@ function useSaved<T,>(key:string,value:T){
 }
 export default function Desktop(){
  const p=usePlayer()
+ const auth=useAuth()
  const {track,queue,currentId,profile,preferences,taste,playlists,favorites}=p
  useAmbientCover(track?.cover,p.expanded)
  const [page,setPage]=useState('inicio'),[tab,setTab]=useState('pl'),[detail,setDetail]=useState(''),[mode,setMode]=useState('cover')
@@ -342,6 +345,7 @@ export default function Desktop(){
  const content=useMemo(view,[page,tab,detail,results,query,busy,error,discover,currentId,queue,sel,downloads,favorites,taste,playlists,profile,alerts,p.motion,p.playing,preferences,inLyrics,descriptions,person,followed])
  const [welcomeName,setWelcomeName]=useState('')
  const needsName=welcome&&(!profile.name.trim()||profile.name==='Invitado')
+ useEffect(()=>{if(auth.session&&(!profile.name.trim()||profile.name==='Invitado')){const u=auth.session.user;const name=String(u.user_metadata?.full_name||u.user_metadata?.name||u.email?.split('@')[0]||'').trim().slice(0,32);if(name.length>=3)p.saveProfile({name,photo:profile.photo||''})}},[auth.session,profile.name])
  useEffect(()=>{el('wel').classList.toggle('on',needsName)},[needsName])
  useEffect(()=>{
   el('mn').style.left=pos[0]+'px';el('mn').style.top=pos[1]+'px'
@@ -358,7 +362,7 @@ export default function Desktop(){
  }}/></Suspense>}
  {portal('nav',Object.keys(T).map(k=><button key={k} className={'nb '+(k===page||(page==='artista'&&k==='artistas')||(['playlist','album','favoritos','importar'].includes(page)&&k==='biblioteca')?'on':'')} data-a="go" data-v={k} title={NM[k]} aria-label={NM[k]}>{icon(T[k])}<span>{NM[k]}</span></button>))}
  {portal('view',content)}
- {portal('wel',needsName&&<form className="wb" onSubmit={e=>{e.preventDefault();const n=welcomeName.trim();if(n.length>=3)p.saveProfile({name:n,photo:profile.photo||''})}}><img className="lg2" src="/branding/chibi.png" alt=""/><h1>Bienvenido a HiKibi <span className="pl">Box</span></h1><p className="sub">Tu música. Tu espacio.</p><input aria-label="Nombre de usuario" value={welcomeName} onChange={e=>setWelcomeName(e.target.value)} required minLength={3} maxLength={32} placeholder="Nombre de usuario"/><button className="btn" disabled={welcomeName.trim().length<3}>Continuar sin cuenta</button></form>)}
+ {portal('wel',needsName&&<form className="wb" onSubmit={e=>{e.preventDefault();const n=welcomeName.trim();if(n.length>=3)p.saveProfile({name:n,photo:profile.photo||''})}}><img className="lg2" src="/branding/chibi.png" alt=""/><h1>Bienvenido a HiKibi <span className="pl">Box</span></h1><p className="sub">Tu música. Tu espacio.</p><input aria-label="Nombre de usuario" value={welcomeName} onChange={e=>setWelcomeName(e.target.value)} required minLength={3} maxLength={32} placeholder="Nombre de usuario"/><button className="btn" disabled={welcomeName.trim().length<3}>Continuar sin cuenta</button><AuthAccount/></form>)}
 
  {portal('np',popup==='bell'&&<><div className="between"><b>Notificaciones</b>{ib('checks','Limpiar',()=>notify([]))}</div>{notices.length?notices.map((n,i)=><p key={i}>{n}</p>):<p>Sin avisos pendientes</p>}{pill('Novedades',()=>{setPopup('');window.dispatchEvent(new Event('hb-notifications'))})}</>)}
  {portal('mn',popup==='menu'&&target&&<>

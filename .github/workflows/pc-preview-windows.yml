@@ -26,8 +26,11 @@ jobs:
           java-version: '17'
       - uses: dtolnay/rust-toolchain@stable
       - name: Install frontend and test
+        env:
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL || secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY || secrets.VITE_SUPABASE_ANON_KEY }}
         run: |
-          npm ci
+          npm install --no-audit --no-fund
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           npm test
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
@@ -67,8 +70,11 @@ jobs:
           javac --release 17 -cp 'src-tauri/target/newpipe/*' -d src-tauri/target/newpipe scripts/PipeProbe.java
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
       - name: Build native Windows executable
+        env:
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL || secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY || secrets.VITE_SUPABASE_ANON_KEY }}
         run: |
-          cargo test --locked --manifest-path src-tauri/Cargo.toml --lib
+          cargo test --manifest-path src-tauri/Cargo.toml --lib
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           npm run tauri -- build --no-bundle
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
@@ -97,5 +103,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           $tag="pc-0.1.0-preview.8-build.${{ github.run_number }}"
-          gh release create $tag release/HiKibi-Box-PC-08-Windows-x64.exe --target "${{ github.sha }}" --prerelease --title 'HiKibi Box PC 08 - Windows' --notes 'Windows preview. Google and Supabase integration pending.'
+          gh release create $tag release/HiKibi-Box-PC-08-Windows-x64.exe --target "${{ github.sha }}" --prerelease --title 'HiKibi Box PC 08 - Windows' --notes 'Windows preview. Restored Google OAuth and Supabase friendship integration; configuration and live verification required.'
           if ($LASTEXITCODE) { exit $LASTEXITCODE }

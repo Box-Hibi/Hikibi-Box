@@ -22,7 +22,9 @@
     "@tauri-apps/plugin-updater": "^2.14.1",
     "hls.js": "^1.7.4",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "@supabase/supabase-js": "^2.120.0",
+    "@tauri-apps/plugin-deep-link": "^2.6.3"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.1",

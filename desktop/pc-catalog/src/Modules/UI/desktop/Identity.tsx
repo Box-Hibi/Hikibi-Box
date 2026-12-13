@@ -1,3 +1,5 @@
+import AuthAccount from '../../../auth/AuthAccount';
+import Social from './Social';
 import {useState} from 'react'
 import type {Player} from './Desktop'
 import {I} from './shell'
@@ -17,12 +19,7 @@ export default function Identity({p,social}:{p:Player,social:boolean}){
   const text=t.title+' · '+t.artist+(t.catalogId?.startsWith('yt:')?' https://youtu.be/'+t.catalogId.slice(3):'')
   try{await navigator.clipboard.writeText(text);p.setMessage('Canción copiada para compartir')}catch{p.setMessage('No se pudo copiar')}
  }
- if(social)return <><h1>Social</h1><p className="sub tabs">Amigos, mensajes y música compartida</p>
- <div className="set">{contacts.map((x,i)=><div key={i}><a href={x.url} target="_blank" rel="noreferrer">{x.name}</a><button onClick={()=>persist(contacts.filter(c=>c!==x))}>Quitar</button></div>)}
- <div><span>{p.track?.title||'Elige una canción'}<small>{p.track?.artist}</small></span><button className="pill" disabled={!p.track} onClick={share}>Copiar para compartir</button></div></div>
- <h2>Añadir contacto</h2><form className="opts" onSubmit={e=>{e.preventDefault();if(!valid(url)){p.setMessage('Usa un enlace de Discord');return}persist([...contacts,{name:contact,url}]);setContact('');setUrl('')}}>
- <input className="txi" required placeholder="Nombre" value={contact} onChange={e=>setContact(e.target.value)}/><input className="txi" required type="url" placeholder="Enlace de contacto" value={url} onChange={e=>setUrl(e.target.value)}/><button className="pill">Añadir</button></form>
- </>
+ if(social)return <Social/>;
  function field(k:string,ph:string){return <input className="txi" placeholder={ph} maxLength={k==='name'?32:200} required={k==='name'} value={d[k]||''} onChange={e=>change(k,e.target.value)}/>}
  function options(k:string,xs:string[][]){return <span className="opts">{xs.map(([v,t])=><button type="button" key={v} className={'pill '+((d[k]||'')===v?'active':'')} onClick={()=>change(k,v)}>{t}</button>)}</span>}
  function upload(k:string,t:string){return <label className="pill">{t}<input hidden type="file" accept="image/png,image/jpeg,image/webp" onChange={async e=>{
@@ -44,5 +41,5 @@ export default function Identity({p,social}:{p:Player,social:boolean}){
  <div>Marco de banner{options('fb',[['','Ninguno'],['fr-glow','Resplandor'],['fr-dbl','Doble borde']])}</div>
  <div>Estilo del nombre{options('ns',[['','Normal'],['gold','Oro'],['neon','Neón'],['aura','Aurora']])}</div>
  <div>Insignia de beta tester{options('bd',[['1','Visible'],['','Oculta']])}</div></div>
- <h2>Conexiones</h2><div className="set"><div>Discord{field('dc','https://discord.gg/…')}</div></div><button className="btn tabs">Guardar perfil</button></form>
+ <h2>Cuenta</h2><AuthAccount/><h2>Conexiones</h2><div className="set"><div>Discord{field('dc','https://discord.gg/…')}</div></div><button className="btn tabs">Guardar perfil</button></form>
 }

@@ -9,6 +9,9 @@ Page instfiles
 Section
   SetOutPath "$INSTDIR"
   File /r "..\release\integral-07\*.*"
+  WriteRegStr HKCU "Software\Classes\hikibibox" "" "URL:HiKibi Box"
+  WriteRegStr HKCU "Software\Classes\hikibibox" "URL Protocol" ""
+  WriteRegStr HKCU "Software\Classes\hikibibox\shell\open\command" "" '$\"$INSTDIR\hikibibox.exe$\" $\"%1$\"'
   CreateShortcut "$DESKTOP\HiKibi Box PC 07.lnk" "$INSTDIR\hikibibox.exe"
   CreateShortcut "$SMPROGRAMS\HiKibi Box PC 07.lnk" "$INSTDIR\hikibibox.exe"
 SectionEnd
