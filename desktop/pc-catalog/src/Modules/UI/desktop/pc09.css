@@ -1,2 +1,11 @@
 /* PC09 scoped surface refresh */
 .settings-window{border-radius:24px!important;background:var(--panel,#111)!important;box-shadow:0 24px 80px #0006}.settings-window>nav{overflow:auto;gap:8px}.settings-window>nav button,.settings-group{border-radius:18px!important}.settings-body{padding:clamp(18px,3vw,36px)!important}.settings-body h2{font-size:28px;letter-spacing:-.035em}.setting-row{min-height:56px}.social-person{border-radius:20px;padding:16px;display:flex;align-items:center;gap:14px;border:1px solid #8883;margin-block:8px}.social-person img{width:48px;height:48px;object-fit:cover;border-radius:50%}.social-person span{flex:1;min-width:0}.social-person small{display:block}.pf{gap:18px}.ban{border-radius:24px!important}.set{border-radius:20px}.set>div{padding:16px}.pill,.btn{transition:background .2s,opacity .2s}.pc9-notice{padding:12px;border:1px solid #8883;border-radius:14px;margin:8px 0;overflow-wrap:anywhere}@media(prefers-reduced-motion:reduce){.settings-window *{transition:none!important}}
+
+/* Artwork has no decorative frame. Video fills the entire native fullscreen stage. */
+#view .cv,#dock .cv,#mini .cv,#imm .pc .cv{border:0!important;box-shadow:none!important;padding:0!important;background-color:transparent}
+#view .cv:has(img)::after,#dock .cv[data-cover-source]:not([data-cover-source=""])::after,#mini .cv[data-cover-source]:not([data-cover-source=""])::after,#imm .pc .cv[data-cover-source]:not([data-cover-source=""])::after{display:none!important}
+#view .cv img{object-fit:cover!important}
+#imm[data-m=video]{padding:0!important;background:#000!important}
+#imm[data-m=video] .stage,#imm[data-m=video] .pv,#video-player{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-height:none!important;margin:0!important;padding:0!important}
+#video-player video{width:100%;height:100%;object-fit:contain;background:black}
+#imm[data-m=video] #ly{width:min(42%,620px);background:linear-gradient(90deg,transparent,#000b 35%,#000 95%);pointer-events:auto}

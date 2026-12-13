@@ -30,7 +30,7 @@ fn col(v:&Value,n:usize)->&Value{&v["flexColumns"][n]["musicResponsiveListItemFl
 fn song(v:&Value)->Option<Value>{
  let id=v.pointer("/playlistItemData/videoId").or_else(||v.pointer("/overlay/musicItemThumbnailOverlayRenderer/content/musicPlayButtonRenderer/playNavigationEndpoint/watchEndpoint/videoId"))?.as_str()?;
  if !crate::music::valid_id(id){return None}
- let title=text(col(v,0));if title.is_empty(){return None}
+ let mut title=text(col(v,0));for suffix in [" (official", " [official", " (video oficial", " [video oficial", " (visualizer", " [visualizer", " (visualizador", " [visualizador", " - video oficial", " - official video", " - visualizer", " - visualizador"] {if let Some(i)=title.to_lowercase().find(suffix){if title.is_char_boundary(i){title.truncate(i);}}}let title=title.trim().to_owned();if title.is_empty(){return None}
  let mut people=vec![];let mut album=String::new();let mut album_id="";let mut seconds=0;
  for section in ["flexColumns","fixedColumns"]{
  for run in find(&v[section],"runs").iter().skip(if section=="flexColumns"{1}else{0}).filter_map(|a|a.as_array()).flatten(){

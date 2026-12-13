@@ -357,7 +357,7 @@ export default function Desktop(){
 
  return <>
  {p.mediaNodes}
- {mode==='video'&&p.expanded&&portal('video-player',<VideoPanel key={currentId} track={track} playing={p.playing} clock={()=>p.audio.current?.currentTime||0}/>)}
+ {mode==='video'&&p.expanded&&portal('video-player',<VideoPanel key={currentId} track={track} playing={p.playing} clock={()=>p.audio.current?.currentTime??p.time}/>)}
  {miniLyrics&&portal('mini-lyrics',<span>{activeLine?.text||'Sin letra sincronizada'}</span>)}
  {p.playing&&track&&activeLine?.text&&portal('live-lyric',<span key={activeLine.time}>{activeLine.text}</span>)}
  {importReady&&<Suspense><ImportJob open={p.importOpen} provider={preferences.provider} onClose={()=>p.setImportOpen(false)} onOpen={()=>p.setImportOpen(true)} onSave={(name,items)=>{
