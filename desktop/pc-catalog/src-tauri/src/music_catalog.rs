@@ -82,7 +82,7 @@ pub async fn music_artist(name:String,id:String)->Result<Value,String>{
  }}
  let mut bio=text(&header["description"]);
  if bio.is_empty(){bio=verified_bio(key).await.unwrap_or_default()}
- Ok(json!({"id":key,"name":text(&header["title"]),"bio":bio,"photo":photo,"banner":image(&header["thumbnail"],true),"tracks":songs(&data),"albums":albums,"related":related}))
+ Ok(json!({"id":key,"name":text(&header["title"]),"bio":bio,"photo":photo,"banner":image(&header["thumbnail"],true).or_else(||image(&header["foregroundThumbnail"],true)),"tracks":songs(&data),"albums":albums,"related":related}))
 }
 // Only use external biographies linked to this exact channel by MusicBrainz.
 async fn verified_bio(id:&str)->Option<String>{

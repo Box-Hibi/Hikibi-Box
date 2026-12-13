@@ -11,6 +11,7 @@ export default function Artists({person,following,suggestions,visit,back,follow,
  const [data,set]=useState<Data>(),[error,fail]=useState(''),[release,open]=useState<RecordCard>(),[songs,update]=useState<Track[]>()
  const key=person?.id||person?.name
  useEffect(()=>{
+  set(undefined);fail('');open(undefined);update(undefined);
   if(!key||!person)return
   let live=true
   const saved=cache.get(key)
@@ -28,16 +29,16 @@ export default function Artists({person,following,suggestions,visit,back,follow,
    .catch(()=>{if(live)update([])})
   return()=>{live=false}
  },[release])
- function photo(a:Person){return a.photo?<img className="portrait" src={a.photo} loading="lazy" decoding="async" alt=""/>:<div className="portrait placeholder">{a.name?.slice(0,1)}</div>}
+ function photo(a:Person){return a.photo?<img className="portrait" src={a.photo} key={a.photo} loading="lazy" decoding="async" alt="" onError={e=>{e.currentTarget.style.visibility='hidden'}}/>:<div className="portrait placeholder">{a.name?.slice(0,1)}</div>}
  function cards(xs:Person[],marked=false){return <div className="grid people">{xs.map(a=><button className="card" key={a.id||a.name} onClick={()=>visit(a)}>{photo(a)}<b>{marked?'✓ ':''}{a.name}</b></button>)}</div>}
  if(!person)return <><h1>Artistas</h1><h2>Artistas que sigues</h2>{following.length?cards(following,true):<p className="sub">Abre un perfil para seguirlo.</p>}<h2>Artistas recomendados</h2>{cards(suggestions)}</>
- if(!data)return <><button className="pill" onClick={back}>Artistas</button><h1>{person.name}</h1><p>{error||'Buscando perfil…'}</p></>
+ if(!data||(data.id&&person.id&&data.id!==person.id))return <><button className="pill" onClick={back}>Artistas</button><h1>{person.name}</h1><p>{error||'Buscando perfil…'}</p></>
  if(data.choices)return <><button className="pill" onClick={back}>Artistas</button><h2>{data.choices.length?'Selecciona el perfil':'No se encontró un perfil verificado'}</h2>{cards(data.choices)}</>
  if(release)return <><button className="pill" onClick={()=>open(undefined)}>‹ {data.name}</button><div className="collection"><img src={release.photo} width="140" alt=""/><h1>{release.name}</h1></div>{songs?rows(songs):'Buscando canciones…'}</>
  const a={id:data.id,name:data.name||person.name,photo:data.photo||person.photo}
  const marked=following.some(f=>f.id?f.id===a.id:f.name===a.name)
  return <><button className="pill" onClick={back}>Artistas</button>
- <div className="ban" style={data.banner?{backgroundImage:'url('+JSON.stringify(data.banner)+')',backgroundSize:'cover',backgroundPosition:'center'}:{}}/>
+ <div className="ban" key={a.id}>{data.banner&&<img src={data.banner} alt="" onError={e=>{e.currentTarget.style.display='none'}} style={{width:'100%',height:'100%',objectFit:'cover',borderRadius:'inherit'}}/>}</div>
  <div className="pf">{photo(a)}<h1>{a.name}</h1><button className={'pill '+(marked?'active':'')} onClick={()=>follow(a)}>{marked?'✓ Siguiendo':'Seguir'}</button></div>
  {data.bio&&<details className="bio"><summary>Biografía</summary>{data.bio}</details>}
  <h2>Canciones populares</h2>{rows(data.tracks.map(convert))}

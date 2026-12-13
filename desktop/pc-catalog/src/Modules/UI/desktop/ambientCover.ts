@@ -1,0 +1,12 @@
+import {useEffect,useRef} from 'react';
+const cache=new Map<string,number[][]>();
+const fallback=[[45,45,45],[36,36,36],[55,55,55],[40,40,40]];
+export function useAmbientCover(source:string|undefined,visible:boolean){
+ const previous=useRef(fallback);
+ useEffect(()=>{if(!visible)return;let live=true,frame=0;const el=document.getElementById('imm');if(!el)return;
+ function apply(colors:number[][]){if(!live)return;cancelAnimationFrame(frame);const from=previous.current.map(c=>c.slice()),start=performance.now();function tick(now:number){if(!live||!el)return;const f=Math.min(1,(now-start)/700),q=f*f*(3-2*f);previous.current=colors.map((c,i)=>c.map((v,k)=>Math.round(from[i][k]+(v-from[i][k])*q)));previous.current.forEach((c,i)=>el.style.setProperty('--ambient'+i,c.join(',')));if(f<1)frame=requestAnimationFrame(tick)}frame=requestAnimationFrame(tick)}
+ if(!source){apply(fallback);return()=>{live=false;cancelAnimationFrame(frame)}}
+ const saved=cache.get(source);if(saved){apply(saved);return()=>{live=false;cancelAnimationFrame(frame)}}
+ const image=new Image();image.crossOrigin='anonymous';image.onload=()=>{if(!live)return;try{const c=document.createElement('canvas');c.width=c.height=40;const ctx=c.getContext('2d');if(!ctx)return;ctx.drawImage(image,0,0,40,40);const data=ctx.getImageData(0,0,40,40).data,bins=new Map<string,{n:number,c:number[]}>();for(let i=0;i<data.length;i+=4){const rgb=[data[i],data[i+1],data[i+2]];if(data[i+3]<128||Math.max(...rgb)<35||Math.min(...rgb)>235)continue;const k=rgb.map(v=>Math.floor(v/48)).join(',');const b=bins.get(k)||{n:0,c:[0,0,0]};b.n++;rgb.forEach((v,j)=>b.c[j]+=v);bins.set(k,b)}const colors=[...bins.values()].sort((a,b)=>b.n-a.n).map(b=>b.c.map(v=>Math.round(v/b.n)));const picked:number[][]=[];for(const rgb of colors){if(picked.every(c=>Math.hypot(...c.map((v,i)=>v-rgb[i]))>55))picked.push(rgb);if(picked.length===4)break}if(!picked.length){apply(fallback);return}while(picked.length<4)picked.push(picked[picked.length%Math.max(1,picked.length)].map(v=>Math.round(v*.65)));if(cache.size>=64)cache.delete(cache.keys().next().value!);cache.set(source,picked);apply(picked)}catch{apply(fallback)}};image.onerror=()=>apply(fallback);image.src=source;return()=>{live=false;cancelAnimationFrame(frame);image.onload=image.onerror=null};
+ },[source,visible]);
+}

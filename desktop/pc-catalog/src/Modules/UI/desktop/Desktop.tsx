@@ -1,4 +1,5 @@
 import {bestCover} from '../coverQuality';
+import {useAmbientCover} from './ambientCover';
 import {lazy,Suspense,useEffect,useMemo,useRef,useState,useLayoutEffect} from 'react'
 import {createPortal,flushSync} from 'react-dom'
 import {invoke,isTauri} from '@tauri-apps/api/core'
@@ -6,9 +7,8 @@ import {usePlayer,type Track} from '../usePlayer'
 import {resolveCatalogAudio,searchCatalog} from '../catalog'
 import {recommendations,moveItem} from '../musicTaste'
 import SessionDialog from '../SessionDialog'
-import {I,NM,T,intro,sd,spin,swap,reveal} from './shell'
+import {I,NM,T,intro,spin,swap,reveal} from './shell'
 import {fonts} from '../typography'
-import {themeVariables} from '../boxTheme'
 import type {Person} from './Artists'
 import './layout.css'
 import './chibi.css'
@@ -36,13 +36,14 @@ function useSaved<T,>(key:string,value:T){
 export default function Desktop(){
  const p=usePlayer()
  const {track,queue,currentId,profile,preferences,taste,playlists,favorites}=p
+ useAmbientCover(track?.cover,p.expanded)
  const [page,setPage]=useState('inicio'),[tab,setTab]=useState('pl'),[detail,setDetail]=useState(''),[mode,setMode]=useState('cover')
  const [query,setQuery]=useState(''),[results,setResults]=useState<Track[]>([]),[busy,setBusy]=useState(false),[error,setError]=useState('')
  const [discover,setDiscover]=useState<Track[]>([])
  const [downloads,setDownloads]=useState<Record<string,string>>({})
  const [popup,setPopup]=useState(''),[target,setTarget]=useState<Track>(),[pos,setPos]=useState([0,0])
  const [sel,setSel]=useState<Track[]>([]),[name,setName]=useState(''),[editing,setEditing]=useState('')
- const [alerts,setAlerts]=useSaved('hb-notices',true)
+ const alerts=true
  const [notices,notify]=useSaved<string[]>('hb-notifications',[])
  const [welcome,setWelcome]=useState(false)
  const [inLyrics,setInLyrics]=useState(false)
@@ -144,12 +145,12 @@ export default function Desktop(){
   return()=>{ctrl.abort();clearTimeout(timer)}
  },[page,detail,query,preferences.provider,preferences.musicOnly,request,inLyrics])
  useEffect(()=>{
-  if(page!=='inicio'||discover.length>=12)return
+  if(page!=='inicio'||discover.length>=36)return
   const ctrl=new AbortController()
   void (async()=>{
    let items:Track[]=[]
-   for(const q of [...new Set([taste.artists[0]||'pop hits','rock','electronic music'])]){
-    if(ctrl.signal.aborted||items.length>=12)break
+   for(const q of [...new Set([taste.artists[0]||'pop hits','rock','electronic music','indie pop','latin music'])]){
+    if(ctrl.signal.aborted||items.length>=36)break
     const found=await searchCatalog(q,ctrl.signal,preferences.provider,true).catch(()=>[])
     if(ctrl.signal.aborted)break
     items=list([...items,...found.map(p.asTrack)])
@@ -165,15 +166,15 @@ export default function Desktop(){
   el('ly').style.setProperty('--lyric-size',preferences.lyricsSize===22?'clamp(22px,3.2vw,32px)':preferences.lyricsSize+'px')
   el('imm').tabIndex=-1
   p.expandedPanel.current=el('imm') as HTMLDivElement
-  document.documentElement.toggleAttribute('data-still',!p.motion)
+  document.documentElement.removeAttribute('data-still')
   document.documentElement.style.setProperty('--ac','#fff')
-  document.body.classList.toggle('light',p.themeLight)
+  document.body.classList.remove('light')
  },[p.motion,p.themeLight,preferences,p.font,p.lyricsFont,customFont,customLyrics])
  useEffect(()=>{
   const visibility=()=>document.body.classList.toggle('asleep',document.hidden)
   document.addEventListener('visibilitychange',visibility)
   intro()
-  const timer=setTimeout(()=>setWelcome(true),p.motion?4800:10)
+  const timer=setTimeout(()=>setWelcome(true),3000)
   const submit=(e:KeyboardEvent)=>{if(e.key==='Enter'){clearTimeout(debounce);search(input.value)}}
   let debounce=0;const change=()=>{clearTimeout(debounce);if(!input.value)go('inicio');else if(input.value.trim().length>2)debounce=window.setTimeout(()=>search(input.value),550)}
   input.addEventListener('keydown',submit);input.addEventListener('input',change)
@@ -210,7 +211,7 @@ export default function Desktop(){
   if(!video.hidden)video.href='https://www.youtube.com/watch?v='+track?.catalogId?.slice(3)
   each('title',e=>e.textContent=track?.title||'HiKibi Box')
   each('artist',e=>e.textContent=track?.artist||'Elige una canción')
-  each('cv',e=>e.style.background=track?.cover?'url('+JSON.stringify(track.cover)+') center/cover':'')
+  each('cv',e=>e.style.background=track?.cover?'url('+JSON.stringify(track.cover)+') center/contain no-repeat':'')
   document.documentElement.style.setProperty('--h',String(currentId.split('').reduce((a,c)=>a+c.charCodeAt(0),0)%360))
  },[track])
  useEffect(()=>{
@@ -282,7 +283,7 @@ export default function Desktop(){
   </div>)
  }
  function shelf(title:string,xs:Track[]){
-  return !!xs.length&&<div><h2>{title}</h2><div className="shelf">{xs.slice(0,12).map((t,i)=><button key={t.id} className="card" onClick={()=>play(t)} onContextMenu={e=>{e.preventDefault();menu(t,e.currentTarget)}}>{cover(t,'',i*61)}<b>{t.title}</b><small>{t.artist}</small></button>)}</div></div>
+  return !!xs.length&&<div><h2>{title}</h2><div className="shelf">{xs.slice(0,36).map((t,i)=><button key={t.id} className="card" onClick={()=>play(t)} onContextMenu={e=>{e.preventDefault();menu(t,e.currentTarget)}}>{cover(t,'',i*61)}<b>{t.title}</b><small>{t.artist}</small></button>)}</div></div>
  }
  function pill(text:string,fn:()=>void,on=false){return <button className={'pill'+(on?' active':'')} onClick={fn}>{text}</button>}
  function ib(key:string,label:string,fn:()=>void){return <button className="ib" title={label} aria-label={label} onClick={fn}>{icon(key)}</button>}
@@ -292,8 +293,8 @@ export default function Desktop(){
   const home=list([...picks.today,...discover.filter(t=>!taste.excluded.includes(t.id))])
   switch(page){
    case 'inicio':return <>
-    <div className="hero"><svg className="big" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round"><path d={sd(16,16,15,3.2)}/></svg>
-     <h1>{new Date().getHours()<12?'Buenos días':new Date().getHours()<19?'Buenas tardes':'Buenas noches'}</h1><p className="sub">Tu música, tus videos y tus letras en un solo lugar.</p>
+    <div className="hero"><img className="big hero-chibi" src="/branding/chibi.png" alt="" draggable={false}/>
+     <h1>Atrévete a descubrir</h1><p className="sub">Tu música, tus letras. Un universo sonoro por descubrir.</p>
      <button className="btn" onClick={()=>mix(home,true)}>{icon('play',true)}Reproducir mix</button>
     </div>
     <Suspense><Mixes songs={home} taste={taste} name={profile.name} onPlay={ids=>mix(ids.flatMap(id=>home.filter(t=>t.id===id)))}/></Suspense>
@@ -329,10 +330,7 @@ export default function Desktop(){
     return <Suspense><Artists key={page+(person?.id||detail)} person={page==='artista'?person:undefined} following={following} suggestions={suggestions} visit={a=>artist(a.name,a.id,a.photo)} back={()=>go('artistas')} follow={follow} rows={rows} convert={p.asTrack}/></Suspense>
    }
    case 'social':case 'perfil':return <Suspense><Profile p={p} social={page==='social'}/></Suspense>
-   case 'ajustes':return <><h1>Ajustes</h1><h2>Apariencia</h2><div className="set"><div><span>Reducir movimiento<small>Quita transiciones y animaciones</small></span><input type="checkbox" className="sw" checked={!p.motion} onChange={e=>p.setMotion(!e.target.checked)}/></div></div>
-    <h2>Avisos</h2><div className="set"><div><span>Avisos discretos<small>Una pastilla breve arriba, sin sonido</small></span><input type="checkbox" className="sw" checked={alerts} onChange={e=>setAlerts(e.target.checked)}/></div></div>
-    <h2>Inicio</h2><div className="set"><div><span>Animación de entrada<small>Vuelve a ver cómo se forma la espiral</small></span>{pill('Ver de nuevo',intro)}</div></div>
-    <h2>Reproducción y personalización</h2><div className="set"><div>Audio, proveedor, letras y temas{pill('Configurar',()=>p.setSettings(true))}</div><div>Teclado{pill('Atajos',()=>p.setShortcuts(true))}</div><div>Artistas favoritos{pill('Gestionar',()=>p.setProfileOpen(true))}</div></div></>
+   case 'ajustes':return <><h1>Ajustes</h1><h2>Reproducción</h2><div className="set"><div>Reproducción y almacenamiento{pill('Configurar',()=>p.setSettings(true))}</div><div>Teclado{pill('Atajos',()=>p.setShortcuts(true))}</div></div></>
   }
  }
  function action(key:string,label:string,fn:()=>void){return <button onClick={()=>{setPopup('');fn()}}>{icon(key)}{label}</button>}
@@ -340,20 +338,18 @@ export default function Desktop(){
   const link=t.catalogId?.startsWith('yt:')?'https://www.youtube.com/watch?v='+t.catalogId.slice(3):t.catalogId?.startsWith('sc:')?'https://api.soundcloud.com/tracks/'+t.catalogId.slice(3):''
   try{await navigator.clipboard.writeText(t.title+' · '+t.artist+' '+link);p.setMessage('Copiado al portapapeles')}catch{p.setMessage('No se pudo copiar')}
  }
+ const activeLine=useMemo(()=>p.lyricLines.filter(l=>l.time<=p.time+p.lyricPrefs.offset).at(-1),[p.lyricLines,p.time,p.lyricPrefs.offset]);
  const content=useMemo(view,[page,tab,detail,results,query,busy,error,discover,currentId,queue,sel,downloads,favorites,taste,playlists,profile,alerts,p.motion,p.playing,preferences,inLyrics,descriptions,person,followed])
- const [guest,setGuest]=useState(false)
- const needsName=welcome&&!profile.name&&!guest
+ const [welcomeName,setWelcomeName]=useState('')
+ const needsName=welcome&&(!profile.name.trim()||profile.name==='Invitado')
  useEffect(()=>{el('wel').classList.toggle('on',needsName)},[needsName])
  useEffect(()=>{
   el('mn').style.left=pos[0]+'px';el('mn').style.top=pos[1]+'px'
  },[pos])
- useEffect(()=>{
-  const css=p.themes.theme?{...themeVariables(p.themes.theme),'--ac':'#fff','--tx':p.themes.theme.colors.text,'--mu':p.themes.theme.colors.text+'ac','--ln':p.themes.theme.colors.text+'28'}:{}
-  for(const [key,v] of Object.entries(css))document.body.style.setProperty(key,String(v))
-  return()=>Object.keys(css).forEach(key=>document.body.style.removeProperty(key))
- },[p.themes.theme])
+
  return <>
  {p.mediaNodes}
+ {p.playing&&track&&activeLine?.text&&portal('live-lyric',<span key={activeLine.time}>{activeLine.text}</span>)}
  {importReady&&<Suspense><ImportJob open={p.importOpen} provider={preferences.provider} onClose={()=>p.setImportOpen(false)} onOpen={()=>p.setImportOpen(true)} onSave={(name,items)=>{
    const songs=items.map(p.asTrack)
    p.setQueue(old=>list([...old,...songs]))
@@ -362,7 +358,8 @@ export default function Desktop(){
  }}/></Suspense>}
  {portal('nav',Object.keys(T).map(k=><button key={k} className={'nb '+(k===page||(page==='artista'&&k==='artistas')||(['playlist','album','favoritos','importar'].includes(page)&&k==='biblioteca')?'on':'')} data-a="go" data-v={k} title={NM[k]} aria-label={NM[k]}>{icon(T[k])}<span>{NM[k]}</span></button>))}
  {portal('view',content)}
- {portal('wel',needsName&&<div className="wb"><svg className="lg2" viewBox="0 0 32 32"><path d={sd(16,16,13,2.4)} fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"/></svg><h1>Bienvenido a HiKibi <span className="pl">Box</span></h1><p className="sub" style={{marginTop:8}}>Tu música, sin complicaciones.</p><button className="btn" onClick={()=>{setGuest(true);go('perfil')}}>Crear perfil local</button><button className="btn o" onClick={()=>p.saveProfile({name:'Invitado',photo:''})}>Continuar sin cuenta</button></div>)}
+ {portal('wel',needsName&&<form className="wb" onSubmit={e=>{e.preventDefault();const n=welcomeName.trim();if(n.length>=3)p.saveProfile({name:n,photo:profile.photo||''})}}><img className="lg2" src="/branding/chibi.png" alt=""/><h1>Bienvenido a HiKibi <span className="pl">Box</span></h1><p className="sub">Tu música. Tu espacio.</p><input aria-label="Nombre de usuario" value={welcomeName} onChange={e=>setWelcomeName(e.target.value)} required minLength={3} maxLength={32} placeholder="Nombre de usuario"/><button className="btn" disabled={welcomeName.trim().length<3}>Continuar sin cuenta</button></form>)}
+
  {portal('np',popup==='bell'&&<><div className="between"><b>Notificaciones</b>{ib('checks','Limpiar',()=>notify([]))}</div>{notices.length?notices.map((n,i)=><p key={i}>{n}</p>):<p>Sin avisos pendientes</p>}{pill('Novedades',()=>{setPopup('');window.dispatchEvent(new Event('hb-notifications'))})}</>)}
  {portal('mn',popup==='menu'&&target&&<>
   {action('next','Reproducir a continuación',()=>{p.remember(target);p.setUpNext(xs=>[target.id,...xs])})}
