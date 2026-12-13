@@ -59,6 +59,7 @@ import { Companion, ProfileWidget, useLocalProfile } from './Profile';
 import './social.css';
 import './socialRefresh.css';
 import './contrast.css';
+import './pc09Surfaces.css';
 
 type Track = { id: string; title: string; artist: string; album: string; src: string; color: string; cover?: string; lyrics?: LyricLine[]; local?: boolean; catalogId?: string; duration?: number; codec?: string; bitrate?: number; streamType?: 'hls'|'direct' };
 const clock = (n: number) => `${Math.floor((Number.isFinite(n) ? n : 0) / 60)}:${String(Math.floor((Number.isFinite(n) ? n : 0) % 60)).padStart(2, '0')}`;
