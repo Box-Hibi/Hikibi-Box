@@ -18,7 +18,7 @@ export function nativeDeck(el:HTMLAudioElement,index:number,url:string){
   getAttribute:{value:(k:string)=>k==='src'?url:attribute(k)},
   duration:{get:()=>duration},readyState:{get:()=>ready},ended:{get:()=>ended},
   error:{get:()=>failed?{code:2}:null},paused:{get:()=>paused},
-  currentTime:{get:()=>time,set:(t:number)=>{time=t;ended=false;last=performance.now();void send('seek',String(t))}},
+  currentTime:{get:()=>!paused&&playing?Math.min(Number.isFinite(duration)?duration:Infinity,time+Math.min(.15,(performance.now()-last)/1000)):time,set:(t:number)=>{time=t;ended=false;last=performance.now();void send('seek',String(t))}},
   volume:{get:()=>volume,set:(v:number)=>{volume=v;if(url)void send('volume',String(v*100))}},
   muted:{get:()=>muted,set:(v:boolean)=>{muted=v;if(url)void send('mute',v?'yes':'no')}},
   play:{value:async()=>{
@@ -32,7 +32,7 @@ export function nativeDeck(el:HTMLAudioElement,index:number,url:string){
  };
  for(const d of Object.values(props))d.configurable=true;
  Object.defineProperties(el,props);
- function schedule(){clearTimeout(poll);if(alive&&!failed)poll=window.setTimeout(tick,ready?100:40)}
+ function schedule(){clearTimeout(poll);if(alive&&!failed)poll=window.setTimeout(tick,ready?65:40)}
  async function tick(){
   const n=generation;
   const s=await send<State>('state').catch(()=>null);

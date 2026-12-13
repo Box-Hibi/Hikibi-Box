@@ -32,7 +32,8 @@ fn query_target(query: &str) -> Result<String, String> {
 pub(crate) fn run(target: &str, flat: bool) -> Result<Value, String> {
     extract(target, flat, false)
 }
-pub(crate) fn extract(target: &str, flat: bool, verify: bool) -> Result<Value, String> {
+pub(crate) fn extract(target: &str, flat: bool, verify: bool) -> Result<Value, String> { extract_with_format(target,flat,verify,None) }
+fn extract_with_format(target: &str, flat: bool, verify: bool, video: Option<&str>) -> Result<Value, String> {
     // Keep one slot available for playback when a catalog query is running.
     let deadline = Instant::now() + Duration::from_secs(if flat{3}else{45});
     let limit = if flat { 1 } else { 2 };
@@ -47,6 +48,7 @@ pub(crate) fn extract(target: &str, flat: bool, verify: bool) -> Result<Value, S
     command.args(["--ignore-config", "--no-playlist", "--no-warnings", "--no-progress", "--no-cache-dir", "--socket-timeout", "10", "--retries", "1", "--extractor-retries", "1", "--age-limit", "17", "--dump-single-json", "--js-runtimes"]);
     command.arg(format!("node:{}", dir.join("node.exe").display()));
     if flat { command.args(["--flat-playlist", "--playlist-end", "100"]); if target.contains("/playlist?") { command.arg("--yes-playlist"); } }
+    else if let Some(format)=video { command.args(["--format",format]); }
     else if target.contains("soundcloud.com/") { command.args(["--format", "bestaudio"]); }
     else { command.args(["--format", "bestaudio[acodec=opus][protocol=https]/bestaudio[protocol=https]/bestaudio[protocol^=m3u8]"]); }
     if verify { command.arg("--check-formats"); }
@@ -263,3 +265,6 @@ async fn sc_resolve(id:&str)->Option<Result<Value,String>>{
     }
     None
 }
+
+#[tauri::command]
+pub async fn resolve_music_video(id:String,title:String,artist:String)->Result<Value,String>{if !valid_id(&id)||title.chars().count()>280||artist.chars().count()>280{return Err("Video no válido".into())}tauri::async_runtime::spawn_blocking(move||{let mut ids=vec![];if let Ok(found)=run(&format!("ytsearch5:{} {} official music video",artist,title),true){for entry in found["entries"].as_array().into_iter().flatten(){let t=entry["title"].as_str().unwrap_or("").to_lowercase();if t.contains("lyric")||t.contains("audio")||!t.contains(&title.to_lowercase()){continue}if let Some(v)=entry["id"].as_str().filter(|v|valid_id(v)){ids.push(v.to_owned())}}}ids.push(id);for v in ids.into_iter().take(4){let Ok(data)=extract_with_format(&format!("https://www.youtube.com/watch?v={v}"),false,false,Some("best[ext=mp4][height<=1080][protocol=https]/best[height<=1080][protocol=https]"))else{continue};if data["is_drm"].as_bool()==Some(true)||data["availability"].as_str().is_some_and(|v|matches!(v,"premium_only"|"subscriber_only"|"needs_auth"|"private")){continue}if let Some(url)=data["url"].as_str().filter(|u|media_url(u)){return Ok(json!({"url":url,"id":v,"duration":data["duration"]}))}}Err("No se encontró un video público compatible.".into())}).await.map_err(|_|"No se pudo buscar el video")?}

@@ -9,14 +9,14 @@ export default function LyricsPanel({ currentTime, lines = [], onSeek, plain = '
   plain?: string; status?: LyricsResult['status']; onRetry?: () => void;
 }) {
   const [precise,setPrecise]=useState(currentTime);const clockRef=useRef(playbackClock);clockRef.current=playbackClock;const hasWords=lines.some(l=>l.words?.length);
-  useEffect(()=>{if(!running||!hasWords)return;let frame=0,last=0;const tick=(now:number)=>{if(now-last>=50){last=now;setPrecise(clockRef.current?.()??0);}frame=requestAnimationFrame(tick);};frame=requestAnimationFrame(tick);return()=>cancelAnimationFrame(frame);},[running,hasWords]);
-  const displayTime=running&&hasWords?precise:currentTime;
+  useEffect(()=>{if(!running)return;let frame=0,last=0;const tick=(now:number)=>{if(now-last>=50){last=now;setPrecise(clockRef.current?.()??0);}frame=requestAnimationFrame(tick);};frame=requestAnimationFrame(tick);return()=>cancelAnimationFrame(frame);},[running,hasWords,lines]);
+  const displayTime=running?precise:currentTime;
   const container = useRef<HTMLDivElement>(null);
   const active = lines.reduce((result, line, index) => displayTime + offset >= line.time ? index : result, -1);
   useEffect(() => {
     const box = container.current;
     const line = box?.querySelector<HTMLElement>('[aria-current="true"]');
-    if (box && line) box.scrollTo({ top: line.offsetTop - box.offsetTop - box.clientHeight / 2 + line.clientHeight / 2, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    if (box && line) box.scrollTo({ top: box.scrollTop + line.getBoundingClientRect().top - box.getBoundingClientRect().top - box.clientHeight / 2 + line.clientHeight / 2, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
   }, [active]);
   const text = status === 'loading' ? 'Buscando la letra…' : status === 'instrumental' ? 'Esta canción es instrumental.' : status === 'error' ? 'No pudimos conectar con el proveedor de letras.' : status === 'missing' ? 'Todavía no hay letra disponible para esta canción.' : 'Elige una canción para ver su letra.';
   return <div ref={container} className="lyrics-lines" aria-label={lines.length ? 'Letras sincronizadas' : 'Letra de la canción'} tabIndex={0}>

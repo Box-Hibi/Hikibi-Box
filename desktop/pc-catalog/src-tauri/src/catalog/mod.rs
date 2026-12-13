@@ -53,7 +53,14 @@ pub async fn get_track_lyrics(title: String, artist: String, duration: f64) -> R
     if duration.is_finite() && duration > 0.0 && duration < 86400.0 { url.query_pairs_mut().append_pair("duration", &duration.round().to_string()); }
     let client = reqwest::Client::builder().timeout(Duration::from_secs(12)).user_agent("HIKIBIBOX/0.1").build().map_err(|_| "No se pudo iniciar la conexión.")?;
     let response = client.get(url).send().await.map_err(|_| "No se pudo conectar con LRCLIB.")?;
-    if response.status() == reqwest::StatusCode::NOT_FOUND { return Ok(None); }
+    if response.status() == reqwest::StatusCode::NOT_FOUND {
+        let mut search=reqwest::Url::parse("https://lrclib.net/api/search").map_err(|_|"Proveedor no válido")?;
+        search.query_pairs_mut().append_pair("track_name",title.trim()).append_pair("artist_name",artist.trim());
+        let data=client.get(search).send().await.map_err(|_|"No se pudo buscar letras")?.json::<Value>().await.map_err(|_|"Respuesta no válida")?;
+        let norm=|s:&str|s.trim().to_lowercase();
+        let matches=data.as_array().into_iter().flatten().filter(|v|norm(v["trackName"].as_str().unwrap_or(""))==norm(&title)&&norm(v["artistName"].as_str().unwrap_or(""))==norm(&artist)&&v["syncedLyrics"].is_string()&&(duration<=0.|| (v["duration"].as_f64().unwrap_or(-100.)-duration).abs()<=3.));
+        return Ok(matches.min_by(|a,b|(a["duration"].as_f64().unwrap_or(0.)-duration).abs().total_cmp(&(b["duration"].as_f64().unwrap_or(0.)-duration).abs())).cloned());
+    }
     if !response.status().is_success() { return Err("LRCLIB no está disponible. Inténtalo de nuevo.".into()); }
     response.json::<Value>().await.map(Some).map_err(|_| "Respuesta de letras no válida.".into())
 }
