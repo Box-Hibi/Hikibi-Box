@@ -21,3 +21,5 @@
 #imm[data-m=video] :is(.bar,.meta){opacity:0;transition:opacity .45s ease}
 #imm[data-m=video].pc10-controls-visible :is(.bar,.meta),#imm[data-m=video] :is(.bar,.meta):hover,#imm[data-m=video] :is(.bar,.meta):focus-within{opacity:1}
 .pc10-account{margin-block:16px;padding:12px;border:1px solid #8883;border-radius:16px}.pc10-account summary{cursor:pointer}
+
+.pc-playlist-actions{display:flex!important;align-items:center;flex-wrap:wrap;gap:10px;margin-top:14px}.pc-playlist-actions .pill{margin:0}.pc-playlist-actions .ib{flex:none}.pc-settings-open .srch{visibility:hidden;pointer-events:none}.pc-import-progress{display:flex;align-items:center;gap:10px}.pc-import-progress progress{flex:1;min-width:100px}#mini{width:min(490px,96vw)!important}#mini .t{min-width:0}#mini .ib{flex:none}#view .tabs{display:flex;align-items:center;gap:8px;flex-wrap:wrap}#view .tabs .pill{position:relative;transform:none;white-space:nowrap}#view .cv:has(img), #view .cv:has(img){background-image:none;transition:none!important}#view .card:hover .cv{transform:none}

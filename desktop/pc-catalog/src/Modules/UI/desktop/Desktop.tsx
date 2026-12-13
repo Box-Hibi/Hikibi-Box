@@ -30,7 +30,7 @@ const clock=(s:number)=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2
 const icon=(name:string,fill=false)=><span style={{display:'contents'}} dangerouslySetInnerHTML={{__html:I(name,fill)}}/>
 const portal=(id:string,child:React.ReactNode)=>createPortal(child,el(id))
 const list=(xs:Track[])=>[...new Map(xs.map(t=>[t.id,t])).values()]
-function QualityImage({source}:{source:string}){const [state,setState]=useState({source:'',url:''});return <img src={state.source===source?state.url:source} loading="lazy" decoding="async" draggable={false} alt="" onLoad={e=>{if(state.source===source)return;void bestCover(source).then(url=>setState({source,url}));}} onError={e=>{if(e.currentTarget.getAttribute('src')!==source)setState({source,url:source});}} style={{width:'100%',height:'100%',objectFit:'contain'}}/>}
+function QualityImage({source}:{source:string}){const [state,setState]=useState({source,url:source});useEffect(()=>{let live=true;void bestCover(source).then(url=>{if(!live||url===source)return;const img=new Image();img.onload=()=>{if(live)setState({source,url})};img.src=url});return()=>{live=false}},[source]);return <img src={state.source===source?state.url:source} decoding="async" draggable={false} alt="" onError={()=>setState({source,url:source})} style={{width:'100%',height:'100%',objectFit:'cover'}}/>}
 function cover(t?:Pick<Track,'cover'>,cls='',h=285){return <div className={'cv '+cls} style={{'--h':h} as React.CSSProperties}>{t?.cover&&<QualityImage key={t.cover} source={t.cover}/>}</div>}
 export type Player=ReturnType<typeof usePlayer>
 function useSaved<T,>(key:string,value:T){
@@ -194,6 +194,7 @@ export default function Desktop(){
   el('av').style.backgroundImage=img?'url('+JSON.stringify(img)+')':''
   el('bell').querySelector('i')!.hidden=!notices.length
   el('gear').classList.toggle('on',page==='ajustes')
+  document.body.classList.toggle('pc-settings-open',page==='ajustes'||p.settings)
   el('np').classList.toggle('open',popup==='bell')
   el('queue').classList.toggle('open',p.queueOpen)
   el('mn').classList.toggle('open',popup==='menu')
@@ -201,11 +202,11 @@ export default function Desktop(){
   el('imm').dataset.m=mode
   el('imm').querySelectorAll<HTMLElement>('[data-a=mode]').forEach(b=>b.classList.toggle('on',b.dataset.v===mode))
   document.body.classList.toggle('selm',!!sel.length)
- },[profile,notices,page,popup,p.queueOpen,p.expanded,mode,sel])
+ },[profile,notices,page,popup,p.queueOpen,p.expanded,mode,sel,p.settings])
  useLayoutEffect(()=>{
   Array.from(el('view').children).forEach((e,i)=>(e as HTMLElement).style.setProperty('--i',String(i)))
   reveal()
- },[page,detail,results,discover,tab])
+ },[page,detail,tab])
  useEffect(()=>{
   if(!p.message)return
   notify(v=>[p.message,...v.filter(m=>m!==p.message)].slice(0,20))
@@ -321,11 +322,11 @@ export default function Desktop(){
     {pill('Biblioteca',()=>go('biblioteca'))}
     <div className="collection"><div style={{width:160,flex:'none'}}>{page==='favoritos'?<div className="cv hc">{icon('heart',true)}</div>:cover(playlist?.cover?playlist:tracks[0])}</div>
      <div><h1>{playlist?.name||(page==='favoritos'?'Favoritos':detail)}</h1><p className="sub">{descriptions[detail]&&descriptions[detail]+" · "}{tracks.length} canciones</p>
-      <button className="btn" disabled={!tracks.length} onClick={()=>mix(tracks)}>{icon('play',true)}Reproducir</button>
+      <div className="pc-playlist-actions"><button className="btn" disabled={!tracks.length} onClick={()=>mix(tracks)}>{icon('play',true)}Reproducir</button>
       {ib('shuf','Aleatorio',()=>mix(tracks,true))}
-      {playlist&&<>{ib('edit','Editar nombre',()=>makePlaylist(detail))}<label className="pill">Portada<input hidden type="file" accept="image/png,image/jpeg,image/webp" onChange={e=>setCrop(e.target.files?.[0])}/></label>{playlist.cover&&pill('Restablecer portada',()=>p.updatePlaylists(playlists.map(x=>x.id===detail?{...x,cover:undefined}:x)))}{ib('trash','Eliminar playlist',()=>setPopup('delete'))}</>}
+      {playlist&&ib('dots','Opciones de playlist',()=>setPopup('playlist-menu'))}</div>
      </div></div>{rows(tracks)}</>
-   case 'descargas':return <><h1>Descargas</h1><p className="sub tabs">{queue.filter(t=>downloads[t.id]==='done').length} canciones disponibles sin conexión</p>{shelf("Descargas recomendadas",home.filter(t=>!downloads[t.id]))}{rows([...queue].sort((a,b)=>Number(!!downloads[b.id])-Number(!!downloads[a.id])))}</>
+   case 'descargas':return <><h1>Descargas</h1><p className="sub tabs">{queue.filter(t=>downloads[t.id]==='done').length} canciones disponibles sin conexión</p>{queue.some(t=>downloads[t.id]==='done')&&<><h2>Descargadas</h2>{rows(queue.filter(t=>downloads[t.id]==='done'))}</>}{shelf("Descargas recomendadas",home.filter(t=>!downloads[t.id]))}{rows(queue.filter(t=>downloads[t.id]!=='done'))}</>
    case 'artistas':case 'artista':{
     const following=mergeArtists([...taste.artists.map(name=>({name,id:''})),...followed])
     const pool=[...queue,...discover,...results].flatMap(t=>t.credits||[])
@@ -359,7 +360,7 @@ export default function Desktop(){
  {mode==='video'&&p.expanded&&portal('video-player',<VideoPanel key={currentId} track={track} playing={p.playing} clock={()=>p.audio.current?.currentTime??p.time}/>)}
  {miniLyrics&&portal('mini-lyrics',threeLyrics())}
  
- {importReady&&<Suspense><ImportJob open={p.importOpen} provider={preferences.provider} onClose={()=>p.setImportOpen(false)} onOpen={()=>p.setImportOpen(true)} onSave={(name,items)=>{
+ {importReady&&<Suspense><ImportJob showProgress={page==='biblioteca'||page==='playlist'} open={p.importOpen} provider={preferences.provider} onClose={()=>p.setImportOpen(false)} onOpen={()=>p.setImportOpen(true)} onSave={(name,items)=>{
    const songs=items.map(p.asTrack)
    p.setQueue(old=>list([...old,...songs]))
    p.updatePlaylists([...playlists,{id:crypto.randomUUID(),name,trackIds:songs.map(t=>t.id)}])
@@ -381,7 +382,7 @@ export default function Desktop(){
   {!playerMenu&&action('checks','Seleccionar',()=>toggleSelect(target))}
   {action('clock','Temporizador',()=>p.setSleepOpen(true))}
   {!playerMenu&&action('lyr','Letras y karaoke',()=>setPopup('lyrics'))}
-  {!playerMenu&&action('x',p.songActions.isExcluded(target.id)?'Volver a recomendar':'No recomendar',()=>p.songActions.onExclude(target))}
+  
   {page==='playlist'&&playlist&&<>{action('prev','Subir',()=>{const i=playlist.trackIds.indexOf(target.id);reorder(i,i-1)})}{action('next','Bajar',()=>{const i=playlist.trackIds.indexOf(target.id);reorder(i,i+1)})}</>}
   {playlist&&action('trash','Quitar de esta playlist',()=>p.updatePlaylists(playlists.map(x=>x===playlist?{...x,trackIds:x.trackIds.filter(k=>k!==target.id)}:x)))}
   {target.id===currentId&&<>{!playerMenu&&action('edit','Cambiar portada',()=>p.coverInput.current?.click())}{action('trash','Quitar de biblioteca',()=>setPopup('remove'))}</>}
@@ -394,6 +395,7 @@ export default function Desktop(){
   {pill('Vaciar fila',()=>p.setUpNext([]))}
  </>)}
  {popup==='add'&&<SessionDialog title="Añadir a playlist" onClose={()=>setPopup('')}>{playlists.map(x=><button className="pill" key={x.id} onClick={()=>addTo(x.id)}>{x.name}</button>)}{pill('Nueva playlist',()=>{setEditing('add');setDescription('');setName('');setPopup('name')})}</SessionDialog>}
+ {popup==='playlist-menu'&&playlist&&<SessionDialog title="Opciones de playlist" onClose={()=>setPopup('')}>{pill('Editar playlist',()=>makePlaylist(detail))}{pill('Seleccionar',()=>{setSel(tracks);setPopup('')})}{pill('Eliminar playlist',()=>setPopup('delete'))}</SessionDialog>}
  {popup==='name'&&<SessionDialog title="Playlist" onClose={()=>setPopup('')}><form onSubmit={e=>{
    e.preventDefault();if(!name.trim())return
    const newId=editing&&editing!=='add'?editing:crypto.randomUUID()
@@ -402,7 +404,7 @@ export default function Desktop(){
    songs.forEach(p.remember)
    p.updatePlaylists(editing&&editing!=='add'?playlists.map(x=>x.id===editing?{...x,name:name.trim()}:x):[...playlists,{id:newId,name:name.trim(),trackIds:songs.map(t=>t.id)}])
    setSel([]);setPopup('')
-  }}><input className="txi" maxLength={60} autoFocus required placeholder="Nombre de playlist" value={name} onChange={e=>setName(e.target.value)}/><input className="txi" value={description} placeholder="Descripción" maxLength={240} onChange={e=>setDescription(e.target.value)}/><button className="btn">Guardar</button></form></SessionDialog>}
+  }}><input className="txi" maxLength={60} autoFocus required placeholder="Nombre de playlist" value={name} onChange={e=>setName(e.target.value)}/><input className="txi" value={description} placeholder="Descripción" maxLength={240} onChange={e=>setDescription(e.target.value)}/>{editing&&editing!=='add'&&<div className="pc-playlist-actions"><label className="pill">Portada<input hidden type="file" accept="image/png,image/jpeg,image/webp" onChange={e=>{setCrop(e.target.files?.[0]);setPopup('')}}}/></label>{playlist?.cover&&<button type="button" className="pill" onClick={()=>p.updatePlaylists(playlists.map(x=>x.id===editing?{...x,cover:undefined}:x))}>Restablecer portada</button>}</div>}<button className="btn">Guardar</button></form></SessionDialog>}
  {popup==='forget'&&target&&<SessionDialog title="¿Quitar descarga?" onClose={()=>setPopup('')}><p>{target.title} seguirá en tu biblioteca. Para escucharla volverás a necesitar conexión.</p>{pill('Cancelar',()=>setPopup(''))}{pill('Quitar descarga',async()=>{
     setPopup('')
     try{await invoke('forget_download',{id:target.catalogId});setDownloads(xs=>({...xs,[target.id]:''}));p.setMessage('Descarga eliminada')}

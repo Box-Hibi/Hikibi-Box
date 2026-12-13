@@ -16,15 +16,15 @@ function entry(row:Row):Entry{const track=row.id?.startsWith('yt:')?{id:row.id,t
 function Artwork({url}:{url?:string}){const [failed,setFailed]=useState(false);useEffect(()=>setFailed(false),[url]);return <span className="import-art">{httpsUrl(url)&&!failed?<img src={url} alt="" loading="lazy" onError={()=>setFailed(true)}/>:<Icon name="music"/>}</span>;}
 
 // Mounted beside the player: closing the dialog does not unmount the job.
-export default function PlaylistImport({open,provider,onSave,onClose,onOpen}:{open:boolean;provider:string;onSave:(name:string,tracks:CatalogTrack[])=>void;onClose:()=>void;onOpen:()=>void}){
+export default function PlaylistImport({open,provider,onSave,onClose,onOpen,showProgress}:{showProgress:boolean;open:boolean;provider:string;onSave:(name:string,tracks:CatalogTrack[])=>void;onClose:()=>void;onOpen:()=>void}){
  const [url,setUrl]=useState(''),[name,setName]=useState('');
  const [entries,setEntries]=useState<Entry[]>([]),[phase,setPhase]=useState<Phase>('idle'),[notice,setNotice]=useState('');
- const [done,setDone]=useState(0),[total,setTotal]=useState(0),[toast,setToast]=useState(false),[minimized,setMinimized]=useState(false);
+ const [done,setDone]=useState(0),[total,setTotal]=useState(0),[toast,setToast]=useState(false);
  const generation=useRef(0),controller=useRef<AbortController|null>(null),active=useRef(false),save=useRef(onSave);
  useEffect(()=>{save.current=onSave;},[onSave]);
  useEffect(()=>()=>{generation.current++;controller.current?.abort();},[]);
  const busy=phase==='reading'||phase==='importing',locked=busy||phase==='complete';
- useEffect(()=>setMinimized(false),[phase]);
+
  const selected=entries.filter(e=>e.include&&e.status!=='missing').length;
  function cancel(){generation.current++;controller.current?.abort();active.current=false;setPhase('cancelled');setNotice('Importación cancelada. No se guardó ninguna canción.');setToast(true);}
  async function read(){
@@ -64,6 +64,6 @@ export default function PlaylistImport({open,provider,onSave,onClose,onOpen}:{op
  <p role="status">{busy?statusText:notice}</p>
  <footer className="import-footer">{busy?<button onClick={cancel}>Cancelar importación</button>:!!entries.length&&<button onClick={()=>{setEntries([]);setPhase('idle');setNotice('');setToast(false);}}>Importar otra lista</button>}<button onClick={onClose}>{busy?'Continuar en segundo plano':'Cerrar'}</button>{phase!=='complete'&&<button className="import-primary" disabled={busy||!name.trim()||!selected} onClick={()=>void start()}>Importar selección ({selected})</button>}</footer>
  </div></SessionDialog>}
- {toast&&!open&&<aside className="progressBox" role="status"><button onClick={onOpen}><strong>{statusText}</strong>{phase==='importing'&&total>0&&<><progress max={total} value={done}/>{Math.round(done*100/total)}%</>}{!minimized&&<small>{notice}</small>}</button>{busy?<button onClick={cancel}>Cancelar</button>:<button onClick={()=>setToast(false)}>Cerrar</button>}</aside>}
+ {showProgress&&toast&&!open&&<aside className="progressBox" role="status"><button onClick={onOpen}><strong>Importaciones de playlists</strong>{phase==='importing'&&total>0&&<span className="pc-import-progress"><progress max={total} value={done}/>{Math.round(done*100/total)}%</span>}{phase==='complete'&&<span>100%</span>}</button>{busy?<button onClick={cancel}>Cancelar</button>:<button onClick={()=>setToast(false)}>Cerrar</button>}</aside>}
  </>;
 }
