@@ -20,7 +20,7 @@ fn videos(v:&Value,items:&mut Vec<Value>){
         let Some(duration)=video.pointer("/lengthText/simpleText").and_then(Value::as_str)
            .and_then(|s|s.split(':').try_fold(0u32,|a,b|a.checked_mul(60)?.checked_add(b.parse().ok()?))) else{return};
         if !items.iter().any(|x|x["id"]==id){
-            items.push(json!({"id":id,"title":title,"thumbnail":video.pointer("/thumbnail/thumbnails/0/url"),"duration":duration,"channel":video.pointer("/ownerText/runs/0/text")}));
+            items.push(json!({"id":id,"title":title,"thumbnail":video.pointer("/thumbnail/thumbnails").and_then(Value::as_array).and_then(|a|a.iter().filter(|i|i["url"].as_str().is_some_and(|u|u.starts_with("https://"))).max_by_key(|i|i["width"].as_u64().unwrap_or(0).saturating_mul(i["height"].as_u64().unwrap_or(0)))).and_then(|i|i["url"].as_str()),"duration":duration,"channel":video.pointer("/ownerText/runs/0/text")}));
         }
         return
     }

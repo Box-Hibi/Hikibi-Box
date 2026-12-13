@@ -15,10 +15,10 @@ fn text(o:&Value)->String{
 }
 fn image(v:&Value,wide:bool)->Option<&str>{
  let photos=v.pointer("/musicThumbnailRenderer/thumbnail/thumbnails")?.as_array()?;
- photos.iter().rev().filter(|i|{
+ photos.iter().filter(|i|{
  let w=i["width"].as_u64().unwrap_or(0);let h=i["height"].as_u64().unwrap_or(0);
  h>0&&if wide{w*10>=h*16}else{w==h}
- }).filter_map(|i|i["url"].as_str()).find(|u|u.starts_with("https://"))
+ }).filter(|i|i["url"].as_str().is_some_and(|u|u.starts_with("https://"))).max_by_key(|i|i["width"].as_u64().unwrap_or(0).saturating_mul(i["height"].as_u64().unwrap_or(0))).and_then(|i|i["url"].as_str())
 }
 fn browse(v:&Value)->&str{v.pointer("/navigationEndpoint/browseEndpoint/browseId").and_then(Value::as_str).unwrap_or("")}
 fn collect<'a>(obj:&'a Value,key:&str,out:&mut Vec<&'a Value>){

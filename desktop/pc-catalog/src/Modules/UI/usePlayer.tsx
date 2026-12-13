@@ -1,3 +1,4 @@
+import {bestCover} from './coverQuality';
 import {trackGain,initialGain} from './normalization';
 import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties, ChangeEvent } from 'react';
@@ -97,6 +98,7 @@ export function usePlayer() {
   const [motion, setMotion] = useState(() => saved<boolean>('jv-motion', true) !== false);
   const [message, setMessage] = useState('');
   const track = queue.find(t => t.id === currentId);
+  useEffect(()=>{const id=track?.id,source=track?.cover;if(!id||!source)return;let alive=true;void bestCover(source).then(url=>{if(alive&&url&&url!==source)setQueue(items=>items.map(t=>t.id===id&&t.cover===source?{...t,cover:url}:t));});return()=>{alive=false};},[currentId,track?.cover]);
   const officialArt=useOfficialArtwork(track?.cover?'':track?.title||'',track?.artist||'',track?.duration||0,true);
   useEffect(()=>{if(track&&officialArt&&track.cover!==officialArt.url)patchTrack(track.id,{cover:officialArt.url});},[currentId,officialArt]);
   const lyricPrefs = useLyricsPreferences(currentId);
@@ -189,7 +191,7 @@ export function usePlayer() {
       if (request !== catalogRequest.current) return;
       const id = (/^(yt|sc):/.test(item.id) ? item.id : `audius:${item.id}`);
       const prior=queue.find(t=>t.id===id);
-      const next: Track = {music:item.music??prior?.music,credits:item.credits??prior?.credits,albumId:item.albumId??prior?.albumId,artists:item.artists?.length?item.artists:resolved.artists?.length?resolved.artists:queue.find(t=>t.id===id)?.artists, id, catalogId: item.id, title: item.music?item.title:resolved.title || item.title, artist: item.music?item.artist:resolved.artist || item.artist, codec: resolved.codec, bitrate: resolved.bitrate, streamType: resolved.streamType, album: item.genre || 'Audius', duration: resolved.duration || item.duration, src, cover: item.cover||resolved.cover, color: '#b7784f' };
+      const next: Track = {music:item.music??prior?.music,credits:item.credits??prior?.credits,albumId:item.albumId??prior?.albumId,artists:item.artists?.length?item.artists:resolved.artists?.length?resolved.artists:queue.find(t=>t.id===id)?.artists, id, catalogId: item.id, title: item.music?item.title:resolved.title || item.title, artist: item.music?item.artist:resolved.artist || item.artist, codec: resolved.codec, bitrate: resolved.bitrate, streamType: resolved.streamType, album: item.genre || 'Audius', duration: resolved.duration || item.duration, src, cover: prior?.cover||item.cover||resolved.cover, color: '#b7784f' };
       if (currentId !== id && track) history.current.push(currentId);
       prepared.current=null;preloadGeneration.current++;finishFade();
       const previous=audio.current;const switching=currentId!==id;const targetIndex=switching?1-deckIndexRef.current:deckIndexRef.current;const target=decks.current[targetIndex];if(target)target.muted=previous?.muted??false;

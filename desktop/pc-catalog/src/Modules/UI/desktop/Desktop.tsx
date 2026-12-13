@@ -1,3 +1,4 @@
+import {bestCover} from '../coverQuality';
 import {lazy,Suspense,useEffect,useMemo,useRef,useState,useLayoutEffect} from 'react'
 import {createPortal,flushSync} from 'react-dom'
 import {invoke,isTauri} from '@tauri-apps/api/core'
@@ -24,7 +25,8 @@ const clock=(s:number)=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2
 const icon=(name:string,fill=false)=><span style={{display:'contents'}} dangerouslySetInnerHTML={{__html:I(name,fill)}}/>
 const portal=(id:string,child:React.ReactNode)=>createPortal(child,el(id))
 const list=(xs:Track[])=>[...new Map(xs.map(t=>[t.id,t])).values()]
-function cover(t?:Pick<Track,'cover'>,cls='',h=285){return <div className={'cv '+cls} style={{'--h':h} as React.CSSProperties}>{t?.cover&&<img src={t.cover} loading="lazy" decoding="async" alt="" style={{width:'100%',height:'100%',objectFit:'contain'}}/>}</div>}
+function QualityImage({source}:{source:string}){const [state,setState]=useState({source:'',url:''});return <img src={state.source===source?state.url:source} loading="lazy" decoding="async" draggable={false} alt="" onLoad={e=>{if(state.source===source)return;void bestCover(source).then(url=>setState({source,url}));}} onError={e=>{if(e.currentTarget.getAttribute('src')!==source)setState({source,url:source});}} style={{width:'100%',height:'100%',objectFit:'contain'}}/>}
+function cover(t?:Pick<Track,'cover'>,cls='',h=285){return <div className={'cv '+cls} style={{'--h':h} as React.CSSProperties}>{t?.cover&&<QualityImage key={t.cover} source={t.cover}/>}</div>}
 export type Player=ReturnType<typeof usePlayer>
 function useSaved<T,>(key:string,value:T){
  const [v,set]=useState<T>(()=>{try{return JSON.parse(localStorage.getItem(key)??'null')??value}catch{return value}})

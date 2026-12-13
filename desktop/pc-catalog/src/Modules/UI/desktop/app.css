@@ -53,3 +53,7 @@ button:disabled{cursor:default;opacity:.5}
 #view>.row{content-visibility:auto;contain-intrinsic-size:auto 68px}
 
 .shelf .card{align-self:flex-start}.card small{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.row .al{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.row .t{min-width:0}.np{max-height:65vh;overflow:auto}
+
+/* Native desktop interaction: only editable fields permit text selection. */
+html body,html body *{-webkit-user-select:none!important;user-select:none!important}
+html body :is(input:not([type=range]):not([type=checkbox]):not([type=radio]),textarea,[contenteditable=true],[contenteditable=true] *){-webkit-user-select:text!important;user-select:text!important}
