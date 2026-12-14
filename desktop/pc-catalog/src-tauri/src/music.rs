@@ -266,5 +266,77 @@ async fn sc_resolve(id:&str)->Option<Result<Value,String>>{
     None
 }
 
+
+fn clip_key(text:&str)->String {
+    text.to_lowercase().chars().filter(|c| c.is_alphanumeric()).collect()
+}
+fn clip_score(title:&str, channel:&str, song:&str, artist:&str)->Option<u8>{
+    let lower=title.to_lowercase();
+    if ["lyrics","lyric video","official audio","visualizer","karaoke","letra oficial","audio oficial","sped up","slowed"]
+        .iter().any(|s|lower.contains(*s)&&!song.to_lowercase().contains(*s)){return None}
+    let key=clip_key(title);
+    let needle=clip_key(song);
+    if needle.is_empty()||!key.contains(&needle){return None}
+    let name=clip_key(artist);
+    let by=clip_key(channel);
+    let matches=!name.is_empty()&&(key.contains(&name)||by.contains(&name));
+    let official=["official video","music video","video oficial","vídeo oficial","videoclip","official mv","official m/v"," mv"," m/v"].iter().any(|s|lower.contains(*s));
+    if !matches && !name.is_empty() && !official{return None}
+    Some(4*u8::from(matches)+3*u8::from(official)+u8::from(by.ends_with("vevo")))
+}
 #[tauri::command]
-pub async fn resolve_music_video(id:String,title:String,artist:String)->Result<Value,String>{if !valid_id(&id)||title.chars().count()>280||artist.chars().count()>280{return Err("Video no válido".into())}tauri::async_runtime::spawn_blocking(move||{let mut ids=vec![];let normalize=|v:&str|v.to_lowercase().chars().filter(|c|c.is_alphanumeric()).collect::<String>();let clean=title.split(" (").next().unwrap_or(&title).split(" [").next().unwrap_or(&title);for query in [format!("{} {} official music video",artist,clean),format!("{} {} videoclip oficial",artist,clean),format!("{} {}",artist,clean)]{if let Ok(found)=run(&format!("ytsearch8:{}",query),true){for entry in found["entries"].as_array().into_iter().flatten(){let t=entry["title"].as_str().unwrap_or("").to_lowercase();if t.contains("lyric")||t.contains("audio")||!normalize(&t).contains(&normalize(clean)){continue}if let Some(v)=entry["id"].as_str().filter(|v|valid_id(v)){if !ids.iter().any(|x|x==v){ids.push(v.to_owned())}}}}if ids.len()>=6{break}}ids.insert(0,id);for v in ids.into_iter().take(7){let Ok(data)=extract_with_format(&format!("https://www.youtube.com/watch?v={v}"),false,false,Some("bestvideo[ext=mp4][vcodec^=avc1][protocol=https]/best[ext=mp4][protocol=https]/best[protocol=https]"))else{continue};if data["is_drm"].as_bool()==Some(true)||data["availability"].as_str().is_some_and(|v|matches!(v,"premium_only"|"subscriber_only"|"needs_auth"|"private")){continue}if let Some(url)=data["url"].as_str().filter(|u|media_url(u)){return Ok(json!({"url":url,"id":v,"duration":data["duration"]}))}}Err("No se encontró un video público compatible.".into())}).await.map_err(|_|"No se pudo buscar el video")?}
+pub async fn resolve_music_video(id:String,title:String,artist:String,exclude:Option<String>)->Result<Value,String>{
+    if (!id.is_empty()&&!valid_id(&id))||title.chars().count()>280||artist.chars().count()>280{return Err("Video no válido".into())}
+    tauri::async_runtime::spawn_blocking(move||{
+        let mut seen=std::collections::HashSet::<String>::new();
+        if let Some(old)=exclude{seen.insert(old);}
+        let artist=artist.trim().trim_end_matches(" - Topic").split([',','&']).next().unwrap_or("").trim();
+        let track=title.split_once(" - ").filter(|(a,_)|!artist.is_empty()&&clip_key(a).contains(&clip_key(artist))).map_or(title.as_str(),|(_,b)|b);
+        let clean=track.split(" (").next().unwrap_or(track).split(" [").next().unwrap_or(track).trim();
+        let mut fallback=Vec::new();
+        let mut attempts=0;
+        for suffix in ["official music video","video oficial",""]{
+            if clean.is_empty(){break}
+            let query=format!("ytsearch12:{artist} {clean} {suffix}");
+            let Ok(found)=run(&query,true) else {continue};
+            let mut ranked=Vec::new();
+            for entry in found["entries"].as_array().into_iter().flatten(){
+                let Some(v)=entry["id"].as_str().filter(|s|valid_id(s)) else{continue};
+                let name=entry["title"].as_str().unwrap_or("");
+                let channel=entry["channel"].as_str().or_else(||entry["uploader"].as_str()).unwrap_or("");
+                if let Some(score)=clip_score(name,channel,clean,artist){
+                    ranked.push((score,v.to_owned()));
+                }
+            }
+            ranked.sort_by_key(|(score,_)|std::cmp::Reverse(*score));
+            for (score,v) in ranked{
+                if score<4{if artist.is_empty(){fallback.push(v)}continue}
+                if !seen.insert(v.clone()){continue}
+                if let Some(result)=public_clip(&v){return Ok(result)}
+                attempts+=1;
+                if attempts>=3{break}
+            }
+            if attempts>=3{break}
+        }
+        if valid_id(&id){fallback.push(id)}
+        for v in fallback.into_iter().filter(|v|seen.insert(v.clone())).take(2){
+            if let Some(result)=public_clip(&v){return Ok(result)}
+        }
+        Err("No se encontró un video público compatible.".into())
+    }).await.map_err(|_|"No se pudo buscar el video")?
+}
+fn public_clip(v:&str)->Option<Value>{
+    let data=extract_with_format(&format!("https://www.youtube.com/watch?v={v}"),false,false,Some("bestvideo[ext=mp4][vcodec^=avc1][protocol=https]/best[ext=mp4][protocol=https]/best[protocol=https]")).ok()?;
+    if data["is_drm"].as_bool()==Some(true)||data["availability"].as_str().is_some_and(|v|matches!(v,"premium_only"|"subscriber_only"|"needs_auth"|"private")){return None}
+    let url=data["url"].as_str().filter(|u|media_url(u))?;
+    Some(json!({"url":url,"id":v,"duration":data["duration"]}))
+}
+#[cfg(test)]
+mod clip_tests{
+    use super::clip_score;
+    #[test]fn ranks_video(){
+        assert!(clip_score("ABC - Sun (Official Video)","ABC","Sun","ABC")>clip_score("Sun","ABC","Sun","ABC"));
+        assert!(clip_score("Sun (Official Audio)","ABC","Sun","ABC").is_none());
+        assert!(clip_score("Moon","ABC","Sun","ABC").is_none());
+    }
+}

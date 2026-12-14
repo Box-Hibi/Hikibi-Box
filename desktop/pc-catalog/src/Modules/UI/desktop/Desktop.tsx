@@ -1,3 +1,5 @@
+import SplashScreen from './splash/SplashScreen';
+import {compact} from './compact';
 import VideoPanel from './VideoPanel';
 import VideoLyricOverlay from './VideoLyricOverlay';
 import FloatingLyrics from './FloatingLyrics';
@@ -14,7 +16,7 @@ import {usePlayer,type Track} from '../usePlayer'
 import {resolveCatalogAudio,searchCatalog} from '../catalog'
 import {recommendations,moveItem} from '../musicTaste'
 import SessionDialog from '../SessionDialog'
-import {I,NM,T,intro,spin,reveal} from './shell'
+import {I,NM,T,spin,reveal} from './shell'
 import {fonts} from '../typography'
 import {artistIdentity,mergeArtists} from './Artists'
 import type {Person} from './Artists'
@@ -35,8 +37,27 @@ const clock=(s:number)=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2
 const icon=(name:string,fill=false)=><span style={{display:'contents'}} dangerouslySetInnerHTML={{__html:I(name,fill)}}/>
 const portal=(id:string,child:React.ReactNode)=>createPortal(child,el(id))
 const list=(xs:Track[])=>[...new Map(xs.map(t=>[t.id,t])).values()]
-const loadedCovers=new Map<string,string>();
-function QualityImage({t}:{t:Pick<Track,'cover'> & Partial<Track>}){const id=(t.catalogId||t.id||'').replace(/^yt:/,'');const fallback=/^[\w-]{11}$/.test(id)?'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg':'';const source=t.cover||fallback;const [url,setUrl]=useState(()=>loadedCovers.get(source)||source);useEffect(()=>{let live=true;void bestCover(source).then(src=>{if(!src||src===url)return;const img=new Image();img.onload=()=>{if(live){loadedCovers.set(source,src);setUrl(src)}};img.src=src});return()=>{live=false}},[source]);return url?<img src={url} decoding="async" draggable={false} alt="" onError={()=>setUrl(fallback!==url?fallback:'')} style={{width:'100%',height:'100%',objectFit:'cover'}}/>:null}
+function QualityImage({t}:{t:Pick<Track,'cover'> & Partial<Track>}){
+ const id=(t.catalogId||t.id||'').replace(/^yt:/,'');
+ const fallback=/^[\w-]{11}$/.test(id)?'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg':'';
+ const source=t.cover||fallback;
+ const ref=useRef<HTMLImageElement>(null);
+ const [ready,setReady]=useState({source:'',url:''});
+ useEffect(()=>{
+  const el=ref.current;if(!el||!source)return;
+  let live=true;
+  const io=new IntersectionObserver(([entry])=>{
+   if(!entry.isIntersecting||!live)return;
+   io.disconnect();
+   const small=el.clientWidth*devicePixelRatio<=480&&el.clientWidth>0;
+   void bestCover(source,small).then(url=>{if(live)setReady({source,url})});
+  },{rootMargin:'160px'});
+  io.observe(el);
+  return()=>{live=false;io.disconnect()};
+ },[source]);
+ const url=ready.source===source?ready.url:source;
+ return url?<img ref={ref} loading="lazy" src={url} decoding="async" draggable={false} alt="" onError={()=>setReady({source,url:url===fallback?'':fallback})} style={{width:'100%',height:'100%',objectFit:'cover'}}/>:null
+}
 function cover(t?:Pick<Track,'cover'> & Partial<Track>,cls='',h=285){return <div className={'cv '+cls} style={{'--h':h} as React.CSSProperties}>{t&&<QualityImage t={t}/>}</div>}
 export type Player=ReturnType<typeof usePlayer>
 function useSaved<T,>(key:string,value:T){
@@ -48,11 +69,12 @@ export default function Desktop(){
  const p=usePlayer()
  const auth=useAuth()
  const {track,queue,currentId,profile,preferences,taste,playlists,favorites}=p
- useAmbientCover(track?.cover,p.expanded)
+
  const [page,setPage]=useState('inicio'),[tab,setTab]=useState('pl'),[detail,setDetail]=useState(''),[mode,setMode]=useState('cover')
  const [query,setQuery]=useState(''),[results,setResults]=useState<Track[]>([]),[busy,setBusy]=useState(false),[error,setError]=useState('')
  const [discover,setDiscover]=useState<Track[]>([])
  const [downloads,setDownloads]=useState<Record<string,string>>({})
+ useAmbientCover(track?.cover,p.expanded&&mode!=='video')
  const [popup,setPopup]=useState(''),[target,setTarget]=useState<Track>(),[pos,setPos]=useState([0,0])
  const [sel,setSel]=useState<Track[]>([]),[name,setName]=useState(''),[editing,setEditing]=useState('')
  const alerts=true
@@ -89,7 +111,7 @@ export default function Desktop(){
   if(!q.trim()){go('inicio');return}
   bump(i=>i+1);setQuery(q.trim());go('buscar',q)
  }
- function artist(a:string,id='',photo?:string){if(api.current.expanded)void api.current.closeExpanded();document.body.classList.remove('mini');el('imm').classList.remove('open');setPerson({id,name:a,photo});go('artista',a)}
+ function artist(a:string,id='',photo?:string){setMiniLyrics(false);if(api.current.expanded)void api.current.closeExpanded();void compact(false).catch(()=>api.current.setMessage('No se pudo restaurar la ventana'));el('imm').classList.remove('open');setPerson({id,name:a,photo});go('artista',a)}
  function artistList(t:Track){const names=t.credits?.length?t.credits:t.artists?.length?t.artists.map(name=>({name,id:''})):t.artist.split(/\s*(?:,|;| feat\. | ft\. | x )\s*/i).filter(Boolean).map(name=>({name,id:''}));return [...new Map(names.map(a=>[a.name,a])).values()]}
  function chooseArtist(t:Track){if(api.current.expanded)void api.current.closeExpanded();const xs=artistList(t);if(xs.length===1)artist(xs[0].name,xs[0].id);else{setArtistChoices(xs);setPopup('artists')}}
  function follow(a:Person){
@@ -148,7 +170,7 @@ export default function Desktop(){
  useEffect(()=>{
   if(page!=='buscar')return
   const ctrl=new AbortController(),q=query
-  setBusy(true);setResults([]);setError('')
+  setBusy(true);setError('')
   if(page==='buscar'&&inLyrics){
    const normalize=(s:string)=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
    setResults(queue.filter(t=>(t.lyrics||(t===track?p.lyricLines:[])).some(l=>normalize(l.text).includes(normalize(q)))))
@@ -157,7 +179,7 @@ export default function Desktop(){
   const timer=setTimeout(async()=>{try{
    const xs=await searchCatalog(q,ctrl.signal,preferences.provider,preferences.musicOnly)
    if(!ctrl.signal.aborted)setResults(xs.map(p.asTrack))
-  }catch(e){if(!ctrl.signal.aborted)setError(String(e))}finally{if(!ctrl.signal.aborted)setBusy(false)}},180)
+  }catch(e){if(!ctrl.signal.aborted){setResults([]);setError(String(e))}}finally{if(!ctrl.signal.aborted)setBusy(false)}},0)
   return()=>{ctrl.abort();clearTimeout(timer)}
  },[page,detail,query,preferences.provider,preferences.musicOnly,request,inLyrics])
  useEffect(()=>{
@@ -182,19 +204,25 @@ export default function Desktop(){
   el('ly').style.setProperty('--lyric-size',preferences.lyricsSize===22?'clamp(22px,3.2vw,32px)':preferences.lyricsSize+'px')
   el('imm').tabIndex=-1
   p.expandedPanel.current=el('imm') as HTMLDivElement
-  document.documentElement.removeAttribute('data-still')
-  document.documentElement.style.setProperty('--ac','#fff')
+  document.documentElement.toggleAttribute('data-still',!p.motion)
+  document.documentElement.style.setProperty('--ac','var(--skin-accent, #fff)')
   document.body.classList.remove('light');document.body.classList.toggle('retro-covers',preferences.retroCovers)
  },[p.motion,p.themeLight,preferences,p.font,p.lyricsFont,customFont,customLyrics])
  useEffect(()=>{
-  const visibility=()=>document.body.classList.toggle('asleep',document.hidden)
+  const visibility=()=>{
+   document.body.classList.toggle('asleep',document.hidden);
+   if(document.hidden)return;
+   const state=api.current,seconds=state.audio.current?.currentTime??state.time;
+   each('cur',e=>e.textContent=clock(seconds));
+   each('seek',e=>{Object.assign(e,{value:seconds});e.style.setProperty('--p',seconds/(state.duration||state.track?.duration||1)*100+'%')});
+  }
+  visibility()
   document.addEventListener('visibilitychange',visibility)
-  intro()
-  const timer=setTimeout(()=>setWelcome(true),3000)
-  const submit=(e:KeyboardEvent)=>{if(e.key==='Enter'){clearTimeout(debounce);search(input.value)}}
-  let debounce=0;const change=()=>{clearTimeout(debounce);if(!input.value)go('inicio');else if(input.value.trim().length>2)debounce=window.setTimeout(()=>search(input.value),550)}
+  if(!p.motion)setWelcome(true)
+  const submit=(e:KeyboardEvent)=>{if(!e.isComposing&&e.key==='Enter'){clearTimeout(debounce);search(input.value)}}
+  let debounce=0;const change=(event:Event)=>{clearTimeout(debounce);if((event as InputEvent).isComposing)return;if(!input.value.trim())go('inicio');else if(input.value.trim().length>2)debounce=window.setTimeout(()=>search(input.value),280)}
   input.addEventListener('keydown',submit);input.addEventListener('input',change)
-  return()=>{document.removeEventListener('visibilitychange',visibility);clearTimeout(timer);clearTimeout(debounce);input.removeEventListener('keydown',submit);input.removeEventListener('input',change)}
+  return()=>{document.removeEventListener('visibilitychange',visibility);clearTimeout(debounce);input.removeEventListener('keydown',submit);input.removeEventListener('input',change)}
  },[])
  useLayoutEffect(()=>{
   const img=profile.photo
@@ -238,6 +266,7 @@ export default function Desktop(){
  },[status,p.playing,p.shuffle,p.repeat,p.volume])
  useEffect(()=>{
   const d=p.duration||track?.duration||0
+  if(document.hidden)return;
   each('cur',e=>e.textContent=clock(p.time));each('dur',e=>e.textContent=clock(d))
   each('seek',e=>{Object.assign(e,{max:d,value:p.time});e.style.setProperty('--p',p.time/(d||1)*100+'%')})
   if(mode!=='video'||!p.expanded)return
@@ -248,6 +277,12 @@ export default function Desktop(){
    if(b.dataset.a==='seek')api.current.seek(+b.value)
    if(b.dataset.a==='vol')api.current.setVolume(+b.value)
   }
+  const outside=(e:PointerEvent)=>{
+   const node=e.target as Element;
+   if(!node.closest('#mn,#np,[data-row-menu],[data-a=mn],[data-a=bell]'))setPopup(v=>v==='menu'||v==='bell'?'':v);
+   if(!node.closest('#queue,[data-a=que]'))api.current.setQueueOpen(false)
+  };
+  document.addEventListener('pointerdown',outside,true);
   const click=(e:MouseEvent)=>{
    const b=(e.target as Element).closest<HTMLElement>('[data-a],.soc a')
    if(!(e.target as Element).closest('#mn,#np,[data-row-menu],[data-a=mn],[data-a=bell],dialog'))setPopup(v=>v==='menu'||v==='bell'?'':v)
@@ -265,9 +300,9 @@ export default function Desktop(){
     case 'rep':a.setRepeat(r=>r==='off'?'all':r==='all'?'one':'off');break
     case 'mn':menu(a.track,b);break
     case 'que':a.setQueueOpen(x=>!x);break
-    case 'imm':case 'unmini':document.body.classList.remove('mini');a.expanded?a.closeExpanded():a.openExpanded();break
-    case 'mini':if(a.expanded)a.closeExpanded();document.body.classList.add('mini');break
-    case 'xmini':document.body.classList.remove('mini');break
+    case 'imm':case 'unmini':setMiniLyrics(false);void compact(false).then(()=>a.expanded?a.closeExpanded():a.openExpanded()).catch(()=>a.setMessage('No se pudo ampliar la ventana'));break
+    case 'mini':void (async()=>{if(a.expanded)await a.closeExpanded();setMiniLyrics(false);await compact(true)})().catch(()=>a.setMessage('Ventana flotante disponible solo dentro de la aplicación'));break
+    case 'xmini':setMiniLyrics(false);void compact(false).catch(()=>a.setMessage('No se pudo restaurar la ventana'));break
     case 'mode':setMode(v);break
     case 'artc':if(a.track){e.stopPropagation();chooseArtist(a.track)}break
     case 'minilyrics':setMiniLyrics(x=>!x);break
@@ -276,8 +311,9 @@ export default function Desktop(){
   const key=(e:KeyboardEvent)=>{if(e.key==='Escape'){setPopup('');setSel([]);p.setQueueOpen(false)}
    if(e.ctrlKey&&e.key.toLowerCase()==='k'){e.preventDefault();input.focus()}}
   document.addEventListener('click',click);document.addEventListener('input',change);document.addEventListener('keydown',key)
-  return()=>{document.removeEventListener('click',click);document.removeEventListener('input',change);document.removeEventListener('keydown',key)}
+  return()=>{document.removeEventListener('pointerdown',outside,true);document.removeEventListener('click',click);document.removeEventListener('input',change);document.removeEventListener('keydown',key)}
  },[])
+ useEffect(()=>{if(document.body.classList.contains('mini'))void compact(true,miniLyrics).catch(()=>p.setMessage('No se pudo ajustar la ventana'))},[miniLyrics])
  const press=useRef(0),held=useRef(false)
  function reorder(from:number,to:number){
   if(!playlist||to<0||to>=playlist.trackIds.length)return
@@ -308,7 +344,7 @@ export default function Desktop(){
   const home=list([...picks.today,...discover.filter(t=>!taste.excluded.includes(t.id))])
   switch(page){
    case 'inicio':return <>
-    {preferences.showDiscovery&&<div className="hero"><img className="big hero-chibi" src="/branding/logo-espiral-blanco-transparente.png" alt="" draggable={false}/>
+    {preferences.showDiscovery&&<div className="hero"><img className="big hero-chibi" src="/branding/hikibi-logo.svg" alt="" draggable={false}/>
      <h1>Atrévete a descubrir</h1><p className="sub">Tu música, tus letras. Un universo sonoro por descubrir.</p>
      <button className="btn" onClick={()=>mix(home,true)}>{icon('shuf')}Sorpréndeme</button>
     </div>}
@@ -352,7 +388,27 @@ export default function Desktop(){
   const link=t.catalogId?.startsWith('yt:')?'https://www.youtube.com/watch?v='+t.catalogId.slice(3):t.catalogId?.startsWith('sc:')?'https://api.soundcloud.com/tracks/'+t.catalogId.slice(3):''
   try{await navigator.clipboard.writeText(t.title+' · '+t.artist+' '+link);p.setMessage('Copiado al portapapeles')}catch{p.setMessage('No se pudo copiar')}
  }
- const activeIndex=useMemo(()=>p.lyricLines.reduce((index,line,i)=>line.time<=p.time+p.lyricPrefs.offset?i:index,-1),[p.lyricLines,p.time,p.lyricPrefs.offset]);
+ const showTimedLines=miniLyrics||(mode==='video'&&p.expanded);
+ const [activeIndex,setActiveIndex]=useState(-1);
+ useEffect(()=>{
+  if(!showTimedLines||!p.lyricLines.length){setActiveIndex(-1);return}
+  const media=p.audio.current,lines=p.lyricLines,offset=p.lyricPrefs.offset;
+  let timer=0,last=-2;
+  const update=()=>{
+   clearTimeout(timer);
+   if(document.hidden)return;
+   const time=(media?.currentTime??api.current.time)+offset;
+   let low=0,high=lines.length;
+   while(low<high){const mid=(low+high)>>>1;if(lines[mid].time<=time)low=mid+1;else high=mid}
+   if(last!==low-1){last=low-1;setActiveIndex(last)}
+   if(p.playing&&low<lines.length){
+    const delay=(lines[low].time-time)*1000/(media?.playbackRate||1);
+    timer=window.setTimeout(update,Math.min(500,Math.max(24,delay)))
+   }
+  };
+  update();media?.addEventListener('seeked',update);document.addEventListener('visibilitychange',update);
+  return()=>{clearTimeout(timer);media?.removeEventListener('seeked',update);document.removeEventListener('visibilitychange',update)}
+ },[showTimedLines,p.lyricLines,p.lyricPrefs.offset,p.playing,currentId,p.deckIndex]);
  const lyricAt=(i:number)=>i>=0&&p.lyricLines[i]?{id:currentId+'-'+i,text:p.lyricLines[i].text}:null;
  const lyricProps={previous:lyricAt(activeIndex-1),current:lyricAt(activeIndex),next:lyricAt(activeIndex+1),unavailable:!p.lyricLines.length,resetKey:currentId};
  useEffect(()=>{if(mode!=='video'||!p.expanded)return;const root=el('imm');let timer:number;const hide=()=>{window.clearTimeout(timer);root.classList.remove('pc10-controls-visible')};const schedule=()=>{window.clearTimeout(timer);timer=window.setTimeout(()=>{if(!root.querySelector('.bar:hover,.meta:hover,.bar:focus-within,.meta:focus-within'))hide()},2500)};const show=()=>{root.classList.add('pc10-controls-visible');schedule()};root.addEventListener('pointermove',show);root.addEventListener('focusin',show);root.addEventListener('focusout',schedule);root.addEventListener('pointerleave',hide);show();return()=>{hide();root.removeEventListener('pointermove',show);root.removeEventListener('focusin',show);root.removeEventListener('focusout',schedule);root.removeEventListener('pointerleave',hide)}},[mode,p.expanded]);
@@ -366,6 +422,7 @@ export default function Desktop(){
  },[pos])
 
  return <>
+ {!welcome&&p.motion&&<SplashScreen targetSelector="#lg" onComplete={()=>setWelcome(true)}/>}
  {p.mediaNodes}
  {mode==='video'&&p.expanded&&portal('video-player',<VideoPanel key={currentId} track={track} playing={p.playing} clock={()=>p.audio.current?.currentTime??p.time}/>)}
  {miniLyrics&&portal('mini-lyrics',<FloatingLyrics {...lyricProps}/>)}

@@ -35,15 +35,39 @@ async function musicRequest<T>(path: string, command: string, args: Record<strin
   if (!response.ok) throw new Error(typeof data.error === 'string' ? data.error : 'No se pudo conectar con el motor de música.');
   return data;
 }
+const activeSearch=new Map<string,Promise<CatalogTrack[]>>();
 const searchCache=new Map<string,{at:number;data:CatalogTrack[]}>();
 const audioCache=new Map<string,{at:number;data:ResolvedAudio}>();
+const offlineChecks=new Map<string,Promise<string|null>>();
+function offlinePath(id:string){
+ const prior=offlineChecks.get(id);if(prior)return prior;
+ const task=invoke<string|null>('offline_path',{id}).catch(()=>null).finally(()=>offlineChecks.delete(id));
+ offlineChecks.set(id,task);return task
+}
 const pendingAudio=new Map<string,Promise<ResolvedAudio>>();
-export function clearMusicCache(){searchCache.clear();audioCache.clear();pendingAudio.clear();}
-export async function searchCatalog(query:string,signal?:AbortSignal,provider='youtube',musicOnly=true):Promise<CatalogTrack[]>{const clean=query.trim().slice(0,280);if(!clean)return [];const key=JSON.stringify([provider,musicOnly,clean]);const cached=searchCache.get(key);if(cached&&Date.now()-cached.at<300000)return cached.data;const data=await musicRequest<CatalogTrack[]>('search?'+new URLSearchParams({q:clean,provider,musicOnly:String(musicOnly)}),'search_music',{query:clean,provider,musicOnly},signal);if(!Array.isArray(data))throw Error('El motor devolvió una respuesta inesperada.');const results=data.filter(item=>/^(?:yt:[A-Za-z0-9_-]{11}|sc:\d{1,20})$/.test(item.id)&&typeof item.title==='string'&&typeof item.artist==='string');if(searchCache.size>=50)searchCache.delete(searchCache.keys().next().value!);searchCache.set(key,{at:Date.now(),data:results});return results;}
+export function clearMusicCache(){activeSearch.clear();searchCache.clear();audioCache.clear();pendingAudio.clear();}
+export async function searchCatalog(query:string,signal?:AbortSignal,provider='youtube',musicOnly=true):Promise<CatalogTrack[]>{const clean=query.trim().slice(0,280);if(!clean)return [];const key=JSON.stringify([provider,musicOnly,clean]);const cached=searchCache.get(key);if(cached&&Date.now()-cached.at<300000)return cached.data;if(signal?.aborted)throw new DOMException('Aborted','AbortError');
+ let task=activeSearch.get(key);
+ if(!task){
+  task=musicRequest<CatalogTrack[]>('search?'+new URLSearchParams({q:clean,provider,musicOnly:String(musicOnly)}),'search_music',{query:clean,provider,musicOnly}).then(data=>{
+   if(!Array.isArray(data))throw Error('El motor devolvió una respuesta inesperada.');
+   const results=data.filter(item=>/^(?:yt:[A-Za-z0-9_-]{11}|sc:\d{1,20})$/.test(item.id)&&typeof item.title==='string'&&typeof item.artist==='string');
+   if(activeSearch.get(key)===task){
+    if(searchCache.size>=50)searchCache.delete(searchCache.keys().next().value!);
+    searchCache.set(key,{at:Date.now(),data:results})
+   }
+   return results
+  }).finally(()=>{if(activeSearch.get(key)===task)activeSearch.delete(key)});
+  activeSearch.set(key,task);
+ }
+ const results=await task;
+ if(signal?.aborted)throw new DOMException('Aborted','AbortError');
+ return results
+}
 export async function resolveCatalogAudio(id:string,force=false):Promise<ResolvedAudio>{
  if(!/^(yt|sc):/.test(id))return {url:await audiusStream(id)};
  if(isTauri()&&!force){
-   const path=await invoke<string|null>('offline_path',{id}).catch(()=>null);
+   const path=await offlinePath(id);
    if(path)return {url:convertFileSrc(path),streamType:'direct'};
  }
  if(!force){const cached=audioCache.get(id);if(cached&&Date.now()-cached.at<90000)return cached.data;if(pendingAudio.has(id))return pendingAudio.get(id)!;}else audioCache.delete(id);

@@ -12,9 +12,56 @@ export function coverCandidates(source?:string):string[]{
  }catch{}
  return [source];
 }
-const chosen=new Map<string,string>(),pending=new Map<string,Promise<string>>();let active=0;const jobs:(()=>void)[]=[];
-export function bestCover(source?:string):Promise<string>{
- if(!source)return Promise.resolve('');if(chosen.has(source))return Promise.resolve(chosen.get(source)!);if(pending.has(source))return pending.get(source)!;
- const options=coverCandidates(source);if(options.length===1)return Promise.resolve(source);
- const task=new Promise<string>(resolve=>{const run=async()=>{let result=source,best=0;for(const url of options){const area=await new Promise<number>(done=>{const img=new Image();const timer=setTimeout(()=>{img.onload=img.onerror=null;done(0)},2500);img.onload=()=>{clearTimeout(timer);done(img.naturalWidth>=200&&img.naturalHeight>=150?img.naturalWidth*img.naturalHeight:0)};img.onerror=()=>{clearTimeout(timer);done(0)};img.src=url;});if(area>best){best=area;result=url}if(area>=640000)break;}if(chosen.size>=256)chosen.delete(chosen.keys().next().value!);if(best)chosen.set(source,result);pending.delete(source);resolve(result);active--;jobs.shift()?.();};const start=()=>{active++;void run()};if(active<6)start();else jobs.push(start);});pending.set(source,task);return task;
+const chosen=new Map<string,string>();
+const pending=new Map<string,Promise<string>>();
+let active=0;
+const jobs:Array<()=>void>=[];
+function probe(url:string,priority:boolean){
+ return new Promise<number>(resolve=>{
+  const image=new Image();
+  image.fetchPriority=priority?'high':'low';
+  image.decoding='async';
+  const finish=(area:number)=>{
+   clearTimeout(timer);image.onload=image.onerror=null;
+   if(!area)image.removeAttribute('src');
+   resolve(area);
+  };
+  const timer=setTimeout(()=>finish(0),priority?3000:1800);
+  image.onload=()=>finish(image.naturalWidth>=200&&image.naturalHeight>=150?image.naturalWidth*image.naturalHeight:0);
+  image.onerror=()=>finish(0);
+  image.src=url;
+ });
+}
+export function bestCover(source?:string,thumbnail=false):Promise<string>{
+ if(!source)return Promise.resolve('');
+ const key=(thumbnail?'tile:':'full:')+source;
+ const hit=chosen.get(key);if(hit)return Promise.resolve(hit);
+ const existing=pending.get(key);if(existing)return existing;
+ const options=coverCandidates(source);
+ if(options.length===1)return Promise.resolve(source);
+ const candidates=thumbnail?[options[2],source]:options;
+ const task=new Promise<string>(resolve=>{
+  const start=async()=>{
+   active++;
+   let best=0,result=source;
+   try{
+    for(const url of new Set(candidates)){
+     const area=await probe(url,!thumbnail);
+     if(area>best){best=area;result=url}
+     if(area>=(thumbnail?120000:640000))break;
+    }
+    if(best){
+     if(chosen.size>=192)chosen.delete(chosen.keys().next().value!);
+     chosen.set(key,result);
+    }
+   }finally{
+    pending.delete(key);resolve(result);active--;jobs.shift()?.();
+   }
+  };
+  if(active<(thumbnail?3:5))void start();
+  else if(thumbnail)jobs.push(start);
+  else jobs.unshift(start);
+ });
+ pending.set(key,task);
+ return task;
 }

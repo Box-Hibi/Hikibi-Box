@@ -23,7 +23,7 @@ import type { FontChoice } from './typography';
 import {readTaste,recordListen,recommendations,moveItem} from './musicTaste';import type {SongActions} from './TrackActions';
 import { readSongs, readPlaylists, saveSongs } from './LibraryPanel';
 import type { Playlist } from './LibraryPanel';
-import { useAutomaticLyrics } from './automaticLyrics';
+import { prepareLyrics, useAutomaticLyrics } from './automaticLyrics';
 import { useLocalProfile } from './Profile';
 
 export type Track = import('./catalog').MusicInfo & { artists?:string[]; id: string; title: string; artist: string; album: string; src: string; color: string; cover?: string; lyrics?: LyricLine[]; local?: boolean; catalogId?: string; duration?: number; codec?: string; bitrate?: number; streamType?: 'hls'|'direct' };
@@ -68,6 +68,17 @@ export function usePlayer() {
   const [currentId, setCurrentId] = useState('');
   const [playing, setPlaying] = useState(false);
   const [time, setTime] = useState(0);
+  const lastHiddenTick=useRef(-Infinity);
+  useEffect(()=>{
+    const update=()=>{
+      document.documentElement.dataset.background=String(document.hidden);
+      lastHiddenTick.current=-Infinity;
+      if(!document.hidden&&audio.current)setTime(audio.current.currentTime);
+    };
+    update();
+    document.addEventListener('visibilitychange',update);
+    return()=>{document.removeEventListener('visibilitychange',update);delete document.documentElement.dataset.background};
+  },[]);
   const [duration, setDuration] = useState(0);
   const [volume, setVolume] = useState(0.8);
   const [repeat, setRepeat] = useState<RepeatMode>('off');
@@ -112,7 +123,8 @@ export function usePlayer() {
     try { localStorage.setItem('hb-playlists-v1', JSON.stringify(next)); setPlaylists(next); }
     catch { setMessage('No se pudieron guardar las playlists. Revisa el espacio disponible.'); }
   }
-  useEffect(() => { try { saveSongs(queue); } catch { setMessage('No se pudo guardar la biblioteca en esta computadora.'); } }, [queue]);
+  const savedQueue=useRef<Track[]|undefined>(undefined);
+  useEffect(() => { try { saveSongs(queue,savedQueue.current); savedQueue.current=queue; } catch { setMessage('No se pudo guardar la biblioteca en esta computadora.'); } }, [queue]);
   mediaError.current=()=>void handleAudioError();
   const isFavorite = !!track && favorites.includes(track.id);
 
@@ -132,7 +144,10 @@ export function usePlayer() {
   useEffect(()=>{const i=deckIndexRef.current;const gain=preferences.normalize?initialGain(currentId,track?.replayGainDb):1;gains.current[i]=gain;if(audio.current&&!fade.current)audio.current.volume=masterVolume.current*gain},[preferences.normalize]);
   const queueIds=queue.map(item=>item.id).join('|');
   useEffect(()=>{if(!preferences.preload&&!preferences.crossfade&&!fade.current)setDeckSource(1-deckIndexRef.current,'');},[preferences.preload,preferences.crossfade]);
-  useEffect(()=>{const generation=++preloadGeneration.current;if((!preferences.preload&&!preferences.crossfade)||!playing||!track||shuffle||repeat==='one')return;const index=nextIndex(queue.length,queue.findIndex(item=>item.id===currentId),1,repeat,false,true);const next=queue.find(t=>t.id===upNext[0])||(index===null?undefined:queue[index]);if(!next?.catalogId||next.id===currentId)return;if(preferences.normalize)void trackGain(next.catalogId);void resolveCatalogAudio(next.catalogId).then(result=>{if(generation===preloadGeneration.current&&!fade.current){prepared.current={...result,id:next.catalogId!};setDeckSource(1-deckIndexRef.current,result.url,result.streamType);}}).catch(()=>{});return()=>{preloadGeneration.current++;};},[currentId,queueIds,playing,preferences.preload,preferences.crossfade,shuffle,repeat,preloadRevision,upNext]);
+  useEffect(()=>{const generation=++preloadGeneration.current;if((!preferences.preload&&!preferences.crossfade)||!playing||!track||shuffle||repeat==='one')return;const index=nextIndex(queue.length,queue.findIndex(item=>item.id===currentId),1,repeat,false,true);const next=queue.find(t=>t.id===upNext[0])||(index===null?undefined:queue[index]);if(!next?.catalogId||next.id===currentId||catalogPending)return;
+    const other=decks.current[1-deckIndexRef.current];
+    if(prepared.current?.id===next.catalogId&&other&&!other.error&&other.readyState>=3)return;
+    if(preferences.normalize)void trackGain(next.catalogId);void resolveCatalogAudio(next.catalogId).then(result=>{if(generation===preloadGeneration.current&&!fade.current){prepared.current={...result,id:next.catalogId!};setDeckSource(1-deckIndexRef.current,result.url,result.streamType);}}).catch(()=>{});return()=>{preloadGeneration.current++;};},[currentId,queueIds,playing,preferences.preload,preferences.crossfade,shuffle,repeat,preloadRevision,upNext,catalogPending]);
   useEffect(()=>{if(sleepAt||sleepTrack===currentId||!playing||!duration||!preferences.crossfade||shuffle||repeat==='one'||catalogPending||autoTransition.current===currentId)return;if(duration-time>Math.min(preferences.crossfade,duration/3)||duration-time<=.35||time<1)return;const next=nextIndex(queue.length,queue.findIndex(item=>item.id===currentId),1,repeat,false,true);const spare=decks.current[1-deckIndexRef.current];if(!prepared.current||prepared.current.id!==(queue.find(t=>t.id===upNext[0])||(next===null?undefined:queue[next]))?.catalogId)return;if((!upNext.length&&(next===null||queue[next].id===currentId))||!spare||spare.readyState<3||duration-time>spare.duration/3)return;autoTransition.current=currentId;advance(1,true);},[time,duration,playing,preferences.crossfade,repeat,shuffle,catalogPending,currentId]);
 
   useEffect(() => {
@@ -181,12 +196,18 @@ export function usePlayer() {
   async function playCatalog(item: CatalogTrack, autoplay = true, resume = 0, automatic = false) {
     const request = ++catalogRequest.current;
     setCatalogPending(item.id); setMessage('');
+    const existing=queue.find(t=>t.catalogId===item.id);
+    if(!automatic&&!existing?.lyrics?.length&&item.duration>0){
+      try{
+        if(!localStorage.getItem('hb-lyrics:'+(existing?.id||item.id)))prepareLyrics(item.title,item.artist,item.duration)
+      }catch{}
+    }
     if (!automatic) recovered.current.delete((/^(yt|sc):/.test(item.id) ? item.id : `audius:${item.id}`));
     try {
       if(preferences.normalize)void trackGain(item.id);
       const spare=decks.current[1-deckIndexRef.current];
       const warm=prepared.current;
-      const resolved:import('./catalog').ResolvedAudio = !automatic && warm?.id===item.id && spare && !spare.error && spare.readyState>=3 && deckSources[1-deckIndexRef.current].url===warm.url ? warm : await resolveCatalogAudio(item.id, automatic || needsResolve.current === item.id);
+      const resolved:import('./catalog').ResolvedAudio = !automatic && needsResolve.current!==item.id && warm?.id===item.id && spare && !spare.error && spare.readyState>=3 && deckSources[1-deckIndexRef.current].url===warm.url ? warm : await resolveCatalogAudio(item.id, automatic || needsResolve.current === item.id);
       const src = resolved.url;
       if (request !== catalogRequest.current) return;
       const id = (/^(yt|sc):/.test(item.id) ? item.id : `audius:${item.id}`);
@@ -236,7 +257,7 @@ export function usePlayer() {
   }
   function select(id: string, autoplay = playing) {
     const selected = queue.find(item => item.id === id);
-    if (selected?.catalogId) { void playCatalog({ ...selected,id: selected.catalogId, title: selected.title, artist: selected.artist, cover: selected.cover, duration: 0, genre: selected.album }, autoplay); return; }
+    if (selected?.catalogId) { void playCatalog({ ...selected,id: selected.catalogId, title: selected.title, artist: selected.artist, cover: selected.cover, duration: selected.duration || 0, genre: selected.album }, autoplay); return; }
     catalogRequest.current++; setCatalogPending(null); pendingSeek.current = 0;
     if (id === currentId) { if (autoplay) void play(); return; }
     if (track&&!goingBack.current) history.current.push(currentId);goingBack.current=false;
@@ -315,7 +336,14 @@ export function usePlayer() {
       onCanPlay={e=>{if(e.currentTarget===audio.current){setLoadingAudio(false);if(wantsPlay.current&&e.currentTarget.paused)void play();}}}
       onPlaying={e=>{if(e.currentTarget===audio.current){setLoadingAudio(false);needsResolve.current=null;startFade();}}}
       onLoadedMetadata={e=>{if(e.currentTarget===audio.current)handleMetadata();}}
-      onTimeUpdate={e=>{if(e.currentTarget===audio.current)setTime(e.currentTarget.currentTime);}}
+      onTimeUpdate={e=>{const media=e.currentTarget;
+        if(media!==audio.current)return;
+        if(document.hidden && !preferences.crossfade){
+          const now=performance.now();
+          if(now-lastHiddenTick.current<900)return;
+          lastHiddenTick.current=now;
+        }
+        setTime(media.currentTime);}}
       onPlay={e=>{if(e.currentTarget===audio.current)setPlaying(true);}}
       onPause={e=>{if(e.currentTarget===audio.current){finishFade();setPlaying(false);setLoadingAudio(false);}}}
       onEnded={e=>{if(e.currentTarget!==audio.current)return;if(sleepTrack===currentId){setSleepTrack('');wantsPlay.current=false;setPlaying(false);return;}advance(1,true);}}

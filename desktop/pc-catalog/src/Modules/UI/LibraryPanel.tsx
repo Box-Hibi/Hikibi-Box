@@ -23,7 +23,15 @@ export function readPlaylists(): Playlist[] {
       .slice(0, 200).map(p => ({ id: p.id, name: p.name.slice(0, 60), cover: typeof p.cover === 'string' && /^data:image\/(?:jpeg|png|webp);base64,/.test(p.cover) && p.cover.length < 400000 ? p.cover : undefined, trackIds: [...new Set<string>(p.trackIds.filter((id: unknown) => typeof id === 'string'))] }));
   } catch { return []; }
 }
-export function saveSongs(songs: LibrarySong[]) {
+export function saveSongs(songs: LibrarySong[], previous?: LibrarySong[]) {
+  // Keep PC13 artist identities and credits. Transient audio URLs are not stored.
+  if (previous && previous.length === songs.length && songs.every((song,index)=>{
+    const old=previous[index];
+    return old===song || (old.id===song.id && old.catalogId===song.catalogId &&
+      old.title===song.title && old.artist===song.artist && old.album===song.album &&
+      old.cover===song.cover && old.duration===song.duration && old.music===song.music &&
+      old.albumId===song.albumId && old.artists===song.artists && old.credits===song.credits);
+  })) return;
   const records = songs.filter(s => s.catalogId).map(({ id, catalogId, title, artist, artists, album, cover, duration, credits, music, albumId }) => ({ id, catalogId, title, artist, artists, album, cover, duration, credits, music, albumId }));
   localStorage.setItem('hb-library-v1', JSON.stringify(records));
 }

@@ -194,7 +194,27 @@ async fn fetch(t:&Track,start:u64,end:u64)->Option<Bytes>{
     (data.len() as u64==end-start+1).then(||Bytes::from(data))
 }
 
+// Share only simultaneous reads of the exact same cache block. Weak entries
+// retain neither audio bytes nor signed URLs once the requests finish.
 async fn block(t:&Track,start:u64)->Option<Bytes>{
+    type Shared = OnceCell<Option<Bytes>>;
+    type Key = (String,u64,u64,u64);
+    static READS:OnceLock<std::sync::Mutex<HashMap<Key,std::sync::Weak<Shared>>>>=OnceLock::new();
+    let key=(t.id.clone(),t.itag,t.size,start);
+    let cell={
+        let mut reads=READS.get_or_init(Default::default).lock().unwrap_or_else(|e|e.into_inner());
+        reads.retain(|_,v|v.strong_count()>0);
+        if let Some(existing)=reads.get(&key).and_then(std::sync::Weak::upgrade){
+            existing
+        }else{
+            let fresh=Arc::new(Shared::new());
+            reads.insert(key,Arc::downgrade(&fresh));
+            fresh
+        }
+    };
+    cell.get_or_init(||read_block(t,start)).await.clone()
+}
+async fn read_block(t:&Track,start:u64)->Option<Bytes>{
     let end=(start+BLOCK-1).min(t.size-1);
     let root=&SERVER.get()?.root;
     let path=root.join(format!("{}-{}-{}-{start}.bin",t.id,t.itag,t.size));
