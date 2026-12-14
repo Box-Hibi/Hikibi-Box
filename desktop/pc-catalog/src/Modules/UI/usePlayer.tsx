@@ -51,7 +51,7 @@ export function usePlayer() {
   const expandedPanel = useRef<HTMLDivElement>(null);
   const menuPanel = useRef<HTMLDivElement>(null);
   const expandTrigger = useRef<HTMLButtonElement>(null);
-  const history = useRef<string[]>([]);
+  const history = useRef<string[]>([]);const goingBack=useRef(false);const autoMore=useRef(false);
   const wantsPlay = useRef(false);
   const [taste,setTaste]=useState(readTaste);
   const [upNext,setUpNext]=useState<string[]>([]);const nextRef=useRef(upNext);nextRef.current=upNext;
@@ -192,7 +192,7 @@ export function usePlayer() {
       const id = (/^(yt|sc):/.test(item.id) ? item.id : `audius:${item.id}`);
       const prior=queue.find(t=>t.id===id);
       const next: Track = {music:item.music??prior?.music,credits:item.credits??prior?.credits,albumId:item.albumId??prior?.albumId,artists:item.artists?.length?item.artists:resolved.artists?.length?resolved.artists:queue.find(t=>t.id===id)?.artists, id, catalogId: item.id, title: item.music?item.title:resolved.title || item.title, artist: item.music?item.artist:resolved.artist || item.artist, codec: resolved.codec, bitrate: resolved.bitrate, streamType: resolved.streamType, album: item.genre || 'Audius', duration: resolved.duration || item.duration, src, cover: prior?.cover||item.cover||resolved.cover, color: '#b7784f' };
-      if (currentId !== id && track) history.current.push(currentId);
+      if (currentId !== id && track && !goingBack.current) history.current.push(currentId);goingBack.current=false;
       prepared.current=null;preloadGeneration.current++;finishFade();
       const previous=audio.current;const switching=currentId!==id;const targetIndex=switching?1-deckIndexRef.current:deckIndexRef.current;const target=decks.current[targetIndex];if(target)target.muted=previous?.muted??false;
       gains.current[targetIndex]=preferences.normalize?initialGain(item.id,item.replayGainDb):1;
@@ -239,22 +239,24 @@ export function usePlayer() {
     if (selected?.catalogId) { void playCatalog({ ...selected,id: selected.catalogId, title: selected.title, artist: selected.artist, cover: selected.cover, duration: 0, genre: selected.album }, autoplay); return; }
     catalogRequest.current++; setCatalogPending(null); pendingSeek.current = 0;
     if (id === currentId) { if (autoplay) void play(); return; }
-    if (track) history.current.push(currentId);
+    if (track&&!goingBack.current) history.current.push(currentId);goingBack.current=false;
     wantsPlay.current = autoplay; audio.current?.pause(); setCurrentId(id); setMessage('');
   }
   useEffect(()=>{setSleepTrack(id=>id===currentId?id:'')},[currentId]);
   function advance(direction: -1 | 1, ended = false) {
     if (!queue.length) return;
-    if (direction === -1 && shuffle && history.current.length) {
+    if (direction === -1 && history.current.length) {
       const previous = history.current.pop();
-      if (queue.some(t => t.id === previous)) { select(previous!, playing); history.current.pop(); return; }
+      if (queue.some(t => t.id === previous)) { goingBack.current=true;select(previous!, playing);return; }
     }
+    if(direction===-1){seek(0);return;}
     if(direction===1&&nextRef.current.length&&!(ended&&repeat==='one')){const [id,...rest]=nextRef.current;nextRef.current=rest;setUpNext(rest);select(id,true);return;}
     const index = nextIndex(queue.length, queue.findIndex(t => t.id === currentId), direction, repeat, shuffle, ended);
     if (index === null) { wantsPlay.current = false; setPlaying(false); return; }
     if (queue[index].id === currentId) { if (audio.current) audio.current.currentTime = 0; if (ended || playing) void play(); }
     else select(queue[index].id, ended || playing);
   }
+  useEffect(()=>{if(!playing||!track||repeat==='one'||upNext.length>=5||autoMore.current)return;autoMore.current=true;const existing=new Set(queue.map(t=>t.id));void searchCatalog(track.artist+' canciones similares',undefined,preferences.provider,true).then(found=>{const songs=found.filter(t=>!existing.has(t.id)&&!taste.excluded.includes(t.id)).slice(0,12).map(asTrack);if(songs.length){setQueue(items=>[...items,...songs.filter(t=>!items.some(x=>x.id===t.id))]);setUpNext(ids=>[...new Set([...ids,...songs.map(t=>t.id)])])}}).catch(()=>{}).finally(()=>{autoMore.current=false})},[currentId,playing,upNext.length,repeat]);
   function seek(value: number) { finishFade(); const media = audio.current; if (!media) return; if (Number.isFinite(media.duration) && media.duration > 0) { media.currentTime = Math.min(value, media.duration); setTime(media.currentTime); } else { pendingSeek.current = value; } }
   function asTrack(item:Track|CatalogTrack):Track{return {music:item.music,credits:item.credits,albumId:item.albumId,artists:item.artists,id:item.id,title:item.title,artist:item.artist,cover:item.cover,duration:item.duration,catalogId:'catalogId' in item?item.catalogId:item.id,album:'album' in item?item.album:item.genre,src:'src' in item?item.src:'',color:'#9476a8'};}
   function remember(item:Track|CatalogTrack){const song=asTrack(item);setQueue(items=>items.some(t=>t.id===song.id)?items:[...items,song]);return song;}

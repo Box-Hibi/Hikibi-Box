@@ -1,4 +1,4 @@
-name: HiKibi Box PC 12 Windows
+name: HiKibi Box PC 13 Windows
 on:
   push:
     branches: [pc-catalog-07]
@@ -80,28 +80,28 @@ jobs:
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
       - name: Package EXE installer
         run: |
-          New-Item -ItemType Directory -Force release/integral-12/tools/audio,release/integral-12/licenses | Out-Null
-          Copy-Item src-tauri/target/release/hikibibox.exe release/integral-12/
-          Copy-Item src-tauri/target/libmpv-2.dll release/integral-12/
-          Copy-Item src-tauri/target/newpipe release/integral-12/newpipe -Recurse
-          Copy-Item tools/audio/* release/integral-12/tools/audio/
-          Copy-Item licenses/* release/integral-12/licenses/
-          Copy-Item README.md release/integral-12/
+          New-Item -ItemType Directory -Force release/integral-13/tools/audio,release/integral-13/licenses | Out-Null
+          Copy-Item src-tauri/target/release/hikibibox.exe release/integral-13/
+          Copy-Item src-tauri/target/libmpv-2.dll release/integral-13/
+          Copy-Item src-tauri/target/newpipe release/integral-13/newpipe -Recurse
+          Copy-Item tools/audio/* release/integral-13/tools/audio/
+          Copy-Item licenses/* release/integral-13/licenses/
+          Copy-Item README.md release/integral-13/
           $nsis = 'C:\Program Files (x86)\NSIS\makensis.exe'
           if (!(Test-Path $nsis)) { choco install nsis -y --no-progress; if ($LASTEXITCODE) { exit $LASTEXITCODE } }
-          (Get-Content scripts/pc-preview.nsi -Raw).Replace('PC 07','PC 12').Replace('PC-07','PC-12').Replace('integral-07','integral-12') | Set-Content scripts/pc-preview-12.nsi
-          & $nsis scripts/pc-preview-12.nsi
+          (Get-Content scripts/pc-preview.nsi -Raw).Replace('PC 07','PC 13').Replace('PC-07','PC-13').Replace('integral-07','integral-13') | Set-Content scripts/pc-preview-13.nsi
+          & $nsis scripts/pc-preview-13.nsi
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          if (!(Test-Path release/HiKibi-Box-PC-12-Windows-x64.exe)) { throw 'Installer missing' }
+          if (!(Test-Path release/HiKibi-Box-PC-13-Windows-x64.exe)) { throw 'Installer missing' }
       - uses: actions/upload-artifact@v4
         with:
-          name: HiKibi-Box-PC-12-Windows-x64
-          path: desktop/pc-catalog/release/HiKibi-Box-PC-12-Windows-x64.exe
+          name: HiKibi-Box-PC-13-Windows-x64
+          path: desktop/pc-catalog/release/HiKibi-Box-PC-13-Windows-x64.exe
           if-no-files-found: error
       - name: Publish PC preview
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          $tag="pc-0.1.0-preview.12-build.${{ github.run_number }}"
-          gh release create $tag release/HiKibi-Box-PC-12-Windows-x64.exe --target "${{ github.sha }}" --prerelease --title 'HiKibi Box PC 12 - Windows' --notes 'Windows preview. Artist cache, homepage preferences, visual refresh and public Supabase configuration; live verification required.'
+          $tag="pc-0.1.0-preview.13-build.${{ github.run_number }}"
+          gh release create $tag release/HiKibi-Box-PC-13-Windows-x64.exe --target "${{ github.sha }}" --prerelease --title 'HiKibi Box PC 13 - Windows' --notes 'Windows preview. Artist cache, homepage preferences, visual refresh and public Supabase configuration; live verification required.'
           if ($LASTEXITCODE) { exit $LASTEXITCODE }

@@ -12,13 +12,13 @@ const cache=new Map<string,Data>()
 const pictures=new Map<string,Person>()
 try{for(const a of JSON.parse(localStorage.getItem('hb-pc9-artist-photos')||'[]') as Person[]){if(a.photo?.startsWith('https://'))pictures.set(artistIdentity(a),a)}}catch{}
 const pending=new Map<string,Promise<void>>()
-function hydrate(a:Person){const k=artistIdentity(a);if(pictures.has(k))return Promise.resolve();const old=pending.get(k);if(old)return old;const task=invoke<Data>('music_artist',{id:a.id,name:a.name}).then(d=>{if(!d.choices&&d.photo?.startsWith('https://')){pictures.set(k,{id:d.id||a.id,name:d.name||a.name,photo:d.photo});while(pictures.size>100)pictures.delete(pictures.keys().next().value!);try{localStorage.setItem('hb-pc9-artist-photos',JSON.stringify([...pictures.values()]))}catch{}}}).catch(()=>{}).finally(()=>pending.delete(k));pending.set(k,task);return task}
+function hydrate(a:Person){const k=artistIdentity(a);if(a.photo?.startsWith('https://')||pictures.has(k))return Promise.resolve();const old=pending.get(k);if(old)return old;const task=invoke<Data>('music_artist',{id:a.id,name:a.name}).then(d=>{if(!d.choices&&d.photo?.startsWith('https://')){pictures.set(k,{id:d.id||a.id,name:d.name||a.name,photo:d.photo});while(pictures.size>100)pictures.delete(pictures.keys().next().value!);try{localStorage.setItem('hb-pc9-artist-photos',JSON.stringify([...pictures.values()]))}catch{}}}).catch(()=>{}).finally(()=>pending.delete(k));pending.set(k,task);return task}
 
 export default function Artists({person,following,suggestions,visit,back,follow,rows,convert}:Props){
  const [data,set]=useState<Data>(),[error,fail]=useState(''),[release,open]=useState<RecordCard>(),[songs,update]=useState<Track[]>()
  const [,refresh]=useState(0)
  const signature=JSON.stringify(mergeArtists([...following,...suggestions,...(data?.related||[]),...(data?.choices||[])]))
- useEffect(()=>{let live=true;void(async()=>{const items=JSON.parse(signature) as Person[];for(let i=0;i<items.length;i+=3){if(!live)return;await Promise.all(items.slice(i,i+3).map(a=>hydrate(a).then(()=>{if(live)refresh(n=>n+1)})))}})();return()=>{live=false}},[signature])
+ useEffect(()=>{let live=true;void(async()=>{const items=JSON.parse(signature) as Person[];for(let i=0;i<items.length;i+=6){if(!live)return;await Promise.all(items.slice(i,i+6).map(a=>hydrate(a).then(()=>{if(live)refresh(n=>n+1)})))}})();return()=>{live=false}},[signature])
  const key=person?.id||person?.name
  useEffect(()=>{
   set(undefined);fail('');open(undefined);update(undefined);
@@ -39,7 +39,7 @@ export default function Artists({person,following,suggestions,visit,back,follow,
    .catch(()=>{if(live)update([])})
   return()=>{live=false}
  },[release])
- function photo(a:Person){const source=a.photo||pictures.get(artistIdentity(a))?.photo;return <img className={'portrait '+(!source?'artist-logo-placeholder':'')} src={source||'/branding/logo-espiral-blanco-transparente.png'} key={source||artistIdentity(a)} loading="lazy" decoding="async" alt="" onError={e=>{const img=e.currentTarget;if(!img.classList.contains('artist-logo-placeholder')){img.classList.add('artist-logo-placeholder');img.src='/branding/logo-espiral-blanco-transparente.png'}}}/>;}
+ function photo(a:Person){const source=a.photo||pictures.get(artistIdentity(a))?.photo;return <img className={'portrait '+(!source?'artist-logo-placeholder':'')} src={source||'/branding/logo-espiral-blanco-transparente.png'}  loading="lazy" decoding="async" alt="" onError={e=>{const img=e.currentTarget;if(!img.classList.contains('artist-logo-placeholder')){img.classList.add('artist-logo-placeholder');img.src='/branding/logo-espiral-blanco-transparente.png'}}}/>;}
  function cards(xs:Person[],marked=false){return <div className="grid people">{xs.map(a=><button className="card" key={a.id||a.name} onClick={()=>visit({...a,...(pictures.get(artistIdentity(a))||{})})}>{photo(a)}<b>{marked?'✓ ':''}{a.name}</b></button>)}</div>}
  if(!person)return <><h1>Artistas</h1><h2>Artistas que sigues</h2>{following.length?cards(following,true):<p className="sub">Abre un perfil para seguirlo.</p>}<h2>Artistas recomendados</h2>{cards(suggestions)}</>
  if(!data)return <><button className="pill" onClick={back}>Artistas</button><h1>{person.name}</h1><p>{error||'Buscando perfil…'}</p></>
@@ -49,7 +49,7 @@ export default function Artists({person,following,suggestions,visit,back,follow,
  const marked=following.some(f=>artistIdentity(f)===artistIdentity(a))
  return <><button className="pill" onClick={back}>Artistas</button>
  <div className="ban" key={a.id}>{data.banner&&<img src={data.banner} alt="" onError={e=>{e.currentTarget.style.display='none'}} style={{width:'100%',height:'100%',objectFit:'cover',borderRadius:'inherit'}}/>}</div>
- <div className="pf">{photo(a)}<h1>{a.name}</h1><button className={'pill '+(marked?'active':'')} onClick={()=>follow(a)}>{marked?'✓ Siguiendo':'Seguir'}</button></div>
+ <div className="pf pc13-artist-row">{photo(a)}<h1>{a.name}</h1><button className={'pill '+(marked?'active':'')} onClick={()=>follow(a)}>{marked?'✓ Siguiendo':'Seguir'}</button></div>
  {data.bio&&<details className="bio"><summary>Biografía</summary>{data.bio}</details>}
  <h2>Canciones populares</h2>{rows(data.tracks.map(convert))}
  {data.albums.length>0&&<h2>Discografía</h2>}

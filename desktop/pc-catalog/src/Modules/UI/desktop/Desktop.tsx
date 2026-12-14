@@ -14,11 +14,12 @@ import {usePlayer,type Track} from '../usePlayer'
 import {resolveCatalogAudio,searchCatalog} from '../catalog'
 import {recommendations,moveItem} from '../musicTaste'
 import SessionDialog from '../SessionDialog'
-import {I,NM,T,intro,spin,swap,reveal} from './shell'
+import {I,NM,T,intro,spin,reveal} from './shell'
 import {fonts} from '../typography'
 import {artistIdentity,mergeArtists} from './Artists'
 import type {Person} from './Artists'
 import './pc09.css'
+import './pc13.css'
 import './layout.css'
 import './chibi.css'
 import './mixes.css'
@@ -34,8 +35,9 @@ const clock=(s:number)=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2
 const icon=(name:string,fill=false)=><span style={{display:'contents'}} dangerouslySetInnerHTML={{__html:I(name,fill)}}/>
 const portal=(id:string,child:React.ReactNode)=>createPortal(child,el(id))
 const list=(xs:Track[])=>[...new Map(xs.map(t=>[t.id,t])).values()]
-function QualityImage({source}:{source:string}){const [state,setState]=useState({source,url:source});useEffect(()=>{let live=true;void bestCover(source).then(url=>{if(!live||url===source)return;const img=new Image();img.onload=()=>{if(live)setState({source,url})};img.src=url});return()=>{live=false}},[source]);return <img src={state.source===source?state.url:source} decoding="async" draggable={false} alt="" onError={()=>setState({source,url:source})} style={{width:'100%',height:'100%',objectFit:'cover'}}/>}
-function cover(t?:Pick<Track,'cover'>,cls='',h=285){return <div className={'cv '+cls} style={{'--h':h} as React.CSSProperties}>{t?.cover&&<QualityImage key={t.cover} source={t.cover}/>}</div>}
+const loadedCovers=new Map<string,string>();
+function QualityImage({t}:{t:Pick<Track,'cover'> & Partial<Track>}){const id=(t.catalogId||t.id||'').replace(/^yt:/,'');const fallback=/^[\w-]{11}$/.test(id)?'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg':'';const source=t.cover||fallback;const [url,setUrl]=useState(()=>loadedCovers.get(source)||source);useEffect(()=>{let live=true;void bestCover(source).then(src=>{if(!src||src===url)return;const img=new Image();img.onload=()=>{if(live){loadedCovers.set(source,src);setUrl(src)}};img.src=src});return()=>{live=false}},[source]);return url?<img src={url} decoding="async" draggable={false} alt="" onError={()=>setUrl(fallback!==url?fallback:'')} style={{width:'100%',height:'100%',objectFit:'cover'}}/>:null}
+function cover(t?:Pick<Track,'cover'> & Partial<Track>,cls='',h=285){return <div className={'cv '+cls} style={{'--h':h} as React.CSSProperties}>{t&&<QualityImage t={t}/>}</div>}
 export type Player=ReturnType<typeof usePlayer>
 function useSaved<T,>(key:string,value:T){
  const [v,set]=useState<T>(()=>{try{return JSON.parse(localStorage.getItem(key)??'null')??value}catch{return value}})
@@ -80,7 +82,7 @@ export default function Desktop(){
  function go(v:string,d=''){
   if(v!=='buscar'){input.value='';setInLyrics(false)}
   setPopup('');setSel([])
-  swap(()=>flushSync(()=>{setPage(v);setDetail(d);el('main').scrollTop=0}))
+  flushSync(()=>{setPage(v);setDetail(d);el('main').scrollTop=0})
  }
  function search(q:string){
   input.value=q
@@ -223,7 +225,7 @@ export default function Desktop(){
  },[p.message])
  useEffect(()=>{
   each('title',e=>{const title=track?.title||'HiKibi Box';if(e.textContent!==title)e.textContent=title})
-  each('artist',e=>{const artist=track?.artist||'Elige una canción';if(e.textContent!==artist)e.textContent=artist;if(track&&e.closest('#imm')){e.dataset.a='artc';e.classList.add('lnk')}})
+  each('artist',e=>{const signature=track?.id+'|'+track?.artist;if(e.dataset.artistSignature===signature)return;e.dataset.artistSignature=signature;delete e.dataset.a;e.replaceChildren();if(!track){e.textContent='Elige una canción';return}artistList(track).forEach((a,i)=>{if(i)e.append(document.createTextNode(', '));const button=document.createElement('button');button.className='pc13-artist-link';button.textContent=a.name;button.onclick=event=>{event.stopPropagation();artist(a.name,a.id)};e.append(button)})})
   each('cv',e=>{const source=track?.cover||'';if(e.dataset.coverSource!==source){e.dataset.coverSource=source;e.style.background=source?'url('+JSON.stringify(source)+') center/contain no-repeat':''}})
   document.documentElement.style.setProperty('--h',String(currentId.split('').reduce((a,c)=>a+c.charCodeAt(0),0)%360))
  },[track?.title,track?.artist,track?.cover,track?.catalogId,currentId])
@@ -319,7 +321,7 @@ export default function Desktop(){
    case 'buscar':return <><h1>Resultados</h1><div className="tabs">{pill('Canción o artista',()=>setInLyrics(false),!inLyrics)}{pill('En tus letras',()=>setInLyrics(true),inLyrics)}</div><p className="sub" style={{margin:'6px 0 18px'}}>{busy?'Buscando…':error||results.length+' para «'+query+'»'}</p>{!busy&&!error&&rows(results)}</>
    case 'biblioteca':return <>
     <div className="between"><h1>Biblioteca</h1><div>{ib('link','Importar música',()=>{setImportReady(true);p.setImportOpen(true)})}{ib('plus','Crear playlist',()=>makePlaylist())}</div></div>
-    <div className="opts tabs">{[['pl','Playlists'],['songs','Canciones'],['albums','Álbumes'],['history','Historial']].map(([k,v])=><button key={k} className={'pill '+(tab===k?'active':'')} onClick={()=>swap(()=>flushSync(()=>setTab(k)))}>{v}</button>)}</div>
+    <div className="opts tabs">{[['pl','Playlists'],['songs','Canciones'],['albums','Álbumes'],['history','Historial']].map(([k,v])=><button key={k} className={'pill '+(tab===k?'active':'')} onClick={()=>setTab(k)}>{v}</button>)}</div>
     {tab==='pl'?<div className="lib">
      <button className="pc2" onClick={()=>go('favoritos')}><div className="cv hc">{icon('heart',true)}</div><div><b>Favoritos</b><small>Playlist · {favorites.length} canciones</small></div></button>
      {playlists.map(x=><button key={x.id} className="pc2" onClick={()=>go('playlist',x.id)}>{cover(x.cover?x:byId.get(x.trackIds[0]))}<div><b>{x.name}</b><small>Playlist · {x.trackIds.length} canciones</small></div></button>)}
