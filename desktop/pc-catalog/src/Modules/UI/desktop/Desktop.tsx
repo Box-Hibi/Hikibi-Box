@@ -1,3 +1,4 @@
+import QueuePanel from './QueuePanel'
 import SplashScreen from './splash/SplashScreen';
 import {compact} from './compact';
 import VideoPanel from './VideoPanel';
@@ -286,7 +287,7 @@ export default function Desktop(){
   const click=(e:MouseEvent)=>{
    const b=(e.target as Element).closest<HTMLElement>('[data-a],.soc a')
    if(!(e.target as Element).closest('#mn,#np,[data-row-menu],[data-a=mn],[data-a=bell],dialog'))setPopup(v=>v==='menu'||v==='bell'?'':v)
-   if(!(e.target as Element).closest('#queue,[data-a=que]'))p.setQueueOpen(false)
+   if(!e.composedPath().includes(el('queue'))&&!(e.target as Element).closest('[data-a=que],#mn'))p.setQueueOpen(false)
    if(!b)return
    const a=api.current,v=b.dataset.v||''
    if(b.matches('.soc a'))return
@@ -456,12 +457,7 @@ export default function Desktop(){
   {target.id===currentId&&<>{!playerMenu&&action('edit','Cambiar portada',()=>p.coverInput.current?.click())}{action('trash','Quitar de biblioteca',()=>setPopup('remove'))}</>}
  </>)}
  {portal('selbar',!!sel.length&&<><b>{sel.length}</b>{playlist&&ib('trash','Quitar selección de la playlist',()=>{p.updatePlaylists(playlists.map(x=>x.id===detail?{...x,trackIds:x.trackIds.filter(id=>!sel.some(t=>t.id===id))}:x));setSel([])})}{ib('que','Añadir a la fila',()=>{sel.forEach(p.songActions.onQueue);setSel([])})}{ib('plus','Añadir a playlist',()=>setPopup('add'))}{ib('dl','Descargar',async()=>{for(let i=0;i<sel.length;i+=3)await Promise.all(sel.slice(i,i+3).filter(t=>!downloads[t.id]).map(download));setSel([])})}{ib('x','Cancelar',()=>setSel([]))}</>)}
- {portal('queue',p.queueOpen&&<><div className="between"><h3>Fila de reproducción</h3>{ib('x','Cerrar',()=>p.setQueueOpen(false))}</div>
-  {track&&<div className="row on">{cover(track)}<b>{track.title}</b></div>}
-  {get(p.upNext).map((t,i)=><div key={i} className="row" draggable onDragStart={()=>p.dragged.current=i} onDragOver={e=>e.preventDefault()} onDrop={()=>p.setUpNext(xs=>moveItem(xs,p.dragged.current,i))}>{cover(t)}<button onClick={()=>{p.setUpNext(xs=>xs.slice(i+1));play(t)}}>{t.title}</button>{ib('x','Quitar',()=>p.setUpNext(xs=>xs.filter((_,n)=>n!==i)))}</div>)}
-  {!p.upNext.length&&queue.slice(Math.max(0,queue.findIndex(t=>t.id===currentId)+1)).slice(0,8).map(t=><button key={t.id} className="row" onClick={()=>play(t)}>{cover(t)}<b>{t.title}</b></button>)}
-  {pill('Vaciar fila',()=>p.setUpNext([]))}
- </>)}
+ {portal('queue',p.queueOpen&&<QueuePanel player={p} byId={byId} play={play} cover={cover}/>)}
  {popup==='add'&&<SessionDialog title="Añadir a playlist" onClose={()=>setPopup('')}>{playlists.map(x=><button className="pill" key={x.id} onClick={()=>addTo(x.id)}>{x.name}</button>)}{pill('Nueva playlist',()=>{setEditing('add');setDescription('');setName('');setPopup('name')})}</SessionDialog>}
  {popup==='playlist-menu'&&playlist&&<SessionDialog title="Opciones de playlist" onClose={()=>setPopup('')}>{pill('Editar playlist',()=>makePlaylist(detail))}{pill('Seleccionar',()=>{setSel(tracks);setPopup('')})}{pill('Eliminar playlist',()=>setPopup('delete'))}</SessionDialog>}
  {popup==='name'&&<SessionDialog title="Playlist" onClose={()=>setPopup('')}><form onSubmit={e=>{

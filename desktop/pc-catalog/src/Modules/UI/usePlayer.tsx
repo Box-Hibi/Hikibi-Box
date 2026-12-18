@@ -1,6 +1,6 @@
 import {bestCover} from './coverQuality';
 import {trackGain,initialGain} from './normalization';
-import { useEffect, useRef, useState } from 'react';
+import { useMemo, useEffect, useRef, useState } from 'react';
 import type { CSSProperties, ChangeEvent } from 'react';
 import { invoke, isTauri } from '@tauri-apps/api/core';
 import {useOfficialArtwork,PlayerArtwork} from './officialArtwork';
@@ -51,7 +51,10 @@ export function usePlayer() {
   const expandedPanel = useRef<HTMLDivElement>(null);
   const menuPanel = useRef<HTMLDivElement>(null);
   const expandTrigger = useRef<HTMLButtonElement>(null);
-  const history = useRef<string[]>([]);const goingBack=useRef(false);const autoMore=useRef(false);
+  const history = useRef<string[]>([]);const goingBack=useRef(false);const [autoMore,setAutoMore]=useState(()=>localStorage.getItem('hb-auto-more')!=='off');
+  const [fillPaused,setFillPaused]=useState<string|null>(null);
+  useEffect(()=>{localStorage.setItem('hb-auto-more',autoMore?'on':'off')},[autoMore]);
+
   const wantsPlay = useRef(false);
   const [taste,setTaste]=useState(readTaste);
   const [upNext,setUpNext]=useState<string[]>([]);const nextRef=useRef(upNext);nextRef.current=upNext;
@@ -142,7 +145,7 @@ export function usePlayer() {
   useEffect(()=>{const key=(event:KeyboardEvent)=>{if(event.target instanceof HTMLElement&&(event.target.closest('input,textarea,select,[contenteditable=true],dialog')||settings||themesOpen||profileOpen||!profile.name))return;if(event.code==='Space'){event.preventDefault();toggle();}else if(event.ctrlKey&&event.key==='ArrowRight'){event.preventDefault();advance(1);}else if(event.ctrlKey&&event.key==='ArrowLeft'){event.preventDefault();advance(-1);}else if(event.ctrlKey&&event.key.toLowerCase()==='k'){event.preventDefault();document.querySelector<HTMLInputElement>('.header-search input')?.focus();}else if(event.ctrlKey&&event.key.toLowerCase()==='q'){event.preventDefault();setQueueOpen(v=>!v);}else if(event.key==='?')setShortcuts(true);};document.addEventListener('keydown',key);return()=>document.removeEventListener('keydown',key);});
   // Fix the gain for this deck before playback. Late measurements apply on the next play only.
   useEffect(()=>{const i=deckIndexRef.current;const gain=preferences.normalize?initialGain(currentId,track?.replayGainDb):1;gains.current[i]=gain;if(audio.current&&!fade.current)audio.current.volume=masterVolume.current*gain},[preferences.normalize]);
-  const queueIds=queue.map(item=>item.id).join('|');
+  const queueIds=useMemo(()=>queue.map(item=>item.id).join('|'),[queue]);
   useEffect(()=>{if(!preferences.preload&&!preferences.crossfade&&!fade.current)setDeckSource(1-deckIndexRef.current,'');},[preferences.preload,preferences.crossfade]);
   useEffect(()=>{const generation=++preloadGeneration.current;if((!preferences.preload&&!preferences.crossfade)||!playing||!track||shuffle||repeat==='one')return;const index=nextIndex(queue.length,queue.findIndex(item=>item.id===currentId),1,repeat,false,true);const next=queue.find(t=>t.id===upNext[0])||(index===null?undefined:queue[index]);if(!next?.catalogId||next.id===currentId||catalogPending)return;
     const other=decks.current[1-deckIndexRef.current];
@@ -271,13 +274,37 @@ export function usePlayer() {
       if (queue.some(t => t.id === previous)) { goingBack.current=true;select(previous!, playing);return; }
     }
     if(direction===-1){seek(0);return;}
-    if(direction===1&&nextRef.current.length&&!(ended&&repeat==='one')){const [id,...rest]=nextRef.current;nextRef.current=rest;setUpNext(rest);select(id,true);return;}
+    if(direction===1&&nextRef.current.length&&!(ended&&repeat==='one')){const [id,...rest]=nextRef.current;nextRef.current=rest;setUpNext(rest);
+      if(id===currentId){seek(0);void play()}else select(id,true)
+      return;}
     const index = nextIndex(queue.length, queue.findIndex(t => t.id === currentId), direction, repeat, shuffle, ended);
     if (index === null) { wantsPlay.current = false; setPlaying(false); return; }
     if (queue[index].id === currentId) { if (audio.current) audio.current.currentTime = 0; if (ended || playing) void play(); }
     else select(queue[index].id, ended || playing);
   }
-  useEffect(()=>{if(!playing||!track||repeat==='one'||upNext.length>=5||autoMore.current)return;autoMore.current=true;const existing=new Set(queue.map(t=>t.id));void searchCatalog(track.artist+' canciones similares',undefined,preferences.provider,true).then(found=>{const songs=found.filter(t=>!existing.has(t.id)&&!taste.excluded.includes(t.id)).slice(0,12).map(asTrack);if(songs.length){setQueue(items=>[...items,...songs.filter(t=>!items.some(x=>x.id===t.id))]);setUpNext(ids=>[...new Set([...ids,...songs.map(t=>t.id)])])}}).catch(()=>{}).finally(()=>{autoMore.current=false})},[currentId,playing,upNext.length,repeat]);
+  useEffect(()=>{setFillPaused(null)},[currentId]);
+  const needMore=upNext.length<5
+  useEffect(()=>{
+    if(!autoMore||fillPaused===currentId||!playing||!track||repeat==='one'||!needMore)return
+    const controller=new AbortController()
+    const existing=new Set(queue.map(t=>t.id))
+    const {signal}=controller
+    void searchCatalog(track.artist+' canciones similares',signal,preferences.provider,true).then(found=>{
+      if(signal.aborted)return
+      const songs=found.filter(t=>!existing.has(t.id)&&!taste.excluded.includes(t.id)).slice(0,12).map(asTrack)
+      if(!songs.length)return
+      setQueue(items=>{
+        const seen=new Set(items.map(t=>t.id))
+        return [...items,...songs.filter(t=>!seen.has(t.id)&&seen.add(t.id))]
+      })
+      setUpNext(ids=>{
+        if(ids.length>=5)return ids
+        const additions=[...new Set(songs.map(t=>t.id))].filter(id=>!ids.includes(id))
+        return additions.length?[...ids,...additions]:ids
+      })
+    }).catch(()=>{})
+    return ()=>controller.abort()
+  },[currentId,playing,needMore,repeat,autoMore,fillPaused,preferences.provider,taste.excluded])
   function seek(value: number) { finishFade(); const media = audio.current; if (!media) return; if (Number.isFinite(media.duration) && media.duration > 0) { media.currentTime = Math.min(value, media.duration); setTime(media.currentTime); } else { pendingSeek.current = value; } }
   function asTrack(item:Track|CatalogTrack):Track{return {music:item.music,credits:item.credits,albumId:item.albumId,artists:item.artists,id:item.id,title:item.title,artist:item.artist,cover:item.cover,duration:item.duration,catalogId:'catalogId' in item?item.catalogId:item.id,album:'album' in item?item.album:item.genre,src:'src' in item?item.src:'',color:'#9476a8'};}
   function remember(item:Track|CatalogTrack){const song=asTrack(item);setQueue(items=>items.some(t=>t.id===song.id)?items:[...items,song]);return song;}
@@ -349,5 +376,5 @@ export function usePlayer() {
       onEnded={e=>{if(e.currentTarget!==audio.current)return;if(sleepTrack===currentId){setSleepTrack('');wantsPlay.current=false;setPlaying(false);return;}advance(1,true);}}
       onError={e=>{e.currentTarget.dataset.failed='true';if(e.currentTarget===audio.current&&source.url)void handleAudioError();}}/>)}
   </>;
-  return {mediaNodes,profile,saveProfile,profileOpen,setProfileOpen,audio,decks,deckIndex,setDeckIndex,deckIndexRef,deckSources,setDeckSources,fade,preloadRevision,setPreloadRevision,gains,gainStatus,setGainStatus,masterVolume,autoTransition,preloadGeneration,mediaError,finishFade,startFade,setDeckSource,urls,coverInput,expandedPanel,menuPanel,expandTrigger,history,wantsPlay,taste,setTaste,upNext,setUpNext,nextRef,queueOpen,setQueueOpen,importOpen,setImportOpen,sleepTrack,setSleepTrack,artistProfile,setArtistProfile,prepared,shortcuts,setShortcuts,sleepOpen,setSleepOpen,sleepAt,setSleepAt,dragged,listened,queue,setQueue,currentId,setCurrentId,playing,setPlaying,time,setTime,duration,setDuration,volume,setVolume,repeat,setRepeat,shuffle,setShuffle,favorites,setFavorites,view,setView,font,setFont,lyricsFont,setLyricsFont,starting,setStarting,loadingAudio,setLoadingAudio,catalogPending,setCatalogPending,catalogRequest,recovered,pendingSeek,needsResolve,searchText,setSearchText,searchRequest,setSearchRequest,playlists,setPlaylists,expanded,setExpanded,menu,setMenu,settings,setSettings,themes,preferences,setPreferences,themesOpen,setThemesOpen,light,setLight,themeLight,logo,motion,setMotion,message,setMessage,track,officialArt,lyricPrefs,translateLyrics,setTranslateLyrics,translationFrom,setTranslationFrom,translationTo,setTranslationTo,automaticLyrics,lyricLines,translation,updatePlaylists,isFavorite,queueIds,handleMetadata,play,playCatalog,handleAudioError,toggle,select,advance,seek,asTrack,remember,songActions,startMix,startSession,favorite,patchTrack,importCover,applyCover,openExpanded,closeExpanded,remove,downloadCurrent,lyricTools};
+  return {mediaNodes,profile,saveProfile,profileOpen,setProfileOpen,audio,decks,deckIndex,setDeckIndex,deckIndexRef,deckSources,setDeckSources,fade,preloadRevision,setPreloadRevision,gains,gainStatus,setGainStatus,masterVolume,autoTransition,preloadGeneration,mediaError,finishFade,startFade,setDeckSource,urls,coverInput,expandedPanel,menuPanel,expandTrigger,history,wantsPlay,taste,setTaste,upNext,setUpNext,autoMore,setAutoMore,setFillPaused,nextRef,queueOpen,setQueueOpen,importOpen,setImportOpen,sleepTrack,setSleepTrack,artistProfile,setArtistProfile,prepared,shortcuts,setShortcuts,sleepOpen,setSleepOpen,sleepAt,setSleepAt,dragged,listened,queue,setQueue,currentId,setCurrentId,playing,setPlaying,time,setTime,duration,setDuration,volume,setVolume,repeat,setRepeat,shuffle,setShuffle,favorites,setFavorites,view,setView,font,setFont,lyricsFont,setLyricsFont,starting,setStarting,loadingAudio,setLoadingAudio,catalogPending,setCatalogPending,catalogRequest,recovered,pendingSeek,needsResolve,searchText,setSearchText,searchRequest,setSearchRequest,playlists,setPlaylists,expanded,setExpanded,menu,setMenu,settings,setSettings,themes,preferences,setPreferences,themesOpen,setThemesOpen,light,setLight,themeLight,logo,motion,setMotion,message,setMessage,track,officialArt,lyricPrefs,translateLyrics,setTranslateLyrics,translationFrom,setTranslationFrom,translationTo,setTranslationTo,automaticLyrics,lyricLines,translation,updatePlaylists,isFavorite,queueIds,handleMetadata,play,playCatalog,handleAudioError,toggle,select,advance,seek,asTrack,remember,songActions,startMix,startSession,favorite,patchTrack,importCover,applyCover,openExpanded,closeExpanded,remove,downloadCurrent,lyricTools};
 }
