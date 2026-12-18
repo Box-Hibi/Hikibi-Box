@@ -17,7 +17,7 @@ export function validateSkin(value:unknown):Skin{
  !Number.isInteger(v.corners)||v.corners<0||v.corners>32)throw Error('El archivo no corresponde al formato de interfaces de HiKibi Box.')
  const [r,g,b]=[1,3,5].map(i=>parseInt(v.accent.slice(i,i+2),16))
  if(.2126*r+.7152*g+.0722*b<145)throw Error('Elige un acento más claro para que el texto sea legible.')
- return {...v,name:v.name.trim()}
+ return {...v,room:v.room==='radio'?'radio':'base',name:v.name.trim()}
 }
 function read(){
  try{
@@ -42,7 +42,7 @@ export default function Interfaces(){
  async function gallery(){
    loading(true);report('')
    try{
-    const r=await fetch('https://raw.githubusercontent.com/Box-Hibi/Hikibi-Box/pc17-studio/community/themes.json',{credentials:'omit',signal:AbortSignal.timeout(9000)})
+    const r=await fetch('https://raw.githubusercontent.com/Box-Hibi/Hikibi-Box/pc18/community/themes.json',{credentials:'omit',signal:AbortSignal.timeout(9000)})
     if(!r.ok||Number(r.headers.get('content-length'))>131072)throw Error()
     const text=await r.text()
     if(text.length>131072)throw Error()
@@ -63,7 +63,7 @@ export default function Interfaces(){
  function save(items:Skin[],i:number){
   try{localStorage.setItem(key,JSON.stringify({items:items.slice(2),index:i}))}
   catch{report('No se pudo guardar el diseño. Libera espacio y vuelve a intentarlo.');return}
-  setRoom(items[i].room||'base',items[i].corners,items[i].size??162,items[i].gap??16);apply(items[i]);set({list:items,index:i});show(undefined);edit(undefined);report('Interfaz activa · '+items[i].name)
+  setRoom(items[i].room||studio.layout,items[i].corners,items[i].size??162,items[i].gap??16);apply(items[i]);set({list:items,index:i});show(undefined);edit(undefined);report('Interfaz activa · '+items[i].name)
  }
  async function load(file?:File){
   if(!file)return
@@ -93,7 +93,7 @@ export default function Interfaces(){
    if(list.length>=14){report('Quita un diseño para instalar otro.');return}
    save([...list,s],list.length)
  }}>{sample(s)}<strong>{s.name}</strong><small>Instalar y aplicar</small></button>)}</div></>}
- <button onClick={()=>void navigator.clipboard.writeText('https://github.com/Box-Hibi/Hikibi-Box/tree/pc17-studio/community').then(()=>report('Enlace de la galería copiado para Discord.')).catch(()=>report('No se pudo copiar el enlace.'))}>Copiar enlace de la comunidad</button>
+ <button onClick={()=>void navigator.clipboard.writeText('https://github.com/Box-Hibi/Hikibi-Box/tree/pc18/community').then(()=>report('Enlace de la galería copiado para Discord.')).catch(()=>report('No se pudo copiar el enlace.'))}>Copiar enlace de la comunidad</button>
  </div><div className="hb-options">{list.map((s,i)=><button key={s.name} type="button" aria-pressed={index===i} onClick={()=>save(list,i)}>
  {sample(s)}<strong>{s.name}</strong><small>{index===i?'En uso':s.layout==='studio'?'Panel lateral fijo':'Barra desplegable'}</small></button>)}</div>
  <div className="hb-actions">
@@ -106,8 +106,8 @@ export default function Interfaces(){
  {draft&&<div className="hb-editor">
  {sample(draft)}
  <label>Nombre<input maxLength={36} placeholder="Mi interfaz" value={draft.name} onChange={e=>edit({...draft,name:e.target.value})}/></label>
- <label>Distribución<select value={draft.layout} onChange={e=>edit({...draft,layout:e.target.value as Skin['layout']})}><option value="classic">Original</option><option value="studio">Aurora</option></select></label>
- <label>Modo de escritorio<select value={draft.room||'base'} onChange={e=>edit({...draft,room:e.target.value})}><option value="base">Clásica</option><option value="radio">Cabina</option><option value="wall">Mosaico</option><option value="list">Archivo</option></select></label>
+ <label>Navegación<select value={draft.layout} onChange={e=>edit({...draft,layout:e.target.value as Skin['layout']})}><option value="classic">Desplegable</option><option value="studio">Fija</option></select></label>
+ <label>Modo de escritorio<select value={draft.room||'base'} onChange={e=>edit({...draft,room:e.target.value})}><option value="base">Clásica</option><option value="radio">Cabina</option></select></label>
  <label>Fondo<select value={draft.shade} onChange={e=>edit({...draft,shade:e.target.value as Skin['shade']})}><option value="ink">Grafito</option><option value="ocean">Océano</option><option value="plum">Ciruela</option></select></label>
  <label>Color de acento<input type="color" value={draft.accent} onChange={e=>edit({...draft,accent:e.target.value})}/></label>
  <label>Espaciado<select value={draft.spacing} onChange={e=>edit({...draft,spacing:e.target.value as Skin['spacing']})}><option value="normal">Normal</option><option value="compact">Compacto</option></select></label>

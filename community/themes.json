@@ -13,7 +13,7 @@
   },
   {
     "name": "Pacífico",
-    "room": "wall",
+    "room": "base",
     "shade": "ocean",
     "accent": "#81eac0",
     "size": 185,
@@ -25,7 +25,7 @@
   },
   {
     "name": "Vinilo",
-    "room": "list",
+    "room": "radio",
     "shade": "ink",
     "accent": "#f7cf86",
     "size": 122,
@@ -61,7 +61,7 @@
   },
   {
     "name": "Ámbar",
-    "room": "wall",
+    "room": "base",
     "shade": "plum",
     "accent": "#ffcd88",
     "size": 212,

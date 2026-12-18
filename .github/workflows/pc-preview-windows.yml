@@ -1,17 +1,108 @@
-name: PC18 native check
+name: HiKibi Box PC 18 Windows
 on:
   push:
     branches: [pc18]
+  workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
+concurrency:
+  group: hikibi-pc18
+  cancel-in-progress: true
 jobs:
-  check:
+  windows:
     runs-on: windows-2025
+    env:
+      HIKIBI_DISCORD_CLIENT_ID: ${{ vars.HIKIBI_DISCORD_CLIENT_ID }}
+    defaults:
+      run:
+        working-directory: desktop/pc-catalog
+        shell: pwsh
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
       - uses: dtolnay/rust-toolchain@stable
-      - run: |
-          Set-Location desktop/pc-catalog
-          New-Item -ItemType Directory -Force src-tauri/target/newpipe,tools/audio,dist
-          New-Item -ItemType File -Force src-tauri/target/libmpv-2.dll,dist/index.html
-      - run: cargo check --manifest-path desktop/pc-catalog/src-tauri/Cargo.toml --lib
+      - name: Install frontend and test
+        run: |
+          npm install --no-audit --no-fund
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          npm test
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          npm run build
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Prepare playback resources
+        run: |
+          New-Item -ItemType Directory -Force src-tauri/target/newpipe, tools/audio | Out-Null
+          Copy-Item (Get-Command node.exe).Source tools/audio/node.exe
+          $release = Invoke-RestMethod 'https://api.github.com/repos/yt-dlp/yt-dlp/releases/latest'
+          $asset = $release.assets | Where-Object name -eq 'yt-dlp.exe'
+          $sum = $release.assets | Where-Object name -eq 'SHA2-256SUMS'
+          if (!$asset -or !$sum) { throw 'Missing audio engine release assets' }
+          Invoke-WebRequest $asset.browser_download_url -OutFile tools/audio/yt-dlp.exe
+          Invoke-WebRequest $sum.browser_download_url -OutFile tools/audio/download-checksums.txt
+          $checks = Get-Content tools/audio/download-checksums.txt -Raw
+          $match = [regex]::Match($checks, '(?m)^([a-fA-F0-9]{64})[ \t]+\*?yt-dlp\.exe[ \t\r]*$')
+          $expected = if ($match.Success) { $match.Groups[1].Value } elseif ($asset.digest -match '^sha256:([a-fA-F0-9]{64})$') { $Matches[1] } else { throw 'No published SHA256 for yt-dlp.exe' }
+          $actual = (Get-FileHash tools/audio/yt-dlp.exe -Algorithm SHA256).Hash
+          Write-Host "Published SHA256: $expected; downloaded SHA256: $actual"
+          if ($actual -ne $expected) { throw 'Audio engine checksum mismatch' }
+          Remove-Item tools/audio/download-checksums.txt
+          ./scripts/mpv-setup.ps1
+          # Resolve the original NewPipe dependency and transitive JARs using Gradle.
+          @'
+          plugins { id 'java' }
+          repositories { mavenCentral(); maven { url 'https://jitpack.io' } }
+          dependencies { implementation 'com.github.TeamNewPipe:NewPipeExtractor:v0.27.1'; implementation 'com.squareup.okhttp3:okhttp:5.5.0' }
+          tasks.register('copyRuntime', Copy) { from configurations.runtimeClasspath; into file('jars') }
+          '@ | Set-Content -Encoding utf8 src-tauri/target/newpipe-build.gradle
+          New-Item -ItemType Directory -Force src-tauri/target/newpipe-deps | Out-Null
+          Copy-Item src-tauri/target/newpipe-build.gradle src-tauri/target/newpipe-deps/build.gradle
+          "rootProject.name = 'hikibi-newpipe'" | Set-Content src-tauri/target/newpipe-deps/settings.gradle
+          gradle -p src-tauri/target/newpipe-deps copyRuntime --no-daemon
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          Copy-Item src-tauri/target/newpipe-deps/jars/*.jar src-tauri/target/newpipe/
+          javac --release 17 -cp 'src-tauri/target/newpipe/*' -d src-tauri/target/newpipe scripts/PipeProbe.java
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Build native Windows executable
+        run: |
+          cargo test --manifest-path src-tauri/Cargo.toml --lib
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          npm run tauri -- build --no-bundle
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Package EXE installer
+        run: |
+          New-Item -ItemType Directory -Force release/integral-18/tools/audio,release/integral-18/licenses | Out-Null
+          Copy-Item src-tauri/target/release/hikibibox.exe release/integral-18/
+          Copy-Item src-tauri/target/libmpv-2.dll release/integral-18/
+          Copy-Item src-tauri/target/newpipe release/integral-18/newpipe -Recurse
+          Copy-Item tools/audio/* release/integral-18/tools/audio/
+          Copy-Item licenses/* release/integral-18/licenses/
+          Copy-Item src-tauri/media release/integral-18/media -Recurse
+          if ((Get-ChildItem release/integral-18/media/*.ico).Count -ne 3) { throw 'Missing taskbar icons' }
+          Copy-Item README.md release/integral-18/
+          $nsis = 'C:\Program Files (x86)\NSIS\makensis.exe'
+          if (!(Test-Path $nsis)) { choco install nsis -y --no-progress; if ($LASTEXITCODE) { exit $LASTEXITCODE } }
+          (Get-Content scripts/pc-preview.nsi -Raw).Replace('PC 07','PC 18').Replace('PC-07','PC-18').Replace('integral-07','integral-18') | Set-Content scripts/pc-preview-18.nsi
+          & $nsis scripts/pc-preview-18.nsi
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          if (!(Test-Path release/HiKibi-Box-PC-18-Windows-x64.exe)) { throw 'Installer missing' }
+          Get-FileHash release/HiKibi-Box-PC-18-Windows-x64.exe | Format-List
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HiKibi-Box-PC-18-Windows-x64
+          path: desktop/pc-catalog/release/HiKibi-Box-PC-18-Windows-x64.exe
+          if-no-files-found: error
+      - name: Save installer as a draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag="pc-0.1.0-preview.18-build.${{ github.run_number }}"
+          gh release create $tag release/HiKibi-Box-PC-18-Windows-x64.exe --target "${{ github.sha }}" --draft --prerelease --title 'HiKibi Box PC 18 - Windows' --notes 'Clásica y Cabina con vistas previas, controles en la barra de tareas, carga animada de artistas y acceso a la comunidad.'
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+
+          gh release view $tag --json url,assets --jq '{url:.url,download:.assets[0].url,size:.assets[0].size}'

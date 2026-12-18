@@ -19,14 +19,14 @@ function resolveClip(track:Track,exclude?:string){
  pending.set(request,task);return task;
 }
 export default function VideoPanel({track,playing,clock}:{track?:Track;playing:boolean;clock:()=>number}){
- const [ready,setReady]=useState(false);const [url,setUrl]=useState(''),[status,setStatus]=useState('Buscando videoclipâ€¦');
+ const [ready,setReady]=useState(false);const [url,setUrl]=useState(''),[status,setStatus]=useState('Buscando videoclip');
  const ref=useRef<HTMLVideoElement>(null),clockRef=useRef(clock),lastSeek=useRef(-Infinity);clockRef.current=clock;
  const [exclude,retry]=useState<string>();
  const clipId=useRef('');
  useEffect(()=>{
   let live=true;
-  setReady(false);setUrl('');setStatus('Buscando videoclipâ€¦');
-  if(!track||(!track.title&&!track.catalogId)){setStatus('Video no disponible para esta canciÃ³n.');return}
+  setReady(false);setUrl('');setStatus('Buscando videoclip');
+  if(!track||(!track.title&&!track.catalogId)){setStatus('Video no disponible para esta canción.');return}
   resolveClip(track,exclude).then(r=>{if(live){clipId.current=r.id;setUrl(r.url);setStatus('')}})
    .catch(()=>{if(live)setStatus('No hay un videoclip disponible para esta canción.')});
   return()=>{live=false};
@@ -39,5 +39,5 @@ export default function VideoPanel({track,playing,clock}:{track?:Track;playing:b
  const timer=playing?window.setInterval(()=>{if(!document.hidden&&!v.paused&&v.readyState>=3)align()},1000):undefined;
  if(document.hidden)v.pause();
  return()=>{clearInterval(timer);audio?.removeEventListener('seeked',onSeek);document.removeEventListener('visibilitychange',visibility)}},[playing,url]);
- return <>{!ready&&track?.cover&&<img key={track.cover} className="pc13-video-cover" onError={e=>e.currentTarget.style.visibility="hidden"} src={track.cover} alt=""/>}{url&&<video style={{opacity:ready?1:0}} ref={ref} src={url} muted playsInline preload="auto" onCanPlay={()=>{setReady(true);align(true);if(playing&&!document.hidden)void ref.current?.play().catch(()=>{})}} onError={()=>{setReady(false);setUrl('');if(!exclude&&clipId.current)retry(clipId.current);else setStatus('Video no disponible. La música sigue sonando.')}}/>}{status&&<p className="video-status">{status}</p>}</>
+ return <>{!ready&&track?.cover&&<img key={track.cover} className="pc13-video-cover" onError={e=>e.currentTarget.style.visibility="hidden"} src={track.cover} alt=""/>}{url&&<video style={{opacity:ready?1:0}} ref={ref} src={url} muted playsInline preload="auto" onCanPlay={()=>{setReady(true);align(true);if(playing&&!document.hidden)void ref.current?.play().catch(()=>{})}} onError={()=>{setReady(false);setUrl('');if(!exclude&&clipId.current)retry(clipId.current);else setStatus('Video no disponible. La música sigue sonando.')}}/>}{status&&<p role="status" className="video-status">{status}{status==='Buscando videoclip'&&<i className="videoDots18" aria-hidden="true"/>}</p>}</>
 }

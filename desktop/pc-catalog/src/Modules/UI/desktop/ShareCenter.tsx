@@ -1,3 +1,4 @@
+import {Community} from './Panel18'
 import {useState} from 'react'
 import type {Player} from './Desktop'
 import type {Track} from '../usePlayer'
@@ -47,7 +48,7 @@ export default function ShareCenter({p}:{p:Player}){
   p.updatePlaylists([...p.playlists,{id:crypto.randomUUID(),name:c.name||'Lista compartida',trackIds:ids}])
   set('');show(undefined);say('Lista añadida a tu biblioteca.')
  }
- return <><h1>Compartir música</h1><section className="h17-box">
+ return <><h1>Comunidad</h1><Community compact/><section className="h17-box">
   <h2>Recibir de un amigo</h2>
   <p>Pega el enlace completo de HiKibi que recibiste en Discord. También puedes abrir una lista .txt. Los enlaces contienen los títulos y artistas, sin cuentas ni servidores de listas.</p>
   <input className="h17-input" aria-label="Enlace compartido" placeholder="Pega aquí el enlace de HiKibi" value={link} onChange={e=>{set(e.target.value);show(undefined)}}/>

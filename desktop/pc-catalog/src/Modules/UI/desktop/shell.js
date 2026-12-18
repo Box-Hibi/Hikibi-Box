@@ -5,7 +5,7 @@ const I=(n,f)=>`<svg viewBox="0 0 24 24" fill="${f?'currentColor':'none'}" strok
 const sd=(cx,cy,R,tn,rot=0)=>{let d='',n=Math.round(tn*44);for(let k=0;k<=n;k++){const t=k/n,a=t*tn*6.2832+rot,r=R*(1-t*.94);d+=(k?'L':'M')+(cx+r*Math.cos(a)).toFixed(1)+' '+(cy+r*Math.sin(a)).toFixed(1)}return d};
 const spin=()=>`<svg viewBox="0 0 32 32"><path d="${sd(16,16,13,2.4)}" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const T={inicio:'home',biblioteca:'lib',descargas:'dl',artistas:'mic',social:'soc'};
-const NM={inicio:'Inicio',biblioteca:'Biblioteca',descargas:'Descargas',artistas:'Artistas',social:'Social'};
+const NM={inicio:'Inicio',biblioteca:'Biblioteca',descargas:'Descargas',artistas:'Artistas',social:'Comunidad'};
 const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 const cv=(h,c='')=>`<div class="cv ${c}" style="--h:${h}"></div>`;
 const swap=f=>document.startViewTransition&&!document.documentElement.hasAttribute('data-still')?document.startViewTransition(f):f();

@@ -1,3 +1,4 @@
+import {openServer} from './Panel18'
 import {useStudio,useBridge,Skeleton} from './Studio17'
 import {sendMix} from './ShareCenter'
 import './studio16.css'
@@ -87,6 +88,7 @@ export default function Desktop(){
  const [loadedQuery,markLoaded]=useState('')
  const [query,setQuery]=useState(''),[results,setResults]=useState<Track[]>([]),[busy,setBusy]=useState(false),[error,setError]=useState('')
  const [discover,setDiscover]=useState<Track[]>([])
+ const [finding,discovering]=useState(false)
  const [downloads,setDownloads]=useState<Record<string,string>>({})
  useAmbientCover(track?.cover,p.expanded&&mode!=='video')
  const [popup,setPopup]=useState(''),[target,setTarget]=useState<Track>(),[pos,setPos]=useState([0,0])
@@ -201,7 +203,8 @@ export default function Desktop(){
   return()=>{ctrl.abort();clearTimeout(timer)}
  },[page,detail,query,preferences.provider,preferences.musicOnly,request,inLyrics,scope,online])
  useEffect(()=>{
-  if(page!=='inicio'||discover.length>=36)return
+  if(!['inicio','artistas'].includes(page)||discover.length>=36||!online)return
+  discovering(true)
   const ctrl=new AbortController()
   void (async()=>{
    let items:Track[]=[]
@@ -212,9 +215,10 @@ export default function Desktop(){
     items=list([...items,...found.map(p.asTrack)])
     setDiscover(items)
    }
+   if(!ctrl.signal.aborted)discovering(false)
   })()
   return()=>ctrl.abort()
- },[page,preferences.provider])
+ },[page,preferences.provider,online])
  useLayoutEffect(()=>{
   document.body.style.fontSize=preferences.uiSize+'px'
   document.body.style.fontFamily=customFont?fonts[p.font].family:''
@@ -307,7 +311,7 @@ export default function Desktop(){
    if(!e.composedPath().includes(el('queue'))&&!(e.target as Element).closest('[data-a=que],#mn'))p.setQueueOpen(false)
    if(!b)return
    const a=api.current,v=b.dataset.v||''
-   if(b.matches('.soc a'))return
+   if(b.matches('.soc a')){if(b.getAttribute('href')?.includes('discord.gg/')){e.preventDefault();openServer()}return}
    switch(b.dataset.a){
     case 'go':go(v);break
     case 'bell':setPopup(x=>x==='bell'?'':'bell');break
@@ -375,6 +379,7 @@ export default function Desktop(){
   const home=list([...picks.today,...discover]).filter(t=>!taste.excluded.includes(t.id))
   switch(page){
    case 'inicio':return <>
+    <div className="home18"><div><small>HIKIBI BOX</small><h1>Tu música</h1></div><button onClick={()=>go('ajustes')}>Personalizar</button></div>
     <div className="s16-tabs">{['Para ti','Recientes','Favoritos','Descubrir'].map(k=><button key={k} aria-pressed={homeTab===k} onClick={()=>homeFilter(k)}>{k}</button>)}</div>
     {homeTab!=='Para ti'?<section><h1>{homeTab}</h1>{rows(homeTab==='Recientes'?picks.recent:homeTab==='Favoritos'?get(favorites):picks.fresh.length?picks.fresh:discover)}</section>:<>
     {studio.feature&&preferences.showDiscovery&&<section className="s16-feature">
@@ -394,7 +399,7 @@ export default function Desktop(){
     {shelf('Descubre algo nuevo',picks.fresh.length?picks.fresh:discover.slice(4))}{shelf('Para concentrarte',picks.mixes[2]?.length?picks.mixes[2]:discover.slice(2))}
     {shelf('Más escuchadas',picks.most)}{shelf('Marcadores rápidos',picks.bookmarks)}
     {!online&&<p className="sub">Sin conexión · Tu música descargada sigue disponible.</p>}
-    {!home.length&&online&&<p className="sub">Busca una canción o un artista para empezar.</p>}
+    {!home.length&&finding&&online&&<Skeleton/>}{!home.length&&!finding&&online&&<p className="sub">Busca una canción o un artista para empezar.</p>}
    </>}</>
    case 'buscar':return <><h1>Resultados</h1>
     <div className="s16-tabs">{[['all','Todo'],['local','Biblioteca'],['favorites','Favoritos'],['offline','Descargas'],['lyrics','En tus letras']].map(([k,name])=>
@@ -431,7 +436,7 @@ export default function Desktop(){
     const pool=[...queue,...discover,...results].flatMap(t=>t.credits||[])
     const suggestions=[...new Map(pool.filter(x=>!following.some(f=>f.id?f.id===x.id:f.name===x.name)).map(x=>[x.id,x])).values()]
     for(const name of artists)if(!pool.some(x=>x.name===name)&&!taste.artists.includes(name))suggestions.push({name,id:''})
-    return <Suspense><Artists key={page+(person?.id||detail)} person={page==='artista'?person:undefined} following={following} suggestions={suggestions} visit={a=>artist(a.name,a.id,a.photo)} back={()=>go('artistas')} follow={follow} rows={rows} convert={p.asTrack}/></Suspense>
+    return <Suspense fallback={<Skeleton/>}><Artists key={page+(person?.id||detail)} person={page==='artista'?person:undefined} following={following} suggestions={suggestions} loading={finding&&online} visit={a=>artist(a.name,a.id,a.photo)} back={()=>go('artistas')} follow={follow} rows={rows} convert={p.asTrack}/></Suspense>
    }
    case 'social':case 'perfil':return <Suspense><Profile p={p} social={page==='social'}/></Suspense>
    case 'ajustes':return <SettingsDialog embedded onClose={()=>go('inicio')} onThemes={()=>p.setThemesOpen(true)} onProfile={()=>go('perfil')} light={p.themeLight} onLight={p.setLight} motion={p.motion} onMotion={p.setMotion} font={p.font} onFont={v=>{enableFont(true);p.setFont(v)}} lyricsFont={p.lyricsFont} onLyricsFont={v=>{enableLyrics(true);p.setLyricsFont(v)}} preferences={preferences} onPreferences={p.setPreferences} volume={p.volume} onVolume={p.setVolume} onClearCache={clearMusicCache} onShortcuts={()=>p.setShortcuts(true)}/>
@@ -466,7 +471,7 @@ export default function Desktop(){
  const lyricAt=(i:number)=>i>=0&&p.lyricLines[i]?{id:currentId+'-'+i,text:p.lyricLines[i].text}:null;
  const lyricProps={previous:lyricAt(activeIndex-1),current:lyricAt(activeIndex),next:lyricAt(activeIndex+1),unavailable:!p.lyricLines.length,resetKey:currentId};
  useEffect(()=>{if(mode!=='video'||!p.expanded)return;const root=el('imm');let timer:number;const hide=()=>{window.clearTimeout(timer);root.classList.remove('pc10-controls-visible')};const schedule=()=>{window.clearTimeout(timer);timer=window.setTimeout(()=>{if(!root.querySelector('.bar:hover,.meta:hover,.bar:focus-within,.meta:focus-within'))hide()},2500)};const show=()=>{root.classList.add('pc10-controls-visible');schedule()};root.addEventListener('pointermove',show);root.addEventListener('focusin',show);root.addEventListener('focusout',schedule);root.addEventListener('pointerleave',hide);show();return()=>{hide();root.removeEventListener('pointermove',show);root.removeEventListener('focusin',show);root.removeEventListener('focusout',schedule);root.removeEventListener('pointerleave',hide)}},[mode,p.expanded]);
- const content=useMemo(view,[online,studio,homeTab,matches,scope,order,p.font,p.lyricsFont,p.volume,page,tab,detail,results,query,busy,error,discover,currentId,queue,sel,downloads,favorites,taste,playlists,profile,alerts,p.motion,p.playing,preferences,inLyrics,descriptions,person,followed])
+ const content=useMemo(view,[finding,online,studio,homeTab,matches,scope,order,p.font,p.lyricsFont,p.volume,page,tab,detail,results,query,busy,error,discover,currentId,queue,sel,downloads,favorites,taste,playlists,profile,alerts,p.motion,p.playing,preferences,inLyrics,descriptions,person,followed])
  const [welcomeName,setWelcomeName]=useState('')
  const needsName=welcome&&(!profile.name.trim()||profile.name==='Invitado')
  useEffect(()=>{el('wel').classList.toggle('on',needsName)},[needsName])

@@ -1,11 +1,12 @@
 name: HiKibi gallery updates
 on:
   push:
-    branches: [pc17-studio]
+    branches: [pc18]
     paths: [community/themes.json]
 permissions: {}
 jobs:
   notify:
+    if: github.event.head_commit.message != 'PC18 desktop and Windows installer'
     runs-on: ubuntu-latest
     steps:
       - name: Notify configured gallery channel
@@ -13,4 +14,4 @@ jobs:
           CHANNEL: ${{ secrets.HIKIBI_GALLERY_WEBHOOK }}
         run: |
           if [[ "$CHANNEL" != https://discord.com/api/webhooks/* ]]; then exit 0; fi
-          curl --silent --show-error --fail --max-time 15 -H 'Content-Type: application/json' -d '{"content":"Nuevos diseños en HiKibi Box. Abre Ajustes → Apariencia → Explorar en GitHub. https://github.com/Box-Hibi/Hikibi-Box/tree/pc17-studio/community","allowed_mentions":{"parse":[]}}' "$CHANNEL"
+          curl --silent --show-error --fail --max-time 15 -H 'Content-Type: application/json' -d '{"content":"Nuevos diseños en HiKibi Box. Abre Ajustes → Temas → Explorar en GitHub. https://github.com/Box-Hibi/Hikibi-Box/tree/pc18/community","allowed_mentions":{"parse":[]}}' "$CHANNEL"

@@ -46,22 +46,6 @@ html[data-room=radio] .s16-quick{grid-template-columns:repeat(2,minmax(0,1fr))}
 html[data-room=radio] .s16-art{display:none}
 html[data-room=radio] #queue{right:306px;bottom:22px}
 }
-html[data-room=wall] #main .shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--hb-size)),1fr));max-height:65vh;overflow:auto;scrollbar-width:thin}
-html[data-room=wall] #main .shelf .card{width:100%!important;position:relative;overflow:hidden;border-radius:var(--hb-round)}
-html[data-room=wall] #main .shelf .card:first-child{grid-column:span 2;grid-row:span 2}
-html[data-room=wall] #main .shelf .card .cv{height:auto;aspect-ratio:1}
-html[data-room=wall] #main .s16-feature{display:none}
-html[data-room=wall] #main .s16-quick button{flex-direction:column;align-items:start;padding:0;position:relative}
-html[data-room=wall] #main .s16-quick .cv{width:100%;height:auto;aspect-ratio:1.7;object-fit:cover}
-html[data-room=wall] #main .s16-quick span{position:absolute;bottom:0;left:0;width:100%;padding:35px 15px 15px;background:linear-gradient(transparent,#000e);color:white}
-html[data-room=list] #main :is(.s16-feature,.personal-mixes,.s16-quick){display:none}
-html[data-room=list] #main .shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));max-height:410px;overflow:auto;gap:4px!important}
-html[data-room=list] #main .shelf .card{display:grid;grid-template-columns:48px minmax(0,1fr);gap:1px 12px;align-items:center;width:100%!important;background:#8881;padding:6px;border-radius:8px}
-html[data-room=list] #main .shelf .cv{width:46px;height:46px;grid-row:span 2}
-html[data-room=list] #main .shelf .card :is(b,small){margin:0;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
-html[data-room=list] #main .row{padding-block:4px}
-html[data-room=list] body #dock{border-radius:8px;bottom:8px}
-@media(max-width:600px){html[data-room=wall] #main .shelf .card:first-child{grid-column:auto;grid-row:auto}.h17-box{padding:10px}.h17-range{gap:5px;grid-template-columns:85px 1fr 50px}}
 .h17-skeleton{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));padding-block:15px}
 .h17-skeleton i,.h17-skeleton span{display:block;border-radius:12px;background:#8882}
 .h17-skeleton i{height:clamp(80px,13vw,165px)}

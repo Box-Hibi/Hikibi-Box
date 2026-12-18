@@ -1,3 +1,5 @@
+import {Curve,DiscordLink,Preview} from './Panel18'
+import './design18.css'
 import {useEffect,useRef,useSyncExternalStore,useState} from 'react'
 import {invoke,isTauri} from '@tauri-apps/api/core'
 import {listen} from '@tauri-apps/api/event'
@@ -13,6 +15,8 @@ function read():Prefs{
  try{return {...defaults,auto:localStorage.getItem('hb-auto-more')!=='off',...JSON.parse(localStorage.getItem(key)||'{}')}}catch{return defaults}
 }
 let value=read()
+if(value.layout!=='radio')value.layout='base'
+if(!localStorage.getItem('hb18-profile')){value.discord='';value.broadcast=false;try{localStorage.setItem(key,JSON.stringify(value));localStorage.setItem('hb18-profile','1')}catch{}}
 const watchers=new Set<()=>void>()
 function subscribe(cb:()=>void){watchers.add(cb);return ()=>{watchers.delete(cb)}}
 export function useStudio(){return useSyncExternalStore(subscribe,()=>value)}
@@ -44,18 +48,32 @@ export function useBridge(p:Player){
   if(!isTauri())return
   const control=(k:string)=>{
    const a=ref.current
+   if(k==='save'){
+    if(a.track){a.songActions.onLike(a.track);a.setMessage(a.favorites.includes(a.track.id)?'Quitada de favoritos':'Guardada en favoritos')}
+    return
+   }
    if(k==='next'||k==='back')a.advance(k==='next'?1:-1)
    else if(k==='toggle'||k==='play'&&!a.playing||k==='pause'&&a.playing)a.toggle()
   }
   const handlers=[
    listen<string>('hb-control',e=>control(e.payload)),
    listen<number>('hb-seek',e=>ref.current.seek(e.payload)),
-   listen<{id:number}>('hb-toolbar',e=>control(['','back','toggle','next'][e.payload.id])),
+   listen<number>('hb-toolbar',e=>control(['','save','back','toggle','next'][e.payload])),
    listen<string>('hb-discord',e=>report(e.payload))
   ]
-  const timer=setTimeout(()=>void invoke('setup_toolbar').catch(()=>report('Windows no pudo activar la barra de tareas.')),900)
-  return()=>{clearTimeout(timer);handlers.forEach(f=>void f.then(stop=>stop()))}
+  return()=>{handlers.forEach(f=>void f.then(stop=>stop()))}
  },[])
+ const liked=p.favorites.includes(p.currentId)
+ useEffect(()=>{
+  if(!isTauri())return
+  let live=true,timer=0,retries=0
+  const sync=async()=>{
+    const ok=await invoke<boolean>('setup_toolbar',{playing:p.playing,liked}).catch(()=>false)
+    if(live&&!ok&&retries++<5)timer=window.setTimeout(sync,1200)
+  }
+  void sync()
+  return()=>{live=false;clearTimeout(timer)}
+ },[liked,p.playing,p.currentId])
  useEffect(()=>{
    if(!isTauri())return
    const send=()=>{
@@ -95,23 +113,24 @@ export function Options({area}:{area:string}){
  }
  if(area==='audio')return <div className="h17-box">
   <h2>Ecualizador</h2>{toggle('eq','Activar las diez bandas')}
-  <div className="h17-presets">{Object.entries(presets).map(([name,bands])=><button key={name} aria-pressed={v.eq&&String(v.bands)===String(bands)} onClick={()=>update({eq:true,bands})}>{name}</button>)}</div>
+  <Curve bands={v.bands} enabled={v.eq}/><div className="h17-presets">{Object.entries(presets).map(([name,bands])=><button key={name} aria-pressed={v.eq&&String(v.bands)===String(bands)} onClick={()=>update({eq:true,bands})}>{name}</button>)}</div>
   <div className="h17-bands">{['31','62','125','250','500','1k','2k','4k','8k','16k'].map((hz,i)=><label key={hz}><b>{v.bands[i]>0?'+':''}{v.bands[i]}</b><input type="range" aria-label={hz+' Hz'} min="-12" max="12" value={v.bands[i]} onChange={e=>update({eq:true,bands:v.bands.map((b,j)=>i===j?+e.target.value:b)})}/>{hz}</label>)}</div>
   <p>Ganancia en dB · Frecuencia en Hz. Al subir una banda, se reduce el nivel de entrada para evitar distorsión.</p></div>
- if(area==='video')return <div className="h17-box">{slider('lyric','Tamaño en video',65,160)}{slider('shadow','Sombra del texto',0,100)}
+ if(area==='video')return <div className="h17-box"><div className="verse18" style={{fontSize:(v.lyric*.18)+'px',textShadow:'0 2px 12px rgb(0 0 0 / '+v.shadow/100+')'}}><span>La ciudad se duerme</span><b>Y la música sigue</b><span>Hasta el amanecer</span></div>{slider('lyric','Tamaño en video',65,160)}{slider('shadow','Sombra del texto',0,100)}
  <button onClick={()=>{localStorage.removeItem('hb-pc13-lyric-rect');window.dispatchEvent(new Event('reset-lyrics'))}}>Centrar letras de video</button></div>
  if(area==='play')return <div className="h17-box">{toggle('auto','Añadir recomendaciones automáticamente a la fila')}</div>
- if(area==='connect')return <div className="h17-box">
- <h2>Windows</h2>{toggle('windows','Controles multimedia del sistema')}
- <h2>Discord Rich Presence</h2><p>Comparte título, artista y progreso con Discord de escritorio mientras escuchas. Al pausar se retira la actividad.</p>
- <input className="h17-input" inputMode="numeric" placeholder="ID público de aplicación de Discord" value={v.discord} onChange={e=>update({discord:e.target.value.replace(/\D/g,'').slice(0,20),broadcast:false})}/>
- {v.discord.length>=17?toggle('broadcast','Mostrar lo que escucho en Discord'):<p>Introduce un ID de aplicación de 17 a 20 dígitos. No se necesita contraseña ni token.</p>}
- {v.broadcast&&<p role="status">{message}</p>}</div>
- return <div className="h17-box">
- <h2>Distribución del escritorio</h2>
- <div className="h17-layouts">{[['base','Clásica','Barra inferior'],['radio','Cabina','Reproductor lateral'],['wall','Mosaico','Galería de discos'],['list','Archivo','Listas compactas']].map(([k,name,sub])=><button key={k} aria-pressed={v.layout===k} onClick={()=>setRoom(k)}><i className={'h17-demo '+k}>{Array.from({length:6},(_,i)=><span key={i}/>)}</i><b>{name}</b><small>{sub}</small></button>)}</div>
+ if(area==='connect')return <>
+ <DiscordLink change={discord=>update({discord,broadcast:false})}/>
+ {v.discord&&<div className="h17-box">{toggle('broadcast','Mostrar canción y progreso en Discord')}{v.broadcast&&<p role="status">{message}</p>}</div>}
+ <div className="h17-box"><h2>Windows</h2><div className="task18" aria-label="Vista previa de la barra de tareas"><span>⊕</span><span>◀</span><span>▶</span><span>▶|</span></div>
+ {toggle('windows','Sesión multimedia de Windows')}</div></>
+ return <div className="h17-box view18">
+ <div className="h17-layouts">{[['base','Clásica','Reproductor inferior'],['radio','Cabina','Reproductor lateral']].map(([k,name,sub])=><button key={k} aria-pressed={v.layout===k} onClick={()=>setRoom(k)}>
+ <Preview radio={k==='radio'} active={v.layout===k} round={v.round} size={v.size} gap={v.gap} disc={v.disc} bar={v.bar} quick={v.quick} artists={v.showArtists}/>
+ <b>{name}<em>{v.layout===k?'✓':''}</em></b><small>{sub}</small></button>)}</div>
+ <div className="sub18">Portadas y espacio</div>
  {slider('size','Portadas',110,245)}{slider('round','Esquinas',0,40)}{slider('gap','Separación',6,32)}
- {slider('bar','Altura del reproductor',76,110)}
+ {v.layout==='base'&&slider('bar','Altura de barra',76,110)}
  {toggle('disc','Portadas circulares en la biblioteca')}{toggle('showArtists','Mostrar artistas en tarjetas')}
  {toggle('quick','Accesos rápidos')}{toggle('shimmer','Brillo durante la carga')}{v.shimmer&&slider('speed','Duración del brillo',8,35)}
  <button onClick={()=>update({layout:'base',size:162,round:15,gap:16,quick:true,mixes:true,feature:true,shimmer:true,bar:80,disc:false,showArtists:true,speed:17})}>Restablecer distribución</button>
