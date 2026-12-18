@@ -1,5 +1,5 @@
 use tauri::{Emitter, Manager};
-use tauri_plugin_thumbar::{Button, ThumbarExt};
+
 use std::{sync::{Mutex,mpsc}, time::{Duration,SystemTime,UNIX_EPOCH}};
 use souvlaki::{MediaControls,MediaControlEvent,MediaMetadata,MediaPlayback,MediaPosition,PlatformConfig};
 use discord_rich_presence::{activity,DiscordIpc,DiscordIpcClient};
@@ -15,13 +15,22 @@ pub fn sync_desktop(snapshot:Snapshot){
     if let Ok(state)=STATE.lock(){if let Some(tx)=state.as_ref(){let _=tx.send(snapshot);}}
 }
 
+static APP:std::sync::OnceLock<tauri::AppHandle>=std::sync::OnceLock::new();
+extern "C" fn button(id:u32){
+    if let Some(app)=APP.get(){let _=app.emit("hb-toolbar",id);}
+}
+extern "C" { fn hb18_toolbar(hwnd:*mut std::ffi::c_void,playing:i32,liked:i32,click:extern "C" fn(u32))->i32; }
+
 #[tauri::command]
-pub async fn setup_toolbar(window:tauri::WebviewWindow)->Result<(),String>{
-    let buttons=[("back","Anterior"),("toggle","Reproducir / Pausar"),("next","Siguiente")]
-        .iter().enumerate().map(|(i,(name,tip))|
-            Button::new(i as u32+1, format!("media/{}.ico",name)).tooltip(*tip).event("hb-toolbar")
-        ).collect();
-    window.thumbar().initialize(&window,buttons,None).map_err(|e|e.to_string())
+pub async fn setup_toolbar(window:tauri::WebviewWindow,playing:bool,liked:bool)->Result<bool,String>{
+    let _=APP.set(window.app_handle().clone());
+    let w=window.clone();
+    let (tx,rx)=tokio::sync::oneshot::channel();
+    window.run_on_main_thread(move||{
+        let ok=w.hwnd().map(|h|unsafe{hb18_toolbar(h.0,playing as i32,liked as i32,button)!=0}).unwrap_or(false);
+        let _=tx.send(ok);
+    }).map_err(|e|e.to_string())?;
+    rx.await.map_err(|e|e.to_string())
 }
 
 pub fn start(app:&tauri::AppHandle){

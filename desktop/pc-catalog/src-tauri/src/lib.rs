@@ -1,3 +1,4 @@
+mod discord18;
 mod system17;
 pub mod auth;
 use tauri::Manager;
@@ -21,12 +22,12 @@ pub mod efficiency;
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
-    tauri::Builder::default().plugin(tauri_plugin_thumbar::init())
+    tauri::Builder::default()
         .plugin(tauri_plugin_single_instance::init(|app, _, _| { if let Some(window)=app.get_webview_window("main") { let _=window.unminimize(); let _=window.show(); let _=window.set_focus(); } }))
         .plugin(tauri_plugin_deep_link::init())
         .setup(|app| { #[cfg(all(windows, debug_assertions))] app.deep_link().register_all()?; efficiency::configure(app.handle());pipe::start(); tauri::WebviewWindowBuilder::from_config(app.handle(), &app.config().app.windows[0])?.build()?; system17::start(app.handle()); Ok(()) })
         .plugin(tauri_plugin_updater::Builder::new().build())
-        .invoke_handler(tauri::generate_handler![system17::setup_toolbar,system17::sync_desktop,current_game,music::resolve_music_video,auth::auth_storage_get,auth::auth_storage_set,auth::auth_storage_remove,auth::auth_open_browser,music_catalog::music_artist,music_catalog::music_release,library_view::saved_catalog_ids,library_view::forget_download,native::deck,native::stage_audio, audio::resolve_direct_stream, metadata::read_audio_metadata, catalog::search_catalog, catalog::get_catalog_track, catalog::get_track_lyrics, music::search_music, music::resolve_music, music::offline_path, music::download_song, translation::translate_line, themes::fetch_theme, artwork::search_artwork, playlists::import_public_playlist, releases::release_news, efficiency::track_gain, efficiency::set_cache_budget])
+        .invoke_handler(tauri::generate_handler![discord18::discord_app,discord18::discord_server,discord18::discord_connect,system17::setup_toolbar,system17::sync_desktop,current_game,music::resolve_music_video,auth::auth_storage_get,auth::auth_storage_set,auth::auth_storage_remove,auth::auth_open_browser,music_catalog::music_artist,music_catalog::music_release,library_view::saved_catalog_ids,library_view::forget_download,native::deck,native::stage_audio, audio::resolve_direct_stream, metadata::read_audio_metadata, catalog::search_catalog, catalog::get_catalog_track, catalog::get_track_lyrics, music::search_music, music::resolve_music, music::offline_path, music::download_song, translation::translate_line, themes::fetch_theme, artwork::search_artwork, playlists::import_public_playlist, releases::release_news, efficiency::track_gain, efficiency::set_cache_budget])
         .build(tauri::generate_context!())
         .expect("No se pudo iniciar HIKIBIBOX").run(|_,event|if matches!(event,tauri::RunEvent::Exit){pipe::shutdown();native::shutdown()});
 }
