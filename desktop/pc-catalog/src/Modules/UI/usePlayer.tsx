@@ -83,7 +83,16 @@ export function usePlayer() {
     return()=>{document.removeEventListener('visibilitychange',update);delete document.documentElement.dataset.background};
   },[]);
   const [duration, setDuration] = useState(0);
-  const [volume, setVolume] = useState(0.8);
+  const [volume, setVolume] = useState(()=>{
+    const value=saved('hb-volume',0.8)
+    return Number.isFinite(value)?Math.max(0,Math.min(1,value)):0.8
+  });
+  useEffect(()=>{
+    const persist=()=>{try{localStorage.setItem('hb-volume',JSON.stringify(volume))}catch{}}
+    const id=setTimeout(persist,250)
+    window.addEventListener('pagehide',persist)
+    return()=>{clearTimeout(id);window.removeEventListener('pagehide',persist)}
+  },[volume]);
   const [repeat, setRepeat] = useState<RepeatMode>('off');
   const [shuffle, setShuffle] = useState(false);
   const [favorites, setFavorites] = useState<string[]>(() => { const value = saved<unknown>('jv-favorites', []); return Array.isArray(value) ? value.filter((x): x is string => typeof x === 'string') : []; });
@@ -142,7 +151,15 @@ export function usePlayer() {
   useHlsDeck(1,deckSources[1],decks,audio,mediaError);
   useEffect(()=>{setTime(0);setDuration(0);setPlaying(false);autoTransition.current='';const media=audio.current;if(media&&media.readyState>=1&&(!track?.src||track.streamType==='hls'||media.getAttribute('src')===track.src)){handleMetadata();}},[currentId,track?.src,deckIndex]);
   useEffect(()=>{if(!playing||!currentId)return;const state=listened.current;if(state.id!==currentId){listened.current={id:currentId,seconds:0,last:time,recorded:false};return;}const delta=time-state.last;state.last=time;if(delta>0&&delta<3){state.seconds+=delta;if(delta>0&&state.seconds>=30&&state.seconds-delta<30)recovered.current.delete(currentId);}if(state.seconds>=20&&!state.recorded){state.recorded=true;setTaste(t=>recordListen(t,currentId,state.seconds));}},[time,currentId,playing]);
-  useEffect(()=>{const key=(event:KeyboardEvent)=>{if(event.target instanceof HTMLElement&&(event.target.closest('input,textarea,select,[contenteditable=true],dialog')||settings||themesOpen||profileOpen||!profile.name))return;if(event.code==='Space'){event.preventDefault();toggle();}else if(event.ctrlKey&&event.key==='ArrowRight'){event.preventDefault();advance(1);}else if(event.ctrlKey&&event.key==='ArrowLeft'){event.preventDefault();advance(-1);}else if(event.ctrlKey&&event.key.toLowerCase()==='k'){event.preventDefault();document.querySelector<HTMLInputElement>('.header-search input')?.focus();}else if(event.ctrlKey&&event.key.toLowerCase()==='q'){event.preventDefault();setQueueOpen(v=>!v);}else if(event.key==='?')setShortcuts(true);};document.addEventListener('keydown',key);return()=>document.removeEventListener('keydown',key);});
+  useEffect(()=>{const key=(event:KeyboardEvent)=>{if(event.target instanceof HTMLElement&&(event.target.closest('input,textarea,select,[contenteditable=true],dialog')||settings||themesOpen||profileOpen||!profile.name))return;if(event.altKey||event.metaKey)return
+    if(event.code==='Space'){event.preventDefault();if(!event.repeat)toggle()}
+    else if(event.ctrlKey&&(event.key==='ArrowUp'||event.key==='ArrowDown')){
+      event.preventDefault()
+      setVolume(v=>Math.min(1,Math.max(0,Math.round((v+(event.key==='ArrowUp'?.05:-.05))*100)/100)))
+    }else if(event.shiftKey&&(event.key==='ArrowRight'||event.key==='ArrowLeft')&&audio.current){
+      event.preventDefault()
+      seek(Math.max(0,audio.current.currentTime+(event.key==='ArrowRight'?10:-10)))
+    }else if(event.ctrlKey&&event.key==='ArrowRight'){event.preventDefault();advance(1);}else if(event.ctrlKey&&event.key==='ArrowLeft'){event.preventDefault();advance(-1);}else if(event.ctrlKey&&event.key.toLowerCase()==='k'){event.preventDefault();document.querySelector<HTMLInputElement>('.header-search input')?.focus();}else if(event.ctrlKey&&event.key.toLowerCase()==='q'){event.preventDefault();setQueueOpen(v=>!v);}else if(event.key==='?')setShortcuts(true);};document.addEventListener('keydown',key);return()=>document.removeEventListener('keydown',key);});
   // Fix the gain for this deck before playback. Late measurements apply on the next play only.
   useEffect(()=>{const i=deckIndexRef.current;const gain=preferences.normalize?initialGain(currentId,track?.replayGainDb):1;gains.current[i]=gain;if(audio.current&&!fade.current)audio.current.volume=masterVolume.current*gain},[preferences.normalize]);
   const queueIds=useMemo(()=>queue.map(item=>item.id).join('|'),[queue]);

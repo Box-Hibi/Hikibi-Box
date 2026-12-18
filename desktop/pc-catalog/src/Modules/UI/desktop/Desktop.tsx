@@ -1,3 +1,5 @@
+import './studio16.css'
+import {fold,parseSearch,ranked} from './search16'
 import QueuePanel from './QueuePanel'
 import SplashScreen from './splash/SplashScreen';
 import {compact} from './compact';
@@ -72,6 +74,10 @@ export default function Desktop(){
  const {track,queue,currentId,profile,preferences,taste,playlists,favorites}=p
 
  const [page,setPage]=useState('inicio'),[tab,setTab]=useState('pl'),[detail,setDetail]=useState(''),[mode,setMode]=useState('cover')
+ const [scope,setScope]=useState('all')
+ const [order,setOrder]=useState('rank')
+ const [homeTab,homeFilter]=useState('Para ti')
+ const [loadedQuery,markLoaded]=useState('')
  const [query,setQuery]=useState(''),[results,setResults]=useState<Track[]>([]),[busy,setBusy]=useState(false),[error,setError]=useState('')
  const [discover,setDiscover]=useState<Track[]>([])
  const [downloads,setDownloads]=useState<Record<string,string>>({})
@@ -103,7 +109,7 @@ export default function Desktop(){
  const status=p.catalogPending!==null||p.loadingAudio
  const api=useRef(p);api.current=p
  function go(v:string,d=''){
-  if(v!=='buscar'){input.value='';setInLyrics(false)}
+  if(v!=='buscar'){input.value='';setInLyrics(false);setScope('all');setOrder('rank')}
   setPopup('');setSel([])
   flushSync(()=>{setPage(v);setDetail(d);el('main').scrollTop=0})
  }
@@ -128,9 +134,16 @@ export default function Desktop(){
   else if(t.catalogId)p.playCatalog({...t,id:t.catalogId,title:t.title,artist:t.artist,genre:t.album,cover:t.cover,duration:t.duration||0})
  }
  function mix(xs:Track[],random=false){
-  const items=random?[...xs].sort(()=>Math.random()-.5):xs
+  const items=[...xs]
+  if(random)for(let i=items.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1))
+    ;[items[i],items[j]]=[items[j],items[i]]
+  }
   if(!items.length){play();return}
-  items.forEach(p.remember);p.setUpNext(items.slice(1).map(t=>t.id));play(items[0])
+  p.setQueue(previous=>{
+    const ids=new Set(previous.map(t=>t.id))
+    return previous.concat(items.filter(t=>!ids.has(t.id)&&ids.add(t.id)))
+  });p.setUpNext(items.slice(1).map(t=>t.id));play(items[0])
  }
  function menu(t:Track|undefined,b:HTMLElement){
   setPlayerMenu(b.dataset.k==='p')
@@ -170,19 +183,16 @@ export default function Desktop(){
  },[])
  useEffect(()=>{
   if(page!=='buscar')return
-  const ctrl=new AbortController(),q=query
-  setBusy(true);setError('')
-  if(page==='buscar'&&inLyrics){
-   const normalize=(s:string)=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
-   setResults(queue.filter(t=>(t.lyrics||(t===track?p.lyricLines:[])).some(l=>normalize(l.text).includes(normalize(q)))))
-   setBusy(false);return
-  }
+  const ctrl=new AbortController(),q=parseSearch(query).term
+  setError('');setResults([])
+  if(inLyrics||scope!=='all'||!q){setBusy(false);return}
+  setBusy(true)
   const timer=setTimeout(async()=>{try{
    const xs=await searchCatalog(q,ctrl.signal,preferences.provider,preferences.musicOnly)
-   if(!ctrl.signal.aborted)setResults(xs.map(p.asTrack))
+   if(!ctrl.signal.aborted){markLoaded(query);setResults(xs.map(p.asTrack))}
   }catch(e){if(!ctrl.signal.aborted){setResults([]);setError(String(e))}}finally{if(!ctrl.signal.aborted)setBusy(false)}},0)
   return()=>{ctrl.abort();clearTimeout(timer)}
- },[page,detail,query,preferences.provider,preferences.musicOnly,request,inLyrics])
+ },[page,detail,query,preferences.provider,preferences.musicOnly,request,inLyrics,scope])
  useEffect(()=>{
   if(page!=='inicio'||discover.length>=36)return
   const ctrl=new AbortController()
@@ -221,7 +231,7 @@ export default function Desktop(){
   document.addEventListener('visibilitychange',visibility)
   if(!p.motion)setWelcome(true)
   const submit=(e:KeyboardEvent)=>{if(!e.isComposing&&e.key==='Enter'){clearTimeout(debounce);search(input.value)}}
-  let debounce=0;const change=(event:Event)=>{clearTimeout(debounce);if((event as InputEvent).isComposing)return;if(!input.value.trim())go('inicio');else if(input.value.trim().length>2)debounce=window.setTimeout(()=>search(input.value),280)}
+  let debounce=0;const change=(event:Event)=>{clearTimeout(debounce);if((event as InputEvent).isComposing)return;if(!input.value.trim())go('inicio');else debounce=window.setTimeout(()=>search(input.value),220)}
   input.addEventListener('keydown',submit);input.addEventListener('input',change)
   return()=>{document.removeEventListener('visibilitychange',visibility);clearTimeout(debounce);input.removeEventListener('keydown',submit);input.removeEventListener('input',change)}
  },[])
@@ -310,7 +320,7 @@ export default function Desktop(){
    }
   }
   const key=(e:KeyboardEvent)=>{if(e.key==='Escape'){setPopup('');setSel([]);p.setQueueOpen(false)}
-   if(e.ctrlKey&&e.key.toLowerCase()==='k'){e.preventDefault();input.focus()}}
+   if(e.ctrlKey&&e.key.toLowerCase()==='k'){e.preventDefault();input.focus();input.select()}}
   document.addEventListener('click',click);document.addEventListener('input',change);document.addEventListener('keydown',key)
   return()=>{document.removeEventListener('pointerdown',outside,true);document.removeEventListener('click',click);document.removeEventListener('input',change);document.removeEventListener('keydown',key)}
  },[])
@@ -339,23 +349,56 @@ export default function Desktop(){
  }
  function pill(text:string,fn:()=>void,on=false){return <button className={'pill'+(on?' active':'')} onClick={fn}>{text}</button>}
  function ib(key:string,label:string,fn:()=>void){return <button className="ib" title={label} aria-label={label} onClick={fn}>{icon(key)}</button>}
+ const matches=useMemo(()=>{
+   if(page!=='buscar')return []
+   if(inLyrics){
+     const key=fold(query)
+     return queue.filter(t=>(t.id===currentId?p.lyricLines:t.lyrics||[]).some(l=>fold(l.text).includes(key)))
+   }
+   const pool=scope==='favorites'?get(favorites):scope==='offline'?queue.filter(t=>downloads[t.id]==='done'):queue
+   const local=ranked(pool,query)
+   const items=scope==='all'?ranked(loadedQuery===query?[...local,...results]:local,query,true):local
+   if(order==='short')items.sort((a,b)=>(a.duration||Infinity)-(b.duration||Infinity))
+   if(order==='artist')items.sort((a,b)=>a.artist.localeCompare(b.artist,'es'))
+   return items
+ },[page,scope,order,query,loadedQuery,queue,results,favorites,downloads,inLyrics,currentId,p.lyricLines])
  const [crop,setCrop]=useState<File>()
 
  function view(){
-  const home=list([...picks.today,...discover.filter(t=>!taste.excluded.includes(t.id))])
+  const home=list([...picks.today,...discover]).filter(t=>!taste.excluded.includes(t.id))
   switch(page){
    case 'inicio':return <>
-    {preferences.showDiscovery&&<div className="hero"><img className="big hero-chibi" src="/branding/hikibi-logo.svg" alt="" draggable={false}/>
-     <h1>Atrévete a descubrir</h1><p className="sub">Tu música, tus letras. Un universo sonoro por descubrir.</p>
-     <button className="btn" onClick={()=>mix(home,true)}>{icon('shuf')}Sorpréndeme</button>
-    </div>}
+    <div className="s16-tabs">{['Para ti','Recientes','Favoritos','Descubrir'].map(k=><button key={k} aria-pressed={homeTab===k} onClick={()=>homeFilter(k)}>{k}</button>)}</div>
+    {homeTab!=='Para ti'?<section><h1>{homeTab}</h1>{rows(homeTab==='Recientes'?picks.recent:homeTab==='Favoritos'?get(favorites):picks.fresh.length?picks.fresh:discover)}</section>:<>
+    {preferences.showDiscovery&&<section className="s16-feature">
+     <div className="s16-copy">
+      <strong>{picks.recent.length?'VOLVER A ESCUCHAR':'SELECCIÓN PERSONAL'}</strong>
+      <h1>{(picks.recent[0]||home[0])?.title||'Descubre tu música'}</h1>
+      <p>{(picks.recent[0]||home[0])?.artist||'Empieza con una canción o un artista'}</p>
+      <div><button onClick={()=>play(picks.recent[0]||home[0])}>{icon('play')}{home.length||picks.recent.length?'Reproducir':'Buscar'}</button>
+      {!!home.length&&<button onClick={()=>mix(home,true)}>{icon('shuf')}Mi mix</button>}</div>
+     </div>
+     <div className="s16-art">{(picks.recent[0]||home[0])?.cover?cover(picks.recent[0]||home[0]):<img alt="" src="/branding/hikibi-logo.svg"/>}</div>
+    </section>}
+    <div className="s16-quick">{list([...picks.recent,...get(favorites),...home]).slice(0,6).map(t=><button key={t.id} onClick={()=>play(t)} onContextMenu={e=>{e.preventDefault();menu(t,e.currentTarget)}}>{cover(t)}<span><b>{t.title}</b><small>{t.artist}</small></span></button>)}</div>
     {preferences.showMixes&&<Suspense><Mixes songs={home} taste={taste} name={profile.name} onPlay={ids=>mix(ids.flatMap(id=>home.filter(t=>t.id===id)))}/></Suspense>}
     {shelf('Recomendados para ti',home)}{shelf('Escuchado recientemente',picks.recent)}{shelf('Populares ahora',discover)}
     {shelf('Descubre algo nuevo',picks.fresh.length?picks.fresh:discover.slice(4))}{shelf('Para concentrarte',picks.mixes[2]?.length?picks.mixes[2]:discover.slice(2))}
     {shelf('Más escuchadas',picks.most)}{shelf('Marcadores rápidos',picks.bookmarks)}
     {!home.length&&<p className="sub">Busca una canción o un artista para empezar.</p>}
-   </>
-   case 'buscar':return <><h1>Resultados</h1><div className="tabs">{pill('Canción o artista',()=>setInLyrics(false),!inLyrics)}{pill('En tus letras',()=>setInLyrics(true),inLyrics)}</div><p className="sub" style={{margin:'6px 0 18px'}}>{busy?'Buscando…':error||results.length+' para «'+query+'»'}</p>{!busy&&!error&&rows(results)}</>
+   </>}</>
+   case 'buscar':return <><h1>Resultados</h1>
+    <div className="s16-tabs">{[['all','Todo'],['local','Biblioteca'],['favorites','Favoritos'],['offline','Descargas'],['lyrics','En tus letras']].map(([k,name])=>
+     <button key={k} aria-pressed={scope===k} onClick={()=>{setScope(k);setInLyrics(k==='lyrics')}}>{name}</button>)}
+     {!inLyrics&&<select aria-label="Ordenar resultados" value={order} onChange={e=>setOrder(e.target.value)}>
+      <option value="rank">Relevancia</option><option value="artist">Artista A–Z</option><option value="short">Duración</option>
+     </select>}
+    </div>
+    <p className="s16-hint">{inLyrics?'Busca en las letras guardadas y en la canción actual.':'Filtra con artista:, canción: o álbum:'}</p>
+    <p role="status" className="s16-hint">{matches.length} resultados para «{query}» {busy?' · Consultando catálogo…':''}</p>
+    {error&&scope==='all'&&<div className="s16-tabs">Catálogo sin conexión. {pill('Reintentar',()=>bump(n=>n+1))}</div>}
+    {!!matches.length&&rows(matches)}
+    {!matches.length&&!busy&&<p className="sub">Prueba con menos palabras o cambia el filtro.</p>}</>
    case 'biblioteca':return <>
     <div className="between"><h1>Biblioteca</h1><div>{ib('link','Importar música',()=>{setImportReady(true);p.setImportOpen(true)})}{ib('plus','Crear playlist',()=>makePlaylist())}</div></div>
     <div className="opts tabs">{[['pl','Playlists'],['songs','Canciones'],['albums','Álbumes'],['history','Historial']].map(([k,v])=><button key={k} className={'pill '+(tab===k?'active':'')} onClick={()=>setTab(k)}>{v}</button>)}</div>
@@ -413,7 +456,7 @@ export default function Desktop(){
  const lyricAt=(i:number)=>i>=0&&p.lyricLines[i]?{id:currentId+'-'+i,text:p.lyricLines[i].text}:null;
  const lyricProps={previous:lyricAt(activeIndex-1),current:lyricAt(activeIndex),next:lyricAt(activeIndex+1),unavailable:!p.lyricLines.length,resetKey:currentId};
  useEffect(()=>{if(mode!=='video'||!p.expanded)return;const root=el('imm');let timer:number;const hide=()=>{window.clearTimeout(timer);root.classList.remove('pc10-controls-visible')};const schedule=()=>{window.clearTimeout(timer);timer=window.setTimeout(()=>{if(!root.querySelector('.bar:hover,.meta:hover,.bar:focus-within,.meta:focus-within'))hide()},2500)};const show=()=>{root.classList.add('pc10-controls-visible');schedule()};root.addEventListener('pointermove',show);root.addEventListener('focusin',show);root.addEventListener('focusout',schedule);root.addEventListener('pointerleave',hide);show();return()=>{hide();root.removeEventListener('pointermove',show);root.removeEventListener('focusin',show);root.removeEventListener('focusout',schedule);root.removeEventListener('pointerleave',hide)}},[mode,p.expanded]);
- const content=useMemo(view,[p.font,p.lyricsFont,p.volume,page,tab,detail,results,query,busy,error,discover,currentId,queue,sel,downloads,favorites,taste,playlists,profile,alerts,p.motion,p.playing,preferences,inLyrics,descriptions,person,followed])
+ const content=useMemo(view,[homeTab,matches,scope,order,p.font,p.lyricsFont,p.volume,page,tab,detail,results,query,busy,error,discover,currentId,queue,sel,downloads,favorites,taste,playlists,profile,alerts,p.motion,p.playing,preferences,inLyrics,descriptions,person,followed])
  const [welcomeName,setWelcomeName]=useState('')
  const needsName=welcome&&(!profile.name.trim()||profile.name==='Invitado')
  useEffect(()=>{if(auth.session&&(!profile.name.trim()||profile.name==='Invitado')){const u=auth.session.user;const name=String(u.user_metadata?.full_name||u.user_metadata?.name||u.email?.split('@')[0]||'').trim().slice(0,32);if(name.length>=3)p.saveProfile({name,photo:profile.photo||''})}},[auth.session,profile.name])
@@ -478,7 +521,7 @@ export default function Desktop(){
  {popup==='artists'&&<SessionDialog title="Seleccionar artista" onClose={()=>setPopup('')}>{artistChoices.map(a=><button className="pill" key={a.name} onClick={()=>{setPopup('');artist(a.name,a.id)}}>{a.name}</button>)}</SessionDialog>}
  {popup==='lyrics'&&<SessionDialog title="Letras y karaoke" onClose={()=>setPopup('')}>{p.lyricTools()}</SessionDialog>}
  {mode==='video'&&p.expanded&&portal('ly',<VideoLyricOverlay {...lyricProps}/>)}
- {mode==='lyrics'&&p.expanded&&portal('ly',<Suspense><Lyrics playbackClock={()=>p.audio.current?.currentTime||0} running={p.playing} currentTime={p.time} lines={p.lyricLines} offset={p.lyricPrefs.offset} custom={p.lyricPrefs.custom} translations={p.translation.texts} plain={p.automaticLyrics.plain} status={p.automaticLyrics.status} onRetry={p.automaticLyrics.retry} onSeek={p.seek}/></Suspense>)}
+ {mode==='lyrics'&&p.expanded&&portal('ly',<Suspense><Lyrics key={currentId} playbackClock={()=>p.audio.current?.currentTime||0} running={p.playing} currentTime={p.time} lines={p.lyricLines} offset={p.lyricPrefs.offset} custom={p.lyricPrefs.custom} translations={p.translation.texts} plain={p.automaticLyrics.plain} status={p.automaticLyrics.status} onRetry={p.automaticLyrics.retry} onSeek={p.seek}/></Suspense>)}
  <Suspense><Extras p={p} onProfile={()=>go('perfil')} enableFont={()=>enableFont(true)} enableLyrics={()=>enableLyrics(true)} crop={crop} onCrop={url=>{if(url)p.updatePlaylists(playlists.map(x=>x.id===detail?{...x,cover:url}:x));setCrop(undefined)}}/></Suspense>
  </>
 }

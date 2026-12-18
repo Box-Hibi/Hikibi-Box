@@ -12,6 +12,22 @@ export function coverCandidates(source?:string):string[]{
  }catch{}
  return [source];
 }
+// Share probes between tiles and the full player. Expire failures after a short cooldown.
+const sizes=new Map<string,{until:number,area:number}>()
+const probing=new Map<string,Promise<number>>()
+function cachedProbe(url:string,priority:boolean){
+ const hit=sizes.get(url)
+ if(hit&&hit.until>Date.now())return Promise.resolve(hit.area)
+ const active=probing.get(url)
+ if(active)return active
+ const task=probe(url,priority).then(area=>{
+   if(sizes.size>=320)sizes.delete(sizes.keys().next().value!)
+   sizes.set(url,{area,until:Date.now()+(area?900000:30000)})
+   return area
+ }).finally(()=>probing.delete(url))
+ probing.set(url,task)
+ return task
+}
 const chosen=new Map<string,string>();
 const pending=new Map<string,Promise<string>>();
 let active=0;
@@ -39,18 +55,18 @@ export function bestCover(source?:string,thumbnail=false):Promise<string>{
  const existing=pending.get(key);if(existing)return existing;
  const options=coverCandidates(source);
  if(options.length===1)return Promise.resolve(source);
- const candidates=thumbnail?[options[2],source]:options;
+ const candidates=thumbnail?[options[2]||source,source]:options;
  const task=new Promise<string>(resolve=>{
   const start=async()=>{
    active++;
    let best=0,result=source;
    try{
     for(const url of new Set(candidates)){
-     const area=await probe(url,!thumbnail);
+     const area=await cachedProbe(url,!thumbnail);
      if(area>best){best=area;result=url}
      if(area>=(thumbnail?120000:640000))break;
     }
-    if(best){
+    if(best&&(thumbnail||best>=640000)){
      if(chosen.size>=192)chosen.delete(chosen.keys().next().value!);
      chosen.set(key,result);
     }
