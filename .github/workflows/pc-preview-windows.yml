@@ -1,12 +1,12 @@
-name: HiKibi Box PC 14 Windows
+name: HiKibi Box PC 15 Windows
 on:
   push:
-    branches: [pc-catalog-07]
+    branches: [pc15-fila]
   workflow_dispatch:
 permissions:
   contents: write
 concurrency:
-  group: hikibi-pc-preview
+  group: hikibi-pc15-fila
   cancel-in-progress: true
 jobs:
   windows:
@@ -80,28 +80,31 @@ jobs:
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
       - name: Package EXE installer
         run: |
-          New-Item -ItemType Directory -Force release/integral-14/tools/audio,release/integral-14/licenses | Out-Null
-          Copy-Item src-tauri/target/release/hikibibox.exe release/integral-14/
-          Copy-Item src-tauri/target/libmpv-2.dll release/integral-14/
-          Copy-Item src-tauri/target/newpipe release/integral-14/newpipe -Recurse
-          Copy-Item tools/audio/* release/integral-14/tools/audio/
-          Copy-Item licenses/* release/integral-14/licenses/
-          Copy-Item README.md release/integral-14/
+          New-Item -ItemType Directory -Force release/integral-15/tools/audio,release/integral-15/licenses | Out-Null
+          Copy-Item src-tauri/target/release/hikibibox.exe release/integral-15/
+          Copy-Item src-tauri/target/libmpv-2.dll release/integral-15/
+          Copy-Item src-tauri/target/newpipe release/integral-15/newpipe -Recurse
+          Copy-Item tools/audio/* release/integral-15/tools/audio/
+          Copy-Item licenses/* release/integral-15/licenses/
+          Copy-Item README.md release/integral-15/
           $nsis = 'C:\Program Files (x86)\NSIS\makensis.exe'
           if (!(Test-Path $nsis)) { choco install nsis -y --no-progress; if ($LASTEXITCODE) { exit $LASTEXITCODE } }
-          (Get-Content scripts/pc-preview.nsi -Raw).Replace('PC 07','PC 14').Replace('PC-07','PC-14').Replace('integral-07','integral-14') | Set-Content scripts/pc-preview-14.nsi
-          & $nsis scripts/pc-preview-14.nsi
+          (Get-Content scripts/pc-preview.nsi -Raw).Replace('PC 07','PC 15').Replace('PC-07','PC-15').Replace('integral-07','integral-15') | Set-Content scripts/pc-preview-15.nsi
+          & $nsis scripts/pc-preview-15.nsi
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          if (!(Test-Path release/HiKibi-Box-PC-14-Windows-x64.exe)) { throw 'Installer missing' }
+          if (!(Test-Path release/HiKibi-Box-PC-15-Windows-x64.exe)) { throw 'Installer missing' }
+          Get-FileHash release/HiKibi-Box-PC-15-Windows-x64.exe | Format-List
       - uses: actions/upload-artifact@v4
         with:
-          name: HiKibi-Box-PC-14-Windows-x64
-          path: desktop/pc-catalog/release/HiKibi-Box-PC-14-Windows-x64.exe
+          name: HiKibi-Box-PC-15-Windows-x64
+          path: desktop/pc-catalog/release/HiKibi-Box-PC-15-Windows-x64.exe
           if-no-files-found: error
-      - name: Publish PC preview
+      - name: Save installer as a draft
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          $tag="pc-0.1.0-preview.14-build.${{ github.run_number }}"
-          gh release create $tag release/HiKibi-Box-PC-14-Windows-x64.exe --target "${{ github.sha }}" --prerelease --title 'HiKibi Box PC 14 - Windows' --notes 'Versión de prueba para Windows x64. Nueva entrada, interfaz Aurora, diseños de la comunidad, ajustes por categorías y mejoras en reproducción, carátulas, video y letras.'
+          $tag="pc-0.1.0-preview.15-build.${{ github.run_number }}"
+          gh release create $tag release/HiKibi-Box-PC-15-Windows-x64.exe --target "${{ github.sha }}" --draft --prerelease --title 'HiKibi Box PC 15 - Windows' --notes 'Versión de prueba para Windows x64. Fila con búsqueda, reordenación, deshacer y recomendaciones opcionales.'
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
+
+          gh release view $tag --json url,assets --jq '{url:.url,download:.assets[0].url,size:.assets[0].size}'
