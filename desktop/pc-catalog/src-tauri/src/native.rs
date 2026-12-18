@@ -123,6 +123,18 @@ pub async fn deck(app:tauri::AppHandle,index:usize,op:String,value:Option<String
  "play"=>{if p.get("eof-reached")?=="yes"{p.cmd(&["seek","0","absolute"])?}p.set("pause","no")?},
  "pause"=>p.set("pause","yes")?,
  "seek"=>p.cmd(&["seek",v,"absolute+exact"])?,
+ "eq17"=>{
+    let gains:Vec<i8>=serde_json::from_str(v).map_err(|_|"eq")?;
+    if gains.len()!=10 || gains.iter().any(|n| !(-12..=12).contains(n)){return Err("eq".into())}
+    let mut filters=Vec::new();
+    let peak=*gains.iter().max().unwrap_or(&0);
+    if peak>0{filters.push(format!("volume=volume=-{}dB",peak))}
+    for (freq,gain) in [31,62,125,250,500,1000,2000,4000,8000,16000].iter().zip(gains){
+        if gain!=0{filters.push(format!("equalizer=f={}:t=o:w=1:g={}",freq,gain))}
+    }
+    let af=if filters.is_empty(){String::new()}else{format!("lavfi=[{}]",filters.join(","))};
+    p.set("af",&af)?;
+ },
  "volume"|"mute"=>p.set(&op,v)?,
  "state"=>{
  let num=|k|p.get(k).ok().and_then(|v|v.parse::<f64>().ok());
