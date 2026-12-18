@@ -1,0 +1,74 @@
+[
+  {
+    "name": "Nocturna",
+    "room": "radio",
+    "shade": "plum",
+    "accent": "#ffb0d1",
+    "size": 184,
+    "gap": 15,
+    "version": 1,
+    "spacing": "normal",
+    "corners": 0,
+    "layout": "classic"
+  },
+  {
+    "name": "Pacífico",
+    "room": "wall",
+    "shade": "ocean",
+    "accent": "#81eac0",
+    "size": 185,
+    "gap": 12,
+    "version": 1,
+    "spacing": "compact",
+    "corners": 5,
+    "layout": "studio"
+  },
+  {
+    "name": "Vinilo",
+    "room": "list",
+    "shade": "ink",
+    "accent": "#f7cf86",
+    "size": 122,
+    "gap": 8,
+    "version": 1,
+    "spacing": "normal",
+    "corners": 10,
+    "layout": "studio"
+  },
+  {
+    "name": "Polar",
+    "room": "base",
+    "shade": "ocean",
+    "accent": "#a4dfff",
+    "size": 156,
+    "gap": 16,
+    "version": 1,
+    "spacing": "compact",
+    "corners": 15,
+    "layout": "studio"
+  },
+  {
+    "name": "Lila FM",
+    "room": "radio",
+    "shade": "ink",
+    "accent": "#ceb5ff",
+    "size": 140,
+    "gap": 22,
+    "version": 1,
+    "spacing": "normal",
+    "corners": 20,
+    "layout": "classic"
+  },
+  {
+    "name": "Ámbar",
+    "room": "wall",
+    "shade": "plum",
+    "accent": "#ffcd88",
+    "size": 212,
+    "gap": 24,
+    "version": 1,
+    "spacing": "compact",
+    "corners": 25,
+    "layout": "studio"
+  }
+]

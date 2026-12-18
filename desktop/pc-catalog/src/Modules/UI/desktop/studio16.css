@@ -23,14 +23,6 @@
 .s16-quick b,.s16-quick small{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:13px}
 .s16-quick small,.s16-hint{font-size:12px;color:var(--mu);margin:4px 0}
 .s16-hint:last-of-type{margin-bottom:18px}
-#imm[data-m=lyrics] #ly:has(.s16-find){display:flex;flex-direction:column;mask-image:none}
-#imm[data-m=lyrics] #ly:has(.s16-find) .lyrics-lines{flex:1;min-height:0;padding-block:18vh;mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
-.s16-find{flex:none;position:relative;top:0;z-index:4;display:flex;align-items:center;gap:8px;padding:7px 12px;background:#16151eef;color:#fff;border-radius:18px;width:min(360px,98%);margin:0 auto 12px;font-size:12px}
-.s16-find input,.s16-find button{border:0;background:transparent;color:#fff;font-size:14px;padding:6px}
-.s16-find input{flex:1;min-width:0}
-.s16-find button{cursor:pointer}
-.s16-find button:disabled{opacity:.35}
-.lyric-line.s16-match span{color:#f9da94}
 @media(max-width:1050px){.s16-quick{grid-template-columns:repeat(2,minmax(0,1fr))}.s16-art{margin-right:0}}
 @media(max-width:740px){.s16-art{display:none}.s16-quick{grid-template-columns:1fr}}
 @media(max-height:760px){.s16-art{width:150px}.s16-feature{padding:20px 28px}.s16-copy p{margin-bottom:12px}.s16-quick .cv{width:46px;height:46px}}

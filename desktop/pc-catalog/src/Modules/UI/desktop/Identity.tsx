@@ -1,5 +1,4 @@
-import AuthAccount from '../../../auth/AuthAccount';
-import Social from './Social';
+import ShareCenter from './ShareCenter';
 import {useState,useEffect} from 'react'
 import {invoke,isTauri} from '@tauri-apps/api/core';
 import type {Player} from './Desktop'
@@ -22,7 +21,7 @@ export default function Identity({p,social}:{p:Player,social:boolean}){
   const text=t.title+' · '+t.artist+(t.catalogId?.startsWith('yt:')?' https://youtu.be/'+t.catalogId.slice(3):'')
   try{await navigator.clipboard.writeText(text);p.setMessage('Canción copiada para compartir')}catch{p.setMessage('No se pudo copiar')}
  }
- if(social)return <Social/>;
+ if(social)return <ShareCenter p={p}/>;
  function field(k:string,ph:string){return <input className="txi" placeholder={ph} maxLength={k==='name'?32:200} required={k==='name'} value={d[k]||''} onChange={e=>change(k,e.target.value)}/>}
  function options(k:string,xs:string[][]){return <span className="tiles">{xs.map(([v,t])=><button type="button" key={v} className={'tile '+((d[k]||'')===v?'on':'')} onClick={()=>change(k,v)}>{k==='fa'?<span className={'pc12-frame-preview '+v} style={{background:image(d.photo)}}/>:k==='fb'?<span className={'pc12-banner-preview '+v} style={{background:image(d.bn)}}/>:k==='ns'?<strong className={'pc12-name-preview '+v}>{d.name||'Perfil'}</strong>:k==='bd'?<span className="pc12-badge-preview">{v?'⚗':'—'}</span>:null}{t}</button>)}</span>}
  function upload(k:string,t:string){return <label className="pc12-pencil" title={t}><span aria-hidden="true">✎</span><input aria-label={t} hidden type="file" accept="image/png,image/jpeg,image/webp" onChange={async e=>{
@@ -44,5 +43,5 @@ export default function Identity({p,social}:{p:Player,social:boolean}){
  <div>Marco de banner{options('fb',[['','Ninguno'],['fr-glow','Resplandor'],['fr-dbl','Doble borde']])}</div>
  <div>Estilo del nombre{options('ns',[['','Normal'],['gold','Oro'],['neon','Neón'],['aura','Aurora']])}</div>
  <div>Insignia de beta tester{options('bd',[['1','Visible'],['','Oculta']])}</div></div>
- <h2>Conexiones</h2><div className="set"><div>Discord{field('dc','https://discord.gg/…')}</div></div><div className="pc11-edit-actions"><button type="button" className="pill" onClick={()=>{set({...read(),name:p.profile.name,photo:p.profile.photo});setEditing(false)}}>Cancelar</button><button className="btn">Guardar perfil</button></div></>}<div className="sec">Cuenta</div><AuthAccount/></form>
+ <h2>Conexiones</h2><div className="set"><div>Discord{field('dc','https://discord.gg/…')}</div></div><div className="pc11-edit-actions"><button type="button" className="pill" onClick={()=>{set({...read(),name:p.profile.name,photo:p.profile.photo});setEditing(false)}}>Cancelar</button><button className="btn">Guardar perfil</button></div></>}</form>
 }

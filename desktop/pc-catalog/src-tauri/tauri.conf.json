@@ -30,7 +30,7 @@
           "$APPLOCALDATA/offline-pc/*.mp3"
         ]
       },
-      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src http://127.0.0.1:* http://asset.localhost https://asset.localhost asset: 'self' blob: https:; connect-src 'self' ipc: http://ipc.localhost https://api.audius.co https://*.sndcdn.com https://*.soundcloud.com https://*.soundcloud.cloud https://*.supabase.co"
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src http://127.0.0.1:* http://asset.localhost https://asset.localhost asset: 'self' blob: https:; connect-src 'self' https://raw.githubusercontent.com ipc: http://ipc.localhost https://api.audius.co https://*.sndcdn.com https://*.soundcloud.com https://*.soundcloud.cloud https://*.supabase.co"
     }
   },
   "bundle": {
@@ -46,6 +46,7 @@
       "icons/icon.ico"
     ],
     "resources": {
+      "media/": "media/",
       "target/newpipe/": "newpipe/",
       "target/libmpv-2.dll": "libmpv-2.dll",
       "../tools/audio/": "tools/audio/",

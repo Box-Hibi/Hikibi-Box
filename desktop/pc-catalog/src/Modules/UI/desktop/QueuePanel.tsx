@@ -69,6 +69,5 @@ export default function QueuePanel({player:p,byId,play,cover}:Props){
     </div>)}
     {!matches.length&&<p>{rows.length?'Sin coincidencias':'Usa el menú de una canción para añadirla a la fila.'}</p>}
    </div>
-   <label><input type="checkbox" checked={p.autoMore} onChange={e=>{setFillPaused(null);p.setAutoMore(e.target.checked)}}/> Añadir recomendaciones automáticamente</label>
  </section>
 }

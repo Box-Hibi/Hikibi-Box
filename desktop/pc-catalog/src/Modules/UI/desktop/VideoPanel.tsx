@@ -28,7 +28,7 @@ export default function VideoPanel({track,playing,clock}:{track?:Track;playing:b
   setReady(false);setUrl('');setStatus('Buscando videoclipâ€¦');
   if(!track||(!track.title&&!track.catalogId)){setStatus('Video no disponible para esta canciÃ³n.');return}
   resolveClip(track,exclude).then(r=>{if(live){clipId.current=r.id;setUrl(r.url);setStatus('')}})
-   .catch(()=>{if(live)setStatus('No se encontrÃ³ un videoclip compatible.')});
+   .catch(()=>{if(live)setStatus('No hay un videoclip disponible para esta canción.')});
   return()=>{live=false};
  },[track?.catalogId,track?.title,track?.artist,exclude]);
  function align(force=false){const v=ref.current;if(!v||v.readyState<2||v.seeking)return;const t=clockRef.current();if(!Number.isFinite(t)||t<0||!Number.isFinite(v.duration)||t>=v.duration-.2)return;if(Math.abs(v.currentTime-t)>(force ? .15 : .7)&&performance.now()-lastSeek.current>900){lastSeek.current=performance.now();v.currentTime=t}}
@@ -39,5 +39,5 @@ export default function VideoPanel({track,playing,clock}:{track?:Track;playing:b
  const timer=playing?window.setInterval(()=>{if(!document.hidden&&!v.paused&&v.readyState>=3)align()},1000):undefined;
  if(document.hidden)v.pause();
  return()=>{clearInterval(timer);audio?.removeEventListener('seeked',onSeek);document.removeEventListener('visibilitychange',visibility)}},[playing,url]);
- return <>{!ready&&track?.cover&&<img className="pc13-video-cover" src={track.cover} alt=""/>}{url&&<video style={{opacity:ready?1:0}} ref={ref} src={url} muted playsInline preload="auto" onCanPlay={()=>{setReady(true);align(true);if(playing&&!document.hidden)void ref.current?.play().catch(()=>{})}} onError={()=>{setReady(false);setUrl('');if(!exclude&&clipId.current)retry(clipId.current);else setStatus('El video no se pudo reproducir. La mÃºsica continÃºa.')}}/>}{status&&<p className="video-status">{status}</p>}</>
+ return <>{!ready&&track?.cover&&<img key={track.cover} className="pc13-video-cover" onError={e=>e.currentTarget.style.visibility="hidden"} src={track.cover} alt=""/>}{url&&<video style={{opacity:ready?1:0}} ref={ref} src={url} muted playsInline preload="auto" onCanPlay={()=>{setReady(true);align(true);if(playing&&!document.hidden)void ref.current?.play().catch(()=>{})}} onError={()=>{setReady(false);setUrl('');if(!exclude&&clipId.current)retry(clipId.current);else setStatus('Video no disponible. La música sigue sonando.')}}/>}{status&&<p className="video-status">{status}</p>}</>
 }

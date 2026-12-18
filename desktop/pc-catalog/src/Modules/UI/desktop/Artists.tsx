@@ -1,3 +1,4 @@
+import {Skeleton} from './Studio17'
 import {useEffect,useState} from 'react'
 import {invoke} from '@tauri-apps/api/core'
 import type {Track} from '../usePlayer'
@@ -39,12 +40,12 @@ export default function Artists({person,following,suggestions,visit,back,follow,
    .catch(()=>{if(live)update([])})
   return()=>{live=false}
  },[release])
- function photo(a:Person){const source=a.photo||pictures.get(artistIdentity(a))?.photo;return <img className={'portrait '+(!source?'artist-logo-placeholder':'')} src={source||'/branding/logo-espiral-blanco-transparente.png'}  loading="lazy" decoding="async" alt="" onError={e=>{const img=e.currentTarget;if(!img.classList.contains('artist-logo-placeholder')){img.classList.add('artist-logo-placeholder');img.src='/branding/logo-espiral-blanco-transparente.png'}}}/>;}
+ function photo(a:Person){const source=a.photo||pictures.get(artistIdentity(a))?.photo;return <img onLoad={e=>e.currentTarget.classList.add('loaded')} className={'portrait h17-cover '+(!source?'artist-logo-placeholder':'')} src={source||'/branding/logo-espiral-blanco-transparente.png'}  loading="lazy" decoding="async" alt="" onError={e=>{const img=e.currentTarget;if(!img.classList.contains('artist-logo-placeholder')){img.classList.add('artist-logo-placeholder');img.src='/branding/logo-espiral-blanco-transparente.png'}}}/>;}
  function cards(xs:Person[],marked=false){return <div className="grid people">{xs.map(a=><button className="card" key={a.id||a.name} onClick={()=>visit({...a,...(pictures.get(artistIdentity(a))||{})})}>{photo(a)}<b>{marked?'✓ ':''}{a.name}</b></button>)}</div>}
  if(!person)return <><h1>Artistas</h1><h2>Artistas que sigues</h2>{following.length?cards(following,true):<p className="sub">Abre un perfil para seguirlo.</p>}<h2>Artistas recomendados</h2>{cards(suggestions)}</>
- if(!data)return <><button className="pill" onClick={back}>Artistas</button><h1>{person.name}</h1><p>{error||'Buscando perfil…'}</p></>
+ if(!data)return <><button className="pill" onClick={back}>Artistas</button><h1>{person.name}</h1>{error?<p>{error}</p>:<Skeleton/>}</>
  if(data.choices)return <><button className="pill" onClick={back}>Artistas</button><h2>{data.choices.length?'Selecciona el perfil':'No se encontró un perfil verificado'}</h2>{cards(data.choices)}</>
- if(release)return <><button className="pill" onClick={()=>open(undefined)}>‹ {data.name}</button><div className="collection"><img src={release.photo} width="140" alt=""/><h1>{release.name}</h1></div>{songs?rows(songs):'Buscando canciones…'}</>
+ if(release)return <><button className="pill" onClick={()=>open(undefined)}>‹ {data.name}</button><div className="collection"><img src={release.photo} width="140" alt=""/><h1>{release.name}</h1></div>{songs?rows(songs):<Skeleton/>}</>
  const a={id:data.id,name:data.name||person.name,photo:data.photo||person.photo}
  const marked=following.some(f=>artistIdentity(f)===artistIdentity(a))
  return <><button className="pill" onClick={back}>Artistas</button>
